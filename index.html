@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="uz">
 <head>
   <meta charset="UTF-8" />
@@ -8,89 +8,42 @@
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#F2F4F8] text-slate-900 font-sans pb-24">
-
-  <!-- Yuqori Header -->
   <header class="bg-[#1849B8] text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-20 shadow">
     <div class="flex items-center gap-2">
       <button id="backBtn" onclick="goBackToList()" class="hidden text-lg font-bold px-2 py-0.5 rounded hover:bg-white/15">←</button>
       <span id="headerTitle" class="text-lg font-semibold">Admin Panel</span>
     </div>
-    <button id="roleSwitchBtn" onclick="toggleRole()" class="bg-white text-[#1849B8] text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition">
-      Usta oynasi ⇄
-    </button>
+    <button id="roleSwitchBtn" onclick="toggleRole()" class="bg-white text-[#1849B8] text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm">Usta oynasi ⇄</button>
   </header>
 
-  <!-- ADMIN PANEL -->
   <main id="adminView" class="p-4 space-y-4 max-w-md mx-auto">
     <section class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-xl font-bold">Yangi buyurtma yaratish</h2>
         <span class="text-xs bg-blue-50 text-[#1849B8] font-medium px-2.5 py-1 rounded-full">Dispatcher</span>
       </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Zayavka ID</label>
-        <input id="orderId" type="number" value="105" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Mijoz F.I.O</label>
-        <input id="clientName" type="text" placeholder="Ali Valiyev" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Klent tel raqam</label>
-        <input id="clientPhone" type="tel" placeholder="+998 90 123 45 67" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Model / brend</label>
-        <input id="deviceModel" type="text" placeholder="Samsung muzlatgich" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
-      </div>
-
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Adres</label>
-        <input id="clientAddress" type="text" placeholder="Toshkent sh., Chilonzor 6" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
-      </div>
-
-      <!-- Usta tanlang + Usta qo'shish + -->
+      <div><label class="block text-sm font-medium text-slate-700 mb-1">Zayavka ID</label><input id="orderId" type="number" value="105" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" /></div>
+      <div><label class="block text-sm font-medium text-slate-700 mb-1">Mijoz F.I.O</label><input id="clientName" type="text" placeholder="Ali Valiyev" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" /></div>
+      <div><label class="block text-sm font-medium text-slate-700 mb-1">Klient tel raqam</label><input id="clientPhone" type="tel" placeholder="+998 90 123 45 67" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" /></div>
+      <div><label class="block text-sm font-medium text-slate-700 mb-1">Model / brend</label><input id="deviceModel" type="text" placeholder="Samsung muzlatgich" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" /></div>
+      <div><label class="block text-sm font-medium text-slate-700 mb-1">Adres</label><input id="clientAddress" type="text" placeholder="Toshkent sh., Chilonzor 6" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" /></div>
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1">Usta tanlang</label>
         <div class="flex gap-2">
-          <select id="masterSelect" class="flex-1 border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-sm focus:outline-none focus:border-[#1849B8]">
-            <option value="">Usta tanlang</option>
-          </select>
-          <button type="button" onclick="openAddMasterModal()" class="border border-[#1849B8] text-[#1849B8] hover:bg-blue-50 font-semibold text-xs px-3 py-2.5 rounded-xl whitespace-nowrap transition">
-            Usta qo'shish +
-          </button>
+          <select id="masterSelect" class="flex-1 border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-sm"><option value="">Usta tanlang</option></select>
+          <button type="button" onclick="openAddMasterModal()" class="border border-[#1849B8] text-[#1849B8] font-semibold text-xs px-3 py-2.5 rounded-xl whitespace-nowrap">Usta qo'shish +</button>
         </div>
       </div>
-
-      <button onclick="createOrder()" class="w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3 rounded-xl shadow transition">
-        Zayavka yuborish
-      </button>
+      <button onclick="createOrder()" class="w-full bg-[#1849B8] text-white font-semibold py-3 rounded-xl shadow">Zayavka yuborish</button>
     </section>
- <!-- Buyurtmalar ro'yxati + ID Lupa Qidiruv + Kechikkanlar qizil rangda -->
-    <section class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
-      <div class="flex items-center justify-between">
-        <h2 class="text-lg font-bold">Buyurtmalar ro‘yxati</h2>
-        <span id="adminCount" class="text-xs text-slate-500 font-medium">0 ta</span>
-      </div>
 
-      <!-- Lupa qidiruv maydoni -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+      <div class="flex items-center justify-between"><h2 class="text-lg font-bold">Buyurtmalar ro‘yxati</h2><span id="adminCount" class="text-xs text-slate-500 font-medium">0 ta</span></div>
       <div class="relative">
         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
-        <input
-          id="adminSearch"
-          type="text"
-          oninput="renderAdminOrders()"
-          placeholder="Zayavka ID, F.I.O, tel yoki model..."
-          class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-9 py-2 text-sm focus:outline-none focus:border-[#1849B8] focus:bg-white"
-        />
-        <button id="clearAdminSearch" onclick="clearSearch('admin')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm">✕</button>
+        <input id="adminSearch" type="text" oninput="renderAdminOrders()" placeholder="Zayavka ID, F.I.O, tel yoki model..." class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-9 py-2 text-sm" />
+     <button id="clearAdminSearch" onclick="clearSearch('admin')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">✕</button>
       </div>
-
-      <!-- Status filtrlari -->
       <div class="flex gap-2 overflow-x-auto pb-1 text-xs font-semibold">
         <button onclick="setFilter('Barchasi', this)" class="filter-btn bg-[#1849B8] text-white px-3 py-1.5 rounded-full whitespace-nowrap">Barchasi</button>
         <button onclick="setFilter('Yangi', this)" class="filter-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full whitespace-nowrap">Yangi</button>
@@ -98,329 +51,218 @@
         <button onclick="setFilter('Kechikkan', this)" class="filter-btn bg-slate-100 text-red-700 px-3 py-1.5 rounded-full whitespace-nowrap">Kechikkan</button>
         <button onclick="setFilter('Topshirildi', this)" class="filter-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full whitespace-nowrap">Topshirildi</button>
       </div>
-
       <div id="adminOrdersList" class="space-y-2.5"></div>
     </section>
   </main>
 
-  <!-- USTA PANELI -->
   <main id="masterView" class="hidden p-4 space-y-4 max-w-md mx-auto">
-
-    <!-- 1. USTA BUYURTMALAR RO'YXATI -->
     <section id="masterOrdersTab" class="space-y-3">
       <div class="bg-amber-50 border border-amber-200 text-amber-900 rounded-xl px-3.5 py-2.5 text-sm font-medium flex items-center justify-between">
-        <span>🔔 Kechikayotgan zayavkalar qizil rangda</span>
-        <button onclick="renderAll()" class="text-xs underline font-semibold">Yangilash</button>
+        <span>🔔 Kechikayotgan zayavkalar qizil rangda</span><button onclick="renderAll()" class="text-xs underline font-semibold">Yangilash</button>
       </div>
-
       <div class="relative">
         <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
-        <input
-          id="masterSearch"
-          type="text"
-          oninput="renderMasterOrders()"
-          placeholder="Zayavka ID, F.I.O yoki manzil..."
-          class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-9 py-2.5 text-sm focus:outline-none focus:border-[#1849B8]"
-        />
-        <button id="clearMasterSearch" onclick="clearSearch('master')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">✕</button>
+        <input id="masterSearch" type="text" oninput="renderMasterOrders()" placeholder="Zayavka ID, F.I.O yoki manzil..." class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-9 py-2.5 text-sm" />
+        <button id="clearMasterSearch" onclick="clearSearch('master')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400">✕</button>
       </div>
-
       <div id="masterOrdersList" class="space-y-3"></div>
     </section>
 
-    <!-- 2. BUYURTMANI TOPSHIRISH (5 TA RASM) -->
     <section id="masterDetailTab" class="hidden space-y-4">
       <div class="bg-white rounded-2xl p-4 shadow-sm">
-        <div class="flex items-center gap-2 mb-1">
-          <span id="detailTitleId" class="text-lg font-bold">Buyurtma #104</span>
-          <span id="detailStatusBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">Ishda</span>
-        </div>
-        <p id="detailClientText" class="text-sm font-semibold text-slate-900"></p>
-        <p id="detailModelText" class="text-slate-800 font-medium"></p>
-        <p id="detailMetaText" class="text-xs text-slate-500 mt-1"></p>
+        <div class="flex items-center gap-2 mb-1"><span id="detailTitleId" class="text-lg font-bold">Buyurtma</span><span id="detailStatusBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">Ishda</span></div>
+        <p id="detailClientText" class="text-sm font-semibold"></p><p id="detailModelText" class="text-slate-800 font-medium"></p><p id="detailMetaText" class="text-xs text-slate-500 mt-1"></p>
       </div>
-
-      <!-- 5 ta majburiy rasm -->
       <div class="space-y-2.5" id="fivePhotosContainer"></div>
       <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Nima ish bajarildi?</label>
-          <textarea id="workDoneInput" rows="3" placeholder="Termostat almashtirildi va sovutish tekshirildi" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:border-[#1849B8]"></textarea>
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Xizmat narxi (so'm)</label>
-          <input id="servicePriceInput" type="number" value="180000" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold focus:outline-none focus:border-[#1849B8]" />
-        </div>
-
-        <button onclick="completeOrder()" class="w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition">
-          Topshirish
-        </button>
+        <div><label class="block text-sm font-medium text-slate-700 mb-1">Nima ish bajarildi?</label><textarea id="workDoneInput" rows="3" placeholder="Bajarilgan ishni yozing" class="w-full border border-slate-300 rounded-xl p-3 text-sm"></textarea></div>
+        <div><label class="block text-sm font-medium text-slate-700 mb-1">Xizmat narxi (so'm)</label><input id="servicePriceInput" type="number" value="180000" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold" /></div>
+        <button onclick="completeOrder()" class="w-full bg-[#1849B8] text-white font-semibold py-3.5 rounded-xl shadow">Topshirish</button>
       </div>
     </section>
 
-    <!-- 3. TARIX -->
     <section id="masterHistoryTab" class="hidden space-y-3">
       <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
-        <div>
-          <div class="text-xs text-slate-500">Topshirilgan buyurtmalar</div>
-          <div id="historyCount" class="text-xl font-bold text-slate-900">0 ta</div>
-        </div>
-        <div class="text-right">
-          <div class="text-xs text-slate-500">Jami daromad</div>
-          <div id="historyTotal" class="text-lg font-bold text-[#1849B8]">0 so'm</div>
-        </div>
+        <div><div class="text-xs text-slate-500">Topshirilgan buyurtmalar</div><div id="historyCount" class="text-xl font-bold">0 ta</div></div>
+        <div class="text-right"><div class="text-xs text-slate-500">Jami daromad</div><div id="historyTotal" class="text-lg font-bold text-[#1849B8]">0 so'm</div></div>
       </div>
       <div id="historyList" class="space-y-2.5"></div>
     </section>
-
-    <!-- 4. PROFIL -->
-    <section id="masterProfileTab" class="hidden space-y-3">
+ <section id="masterProfileTab" class="hidden space-y-3">
       <div class="bg-white rounded-2xl p-4 shadow-sm space-y-2">
-        <div class="text-lg font-bold">Javohir Karimov</div>
-        <div class="text-sm text-slate-600">Muzlatgich va maishiy texnika ustasi</div>
-        <div class="text-sm text-slate-700">📞 +998 90 555 44 33</div>
-        <div class="text-sm text-slate-700">✈️ @javohir_usta</div>
+        <div id="profileName" class="text-lg font-bold">Usta profili</div><div class="text-sm text-slate-600">Maishiy texnika ustasi</div><div id="profilePhone" class="text-sm text-slate-700">📞</div>
       </div>
-
       <div class="bg-white rounded-2xl p-4 shadow-sm space-y-2">
         <div class="font-bold text-sm text-slate-700">Statistika</div>
-        <div class="flex justify-between text-sm">
-          <span class="text-slate-500">Jami topshirilgan:</span>
-          <span id="profileDoneCount" class="font-bold">0 ta</span>
-        </div>
-        <div class="flex justify-between text-sm">
-          <span class="text-slate-500">Bu oy daromadi:</span>
-          <span id="profileIncome" class="font-bold text-[#1849B8]">0 so'm</span>
-        </div>
+        <div class="flex justify-between text-sm"><span class="text-slate-500">Jami topshirilgan:</span><span id="profileDoneCount" class="font-bold">0 ta</span></div>
+        <div class="flex justify-between text-sm"><span class="text-slate-500">Bu oy daromadi:</span><span id="profileIncome" class="font-bold text-[#1849B8]">0 so'm</span></div>
       </div>
-
       <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
-        <div>
-          <div class="text-xs text-slate-500">Holat</div>
-          <div id="statusLabel" class="font-semibold text-emerald-700">Ishga tayyor</div>
-        </div>
+        <div><div class="text-xs text-slate-500">Holat</div><div id="statusLabel" class="font-semibold text-emerald-700">Ishga tayyor</div></div>
         <input id="readyToggle" type="checkbox" checked onchange="toggleReadyStatus()" class="w-5 h-5 accent-emerald-600 cursor-pointer" />
       </div>
     </section>
   </main>
 
-  <!-- Pastki Navigatsiya (Usta oynasi uchun) -->
   <nav id="bottomNav" class="hidden fixed bottom-0 inset-x-0 bg-[#1849B8] text-white flex justify-around py-2.5 text-xs z-20 shadow-lg">
-    <button id="nav-orders" onclick="switchMasterTab('orders')" class="flex flex-col items-center font-semibold opacity-100">
-      <span>📋</span><span>Buyurtmalar</span>
-    </button>
-    <button id="nav-history" onclick="switchMasterTab('history')" class="flex flex-col items-center opacity-75">
-      <span>🕒</span><span>Tarix</span>
-    </button>
-    <button id="nav-profile" onclick="switchMasterTab('profile')" class="flex flex-col items-center opacity-75">
-      <span>👤</span><span>Profil</span>
-    </button>
+    <button id="nav-orders" onclick="switchMasterTab('orders')" class="flex flex-col items-center font-semibold opacity-100"><span>📋</span><span>Buyurtmalar</span></button>
+    <button id="nav-history" onclick="switchMasterTab('history')" class="flex flex-col items-center opacity-75"><span>🕒</span><span>Tarix</span></button>
+    <button id="nav-profile" onclick="switchMasterTab('profile')" class="flex flex-col items-center opacity-75"><span>👤</span><span>Profil</span></button>
   </nav>
 
-  <!-- Usta qo'shish + Modali -->
- <div id="addMasterModal" class="hidden fixed inset-0 bg-black/60 z-40 flex items-center justify-center p-4">
+  <div id="addMasterModal" class="hidden fixed inset-0 bg-black/60 z-40 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl w-full max-w-sm p-4 space-y-3 shadow-xl">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold">Yangi usta qo'shish</h3>
-        <button onclick="closeAddMasterModal()" class="text-slate-400 hover:text-slate-700 text-lg">✕</button>
-      </div>
-      <div>
-        <label class="block text-xs font-medium text-slate-600 mb-1">Usta F.I.O</label>
-        <input id="newMasterName" type="text" placeholder="Javohir Karimov" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#1849B8]" />
-      </div>
-      <div>
-        <label class="block text-xs font-medium text-slate-600 mb-1">Telefon raqami</label>
-        <input id="newMasterPhone" type="tel" placeholder="+998 90 555 44 33" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#1849B8]" />
-      </div>
-      <div class="flex gap-2 pt-1">
-        <button onclick="closeAddMasterModal()" class="flex-1 bg-slate-100 text-slate-700 font-semibold py-2.5 rounded-xl text-sm">Bekor qilish</button>
-        <button onclick="saveNewMaster()" class="flex-1 bg-[#1849B8] text-white font-semibold py-2.5 rounded-xl text-sm">Saqlash</button>
-      </div>
+      <div class="flex items-center justify-between"><h3 class="text-base font-bold">Yangi usta qo'shish</h3><button onclick="closeAddMasterModal()" class="text-slate-400 text-lg">✕</button></div>
+      <div><label class="block text-xs font-medium text-slate-600 mb-1">Usta F.I.O</label><input id="newMasterName" type="text" placeholder="Javohir Karimov" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" /></div>
+      <div><label class="block text-xs font-medium text-slate-600 mb-1">Telefon raqami</label><input id="newMasterPhone" type="tel" placeholder="+998 90 555 44 33" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm" /></div>
+      <div class="flex gap-2 pt-1"><button onclick="closeAddMasterModal()" class="flex-1 bg-slate-100 text-slate-700 font-semibold py-2.5 rounded-xl text-sm">Bekor qilish</button><button onclick="saveNewMaster()" class="flex-1 bg-[#1849B8] text-white font-semibold py-2.5 rounded-xl text-sm">Saqlash</button></div>
     </div>
   </div>
 
-  <!-- Rasmni kattalashtirib ko'rish oynasi -->
-  <div id="imgModal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4">
-    <img id="modalPhoto" class="max-h-[85vh] max-w-full rounded-2xl shadow-2xl" />
-  </div>
+  <div id="imgModal" onclick="this.classList.add('hidden')" class="hidden fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4"><img id="modalPhoto" class="max-h-[85vh] max-w-full rounded-2xl shadow-2xl" /></div>
 
-  <script>
-    const PHOTO_FIELDS = [
-      { key: "front", label: "Mahsulot oldi rasm" },
-      { key: "warranty", label: "Garantiya talon rasm" },
-      { key: "problem", label: "Mahsulot muammosi rasm" },
-      { key: "after", label: "Ishlagandan keyingi rasm" },
-      { key: "location", label: "Lokatsiya rasm" }
-    ];
+<script>
+'use strict';
+const PHOTO_FIELDS = [
+  {key:'front',label:'Mahsulot oldi rasm'},
+  {key:'warranty',label:'Garantiya talon rasm'},
+  {key:'problem',label:'Mahsulot muammosi rasm'},
+  {key:'after',label:'Ishlagandan keyingi rasm'},
+  {key:'location',label:'Lokatsiya rasm'}
+];
+const DELAY_LIMIT_MS = 2 * 60 * 60 * 1000;
+const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+if (tg) { tg.ready(); tg.expand(); }
 
-    const DELAY_LIMIT_MS = 2 * 60 * 60 * 1000; // 2 soatdan o'tsa kechikkan hisoblanadi
+function loadJSON(key, fallback) {
+  try {
+[06.12.2026 21:39] SANJAR NEYATULLAYEV: const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch (e) { return fallback; }
+}
+let masters = loadJSON('repair_masters_v1', [
+  {name:'Javohir Karimov',phone:'+998 90 555 44 33'},
+  {name:'Sardorbek Rustamov',phone:'+998 93 412 88 90'}
+]);
+let orders = loadJSON('repair_orders_v2', [{
+  id:104, clientName:'Ali Valiyev', phone:'+998 90 987 65 43',
+  model:'Muzlatgich ta’mirlash', address:'Toshkent sh., Chilonzor 9',
+  masterName:'Javohir Karimov', status:'Ishda', workDone:'', price:180000,
+  photos:{}, createdAtMs:Date.now()-(3*60*60*1000), createdAt:'Bugun'
+}]);
+let currentRole='admin', currentFilter='Barchasi', selectedOrderId=null, selectedFiles={};
+let masterReady = loadJSON('repair_master_ready_v1', true);
 
-    const tg = window.Telegram?.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    let currentRole = "admin";
-    let currentFilter = "Barchasi";
-    let selectedOrderId = null;
-    let selectedFiles = {};
-
-    let masters = JSON.parse(localStorage.getItem("repair_masters_v1")  "null")  [
-      { name: "Javohir Karimov", phone: "+998 90 555 44 33" },
-      { name: "Sardorbek Rustamov", phone: "+998 93 412 88 90" }
-    ];
-
-    let orders = JSON.parse(localStorage.getItem("repair_orders_v2")  "null")  [
-      {
-        id: 104,
-        clientName: "Ali Valiyev",
-        phone: "+998 90 987 65 43",
-        model: "Muzlatgich ta'mirlash",
-        address: "Toshkent sh., Chilonzor 9",
-        masterName: "Javohir Karimov",
-        status: "Ishda",
-        workDone: "",
-        price: 180000,
-        photos: {},
-        createdAtMs: Date.now() - (3 * 60 * 60 * 1000), // 3 soat oldin -> kechikkan (qizil)
-        createdAt: "Bugun"
-      }
-    ];
-
-    function saveLocal() {
-      localStorage.setItem("repair_orders_v2", JSON.stringify(orders));
-      localStorage.setItem("repair_masters_v1", JSON.stringify(masters));
-    }
-
-    function notify(msg) {
-      if (tg && tg.showAlert) tg.showAlert(msg);
-      else alert(msg);
-    }
-
-    function isDelayed(order) {
-      if (order.status === "Topshirildi") return false;
-      const created = Number(order.createdAtMs || Date.now());
-      return (Date.now() - created) > DELAY_LIMIT_MS;
-    }
-
-    function renderMasterSelect() {
-      const sel = document.getElementById("masterSelect");
-      const currentVal = sel.value;
-      sel.innerHTML = <option value="">Usta tanlang</option> + masters.map(m =>
-        <option value="${m.name}">${m.name} (${m.phone})</option>
-      ).join("");
-      if (currentVal) sel.value = currentVal;
-    }
-[06.12.2026 20:27] SANJAR NEYATULLAYEV: function openAddMasterModal() {
-      document.getElementById("newMasterName").value = "";
-      document.getElementById("newMasterPhone").value = "";
-      document.getElementById("addMasterModal").classList.remove("hidden");
-    }
-
-    function closeAddMasterModal() {
-      document.getElementById("addMasterModal").classList.add("hidden");
-    }
-
-    function saveNewMaster() {
-      const name = document.getElementById("newMasterName").value.trim();
-      const phone = document.getElementById("newMasterPhone").value.trim();
-      if (!name || !phone) {
-        notify("Usta F.I.O va telefon raqamini kiriting!");
-        return;
-      }
-      masters.push({ name, phone });
-      saveLocal();
-      renderMasterSelect();
-      document.getElementById("masterSelect").value = name;
-      closeAddMasterModal();
-      notify("${name}" usta ro'yxatga qo'shildi!);
-    }
-
-    function buildPhotoInputs() {
-      const box = document.getElementById("fivePhotosContainer");
-      box.innerHTML = PHOTO_FIELDS.map(f => 
-        <label class="block bg-white rounded-2xl p-3 shadow-sm border border-slate-200 cursor-pointer hover:border-[#1849B8]">
-          <input type="file" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelect('${f.key}', event)" />
-          <div class="flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3">
-              <img id="thumb-${f.key}" class="hidden w-12 h-12 rounded-xl object-cover border" />
-              <div id="icon-${f.key}" class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-xl">📷</div>
-              <div>
-                <div class="text-sm font-semibold text-slate-900">${f.label}</div>
-                <div id="status-${f.key}" class="text-xs text-slate-500">Rasm biriktirilmagan</div>
-              </div>
-            </div>
-            <span id="check-${f.key}" class="text-slate-300 text-lg">○</span>
-          </div>
-        </label>
-      ).join("");
-    }
-
-    function onPhotoSelect(key, event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      selectedFiles[key] = file;
-      const url = URL.createObjectURL(file);
-      const img = document.getElementById(thumb-${key});
-      img.src = url;
-      img.classList.remove("hidden");
-      document.getElementById(icon-${key}).classList.add("hidden");
-      document.getElementById(status-${key}).innerText = "Rasm biriktirildi";
-      document.getElementById(check-${key}).innerText = "✓";
-      document.getElementById(check-${key}).className = "text-emerald-600 font-bold text-lg";
-    }
-
-    function createOrder() {
-      const id = Number(document.getElementById("orderId").value);
-      const clientName = document.getElementById("clientName").value.trim();
-      const phone = document.getElementById("clientPhone").value.trim();
-      const model = document.getElementById("deviceModel").value.trim();
-      const address = document.getElementById("clientAddress").value.trim();
-      const masterName = document.getElementById("masterSelect").value;
-
-      if (!id  !clientName  !phone  !model  !address) {
-        notify("Zayavka ID, Mijoz F.I.O, tel raqam, model va adresni to'ldiring!");
-        return;
-      }
-      if (orders.some(o => o.id === id)) {
-        notify(#${id} raqamli zayavka allaqachon mavjud!);
-        return;
-      }
-
-      const nowMs = Date.now();
-      orders.unshift({
-        id,
-        clientName,
-        phone,
-        model,
-        address,
-        masterName: masterName || "Biriktirilmagan",
-        status: "Yangi",
-        workDone: "",
-        price: 0,
-        photos: {},
-        createdAtMs: nowMs,
-        createdAt: new Date(nowMs).toLocaleString("uz-UZ")
-      });
-
-      saveLocal();
-      document.getElementById("orderId").value = id + 1;
-[06.12.2026 20:27] SANJAR NEYATULLAYEV: document.getElementById("clientName").value = "";
-      document.getElementById("clientPhone").value = "";
-      document.getElementById("deviceModel").value = "";
-      document.getElementById("clientAddress").value = "";
-      renderAll();
-      notify(Zayavka #${id} (${clientName}) yaratildi!);
-    }
-
-    function acceptOrder(id, ev) {
-      ev.stopPropagation();
-      const order = orders.find(o => o.id === id);
-      if (!order) return;
-      order.status = "Ishda";
-      saveLocal();
-      renderAll();
-      openOrderDetail(id);
-    }
+function saveLocal() {
+  try {
+    localStorage.setItem('repair_orders_v2', JSON.stringify(orders));
+    localStorage.setItem('repair_masters_v1', JSON.stringify(masters));
+    localStorage.setItem('repair_master_ready_v1', JSON.stringify(masterReady));
+  } catch (e) { notify('Xotira to‘ldi. Juda katta rasmlarni kichraytirib qayta yuklang.'); }
+}
+function notify(message) {
+  if (tg && tg.showAlert) tg.showAlert(String(message));
+  else alert(String(message));
+}
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function money(value) { return (Number(value)||0).toLocaleString('uz-UZ') + " so'm"; }
+function isDelayed(order) {
+  if (order.status === 'Topshirildi') return false;
+  const created = Number(order.createdAtMs || Date.now());
+  return Date.now() - created > DELAY_LIMIT_MS;
+}
+function renderMasterSelect() {
+  const sel=document.getElementById('masterSelect'), current=sel.value;
+  sel.innerHTML='<option value="">Usta tanlang</option>'+masters.map(m=><option value="${escapeHTML(m.name)}">${escapeHTML(m.name)} (${escapeHTML(m.phone)})</option>).join('');
+  if (current) sel.value=current;
+}
+function openAddMasterModal() {
+  document.getElementById('newMasterName').value='';
+  document.getElementById('newMasterPhone').value='';
+  document.getElementById('addMasterModal').classList.remove('hidden');
+}
+function closeAddMasterModal(){document.getElementById('addMasterModal').classList.add('hidden');}
+function saveNewMaster() {
+  const name=document.getElementById('newMasterName').value.trim();
+  const phone=document.getElementById('newMasterPhone').value.trim();
+  if(!name || !phone){notify('Usta F.I.O va telefon raqamini kiriting!');return;}
+  if(masters.some(m=>m.name.toLowerCase()===name.toLowerCase())){notify('Bu usta ro‘yxatda bor!');return;}
+  masters.push({name,phone}); saveLocal(); renderMasterSelect();
+  document.getElementById('masterSelect').value=name; closeAddMasterModal();
+  notify(name+' usta ro‘yxatga qo‘shildi!');
+}
+function buildPhotoInputs() {
+  const box=document.getElementById('fivePhotosContainer');
+  box.innerHTML=PHOTO_FIELDS.map(f=>
+    <label class="block bg-white rounded-2xl p-3 shadow-sm border border-slate-200 cursor-pointer">
+      <input type="file" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelect('${f.key}', event)" />
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img id="thumb-${f.key}" class="hidden w-12 h-12 rounded-xl object-cover border" />
+          <div id="icon-${f.key}" class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-xl">📷</div>
+          <div><div class="text-sm font-semibold text-slate-900">${f.label}</div><div id="status-${f.key}" class="text-xs text-slate-500">Rasm biriktirilmagan</div></div>
+        </div>
+        <span id="check-${f.key}" class="text-slate-300 text-lg">○</span>
+      </div>
+    </label>).join('');
+ }
+function onPhotoSelect(key,event) {
+  const file=event.target.files && event.target.files[0];
+  if(!file)return;
+  if(!file.type.startsWith('image/')){notify('Faqat rasm faylini tanlang.');return;}
+  const reader=new FileReader();
+  reader.onload=()=>{
+    selectedFiles[key]=reader.result;
+    const img=document.getElementById('thumb-'+key);
+    img.src=reader.result; img.classList.remove('hidden');
+    document.getElementById('icon-'+key).classList.add('hidden');
+    document.getElementById('status-'+key).innerText='Rasm biriktirildi';
+    const check=document.getElementById('check-'+key);
+    check.innerText='✓'; check.className='text-emerald-600 font-bold text-lg';
+  };
+  reader.readAsDataURL(file);
+}
+function createOrder() {
+  const id=Number(document.getElementById('orderId').value);
+  const clientName=document.getElementById('clientName').value.trim();
+  const phone=document.getElementById('clientPhone').value.trim();
+  const model=document.getElementById('deviceModel').value.trim();
+  const address=document.getElementById('clientAddress').value.trim();
+  const masterName=document.getElementById('masterSelect').value;
+  if(!id  !clientName  !phone  !model  !address){notify('Zayavka ID, mijoz F.I.O, telefon, model va adresni to‘ldiring!');return;}
+  if(orders.some(o=>Number(o.id)===id)){notify('#'+id+' raqamli zayavka allaqachon mavjud!');return;}
+  const now=Date.now();
+  orders.unshift({id,clientName,phone,model,address,masterName:masterName||'Biriktirilmagan',status:'Yangi',workDone:'',price:0,photos:{},createdAtMs:now,createdAt:new Date(now).toLocaleString('uz-UZ')});
+  saveLocal();
+  document.getElementById('orderId').value=Math.max(105,...orders.map(o=>Number(o.id)||0))+1;
+  ['clientName','clientPhone','deviceModel','clientAddress'].forEach(x=>document.getElementById(x).value='');
+  document.getElementById('masterSelect').value='';
+  renderAll(); notify('Zayavka #'+id+' ('+clientName+') yaratildi!');
+}
+function orderCard(order, masterMode=false) {
+  const late=isDelayed(order), border=late?'border-red-300 bg-red-50':'border-slate-200 bg-white';
+  const statusText=late?'Kechikkan':order.status;
+  const info=<div class="text-sm font-bold text-slate-900">#${escapeHTML(order.id)} · ${escapeHTML(order.clientName)}</div>
+    <div class="text-xs text-slate-600 mt-1">${escapeHTML(order.model)} · ${escapeHTML(order.address)}</div>
+    <div class="text-xs text-slate-500 mt-1">Usta: ${escapeHTML(order.masterName||'Biriktirilmagan')} · ${escapeHTML(order.createdAt||'')}</div>
+    <div class="mt-2"><span class="text-xs font-semibold px-2 py-1 rounded-full ${late?'bg-red-100 text-red-700':'bg-blue-100 text-blue-700'}">${statusText}</span></div>;
+  if(masterMode) return <div class="border ${border} rounded-xl p-3 shadow-sm">${info}<button onclick="openOrderDetail(${Number(order.id)})" class="mt-3 w-full bg-[#1849B8] text-white rounded-lg py-2 text-sm font-semibold">Buyurtmani ochish</button></div>;
+  const action=order.status==='Yangi'?<button onclick="acceptOrder(${Number(order.id)},event)" class="text-xs bg-[#1849B8] text-white px-3 py-2 rounded-lg">Qabul qilish</button>:'';
+  return <div class="border ${border} rounded-xl p-3 shadow-sm">${info}<div class="flex flex-wrap gap-2 mt-3">${action}<a class="text-xs border border-slate-300 px-3 py-2 rounded-lg" href="tel:${escapeHTML(order.phone)}">Qo‘ng‘iroq</a></div></div>;
+}
+function renderAdminOrders() {
+  const q=document.getElementById('adminSearch').value.trim().toLowerCase();
+  document.getElementById('clearAdminSearch').classList.toggle('hidden',!q);
+  const filtered=orders.filter(o=>{
+    const matches=[o.id,o.clientName,o.phone,o.model,o.address,o.masterName].join(' ').toLowerCase().includes(q);
+    const statusMatch=currentFilter==='Barchasi' || (currentFilter==='Kechikkan'?isDelayed(o):o.status===currentFilter);
+ return matches && statusMatch;
+  });
+  document.getElementById('adminCount').innerText=filtered.length+' ta';
+  document.getElementById('adminOrdersList').innerHTML=filtered.length?filtered.map(o=>orderCard(o)).join(''):'<div class="text-center text-sm text-slate-500 py-5">Buyurtma topilmadi</div>';
+}
+function renderMasterOrders() {
+  const q=document.getElementById('masterSearch').value.trim().toLowerCase();
+  document.getElementById('clearMasterSearch').classList.t
