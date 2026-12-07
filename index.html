@@ -30,7 +30,7 @@
 
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1">Zayavka ID</label>
-        <input id="orderId" type="number" value="110" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+        <input id="orderId" type="number" placeholder="Masalan: 119" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
       </div>
 
       <div>
@@ -1618,7 +1618,7 @@
       });
 
       saveLocal();
-      document.getElementById("orderId").value = id + 1;
+      document.getElementById("orderId").value = "";
       document.getElementById("clientName").value = "";
       document.getElementById("clientPhone").value = "";
       document.getElementById("clientPhone2").value = "";
