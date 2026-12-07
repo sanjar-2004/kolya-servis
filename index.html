@@ -66,7 +66,7 @@
       </button>
     </section>
 
-    <!-- USTALAR RO'YXATI, PROFIL RASMLARI, BLOKLASH VA O'CHIRISH -->
+    <!-- USTALAR RO'YXATI VA PROFIL RASMLARI (tugmalarsiz, bosib profilga o'tish bilan) -->
     <section class="bg-white rounded-2xl p-4 shadow-sm space-y-2.5">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-bold">Ustalar profillari</h2>
@@ -104,7 +104,7 @@
         <button onclick="setFilter('Diagnostika', this)" class="filter-btn bg-slate-100 text-cyan-700 px-3 py-1.5 rounded-full whitespace-nowrap">Diagnostika</button>
         <button onclick="setFilter('OTMEN', this)" class="filter-btn bg-slate-100 text-rose-700 px-3 py-1.5 rounded-full whitespace-nowrap">OTMEN</button>
         <button onclick="setFilter('Kechikkan', this)" class="filter-btn bg-slate-100 text-red-700 px-3 py-1.5 rounded-full whitespace-nowrap">Kechikkan</button>
-        <button onclick="setFilter('Topshirildi', this)" class="filter-btn bg-slate-100 text-emerald-700 px-3 py-1.5 rounded-full whitespace-nowrap">Yopilgan</button>
+        <button onclick="setFilter('Topshirildi', this)" class="filter-btn bg-slate-100 text-emerald-700 px-3 py-1.5 rounded-full whitespace-nowrap">ISH TUGATILDI</button>
       </div>
 
       <div id="adminOrdersList" class="space-y-2.5"></div>
@@ -177,6 +177,9 @@
             </button>
             <button type="button" onclick="addOrderHistory('Diagnostika')" class="py-2.5 px-2.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 text-left flex items-center gap-1.5 active:scale-95 transition">
               <span>4.</span><span>🔍 Diagnostika</span>
+            </button>
+            <button type="button" onclick="addOrderHistory('Ish yopildi')" class="col-span-2 py-2.5 px-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-950 text-center flex items-center justify-center gap-1.5 active:scale-95 transition">
+              <span>5.</span><span>🔒 Ish yopildi</span>
             </button>
           </div>
         </div>
@@ -271,6 +274,7 @@
           </button>
         </div>
 
+        <!-- Bloklash va Profilni o'chirish faqat shu Profil oynasida -->
         <div id="adminMasterActionsBox" class="hidden grid grid-cols-2 gap-2 pt-1">
           <button id="toggleBlockMasterBtn" type="button" onclick="toggleBlockCurrentMaster()" class="py-2.5 px-3 rounded-xl text-xs font-bold transition"></button>
           <button id="deleteCurrentMasterBtn" type="button" onclick="deleteCurrentMaster()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white transition">
@@ -499,7 +503,7 @@
 
     let activeProfileMasterName = resolveInitialMasterProfile();
 
-    let orders = JSON.parse(localStorage.getItem("repair_orders_v11") || "null") || [
+    let orders = JSON.parse(localStorage.getItem("repair_orders_v12") || "null") || [
       {
         id: 109,
         clientName: "Ggjut",
@@ -537,11 +541,11 @@
       }
       return o;
     });
-    localStorage.setItem("repair_orders_v11", JSON.stringify(orders));
+    localStorage.setItem("repair_orders_v12", JSON.stringify(orders));
 
     function saveLocal() {
       try {
-        localStorage.setItem("repair_orders_v11", JSON.stringify(orders));
+        localStorage.setItem("repair_orders_v12", JSON.stringify(orders));
         localStorage.setItem("repair_masters_v7", JSON.stringify(masters));
         localStorage.setItem("repair_app_settings_v1", JSON.stringify(appSettings));
       } catch (e) {
@@ -586,20 +590,6 @@
       return Boolean(m && m.blocked);
     }
 
-    function toggleMasterBlockByIndex(idx, ev) {
-      if (ev) ev.stopPropagation();
-      if (!isAdminUser) {
-        forceAlert("Ustani faqat Admin bloklashi yoki ochishi mumkin!");
-        return;
-      }
-      const m = masters[idx];
-      if (!m) return;
-      m.blocked = !m.blocked;
-      saveLocal();
-      renderAll();
-      forceAlert(m.blocked ? `${m.name} bloklandi!` : `${m.name} blokdan chiqarildi!`);
-    }
-
     function toggleBlockCurrentMaster() {
       if (!isAdminUser) {
         forceAlert("Ustani faqat Admin bloklashi yoki ochishi mumkin!");
@@ -633,11 +623,6 @@
       saveLocal();
       renderAll();
       forceAlert(`"${target.name}" profili o'chirildi!`);
-    }
-
-    function deleteMasterByIndex(idx, ev) {
-      if (ev) ev.stopPropagation();
-      removeMasterProfileByIndex(idx);
     }
 
     function deleteCurrentMaster() {
@@ -728,7 +713,8 @@
     }
 
     function getHistoryTagStyle(label) {
-      if (label === "YOPILGAN") return "bg-emerald-600 text-white border-emerald-700";
+      if (label === "ISH TUGATILDI") return "bg-emerald-600 text-white border-emerald-700";
+      if (label === "Ish yopildi") return "bg-neutral-900 text-white border-neutral-950";
       if (label === "ADMIN TEKSHIRUVDA") return "bg-amber-100 text-amber-900 border-amber-300";
       if (label === "Zapchas kutish") return "bg-purple-100 text-purple-800 border-purple-200";
       if (label === "Klent tel ko‘tarmayapdi") return "bg-orange-100 text-orange-800 border-orange-200";
@@ -742,7 +728,7 @@
       if (!order) return;
 
       if (isOrderClosedPermanently(order)) {
-        forceAlert("Yopilgan (YOPILGAN) zayavka qayta ochilmaydi!");
+        forceAlert("Yakunlangan (ISH TUGATILDI) zayavka qayta ochilmaydi!");
         return;
       }
 
@@ -757,20 +743,31 @@
       const actor = isAdminActor ? "Admin" : getCurrentProfileMaster().name;
       const nowStr = new Date().toLocaleString("uz-UZ");
 
-      order.history.unshift({
-        label,
-        note,
-        by: actor,
-        time: nowStr
-      });
-
-      order.status = label;
-      if (label === "OTMEN") {
-        order.closedByMaster = actor;
+      if (label === "Ish yopildi" && isAdminActor) {
+        order.history.unshift({
+          label: "ISH TUGATILDI",
+          note: note || "Admin tomonidan ish tugatildi",
+          by: "Admin",
+          time: nowStr
+        });
+        order.status = "Topshirildi";
+        order.closedByMaster = order.closedByMaster || (order.masterName && !order.isBroadcast && order.masterName !== ALL_MASTERS_LABEL ? order.masterName : "Admin");
         order.closedAt = nowStr;
-        if (note && !order.workDone) {
-          order.workDone = note;
-          document.getElementById("workDoneInput").value = note;
+      } else {
+        order.history.unshift({
+          label,
+          note,
+          by: actor,
+          time: nowStr
+        });
+        order.status = label;
+        if (label === "OTMEN") {
+          order.closedByMaster = actor;
+          order.closedAt = nowStr;
+          if (note && !order.workDone) {
+            order.workDone = note;
+            document.getElementById("workDoneInput").value = note;
+          }
         }
       }
 
@@ -780,11 +777,18 @@
       renderOrderHistoryTimeline(order);
 
       const delayed = isDelayed(order);
-      document.getElementById("detailStatusBadge").innerText = delayed ? `${order.status} • Kechikkan` : order.status;
+      const badgeText = order.status === "Topshirildi"
+        ? "ISH TUGATILDI"
+        : (delayed ? `${order.status} • Kechikkan` : order.status);
+      document.getElementById("detailStatusBadge").innerText = badgeText;
       document.getElementById("detailStatusBadge").className = `text-xs font-semibold px-2.5 py-0.5 rounded-md ${badgeClass(order.status, delayed)}`;
 
       const closedBox = document.getElementById("detailClosedByInfo");
-      if (order.status === "OTMEN") {
+      if (order.status === "Topshirildi") {
+        const closerName = order.closedByMaster || order.masterName || "Admin";
+        closedBox.innerHTML = `<div class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-300 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap"><span class="bg-emerald-600 text-white px-2 py-0.5 rounded font-bold">ISH TUGATILDI</span> <span>Usta:</span> ${renderMiniMasterPill(closerName)} <span>(${nowStr})</span></div>`;
+        closedBox.classList.remove("hidden");
+      } else if (order.status === "OTMEN") {
         closedBox.innerHTML = `<div class="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap">❌ OTMEN qilgan: ${renderMiniMasterPill(actor)} <span>(${nowStr})${isAdminActor ? " • Rasmlar majburiy emas" : ""}</span></div>`;
         closedBox.classList.remove("hidden");
       }
@@ -793,7 +797,7 @@
       renderAdminOrders();
       renderMasterOrders();
       renderHistory();
-      notify(`Zayavka #${order.id} istoryasiga "${label}" qo‘shildi!`);
+      notify(`Zayavka #${order.id} istoryasiga "${order.status === "Topshirildi" ? "ISH TUGATILDI" : label}" qo‘shildi!`);
     }
 
     function deleteHistoryEntry(index, ev) {
@@ -824,17 +828,20 @@
       }
 
       container.innerHTML = list.map((h, idx) => {
-        const isYopilgan = h.label === "YOPILGAN";
-        const rowStyle = isYopilgan
+        const isFinished = h.label === "ISH TUGATILDI";
+        const isClosedStep = h.label === "Ish yopildi";
+        const rowStyle = isFinished
           ? "p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 flex items-start justify-between gap-2"
-          : "p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2";
+          : (isClosedStep
+            ? "p-2.5 rounded-xl bg-neutral-100 border border-neutral-300 flex items-start justify-between gap-2"
+            : "p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2");
         const canDelete = isAdminUser || (!closedPerm && !blocked);
 
         return `
           <div class="${rowStyle}">
             <div class="space-y-0.5 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-bold px-2 py-0.5 rounded-md border ${getHistoryTagStyle(h.label)}">${isYopilgan ? "🟢 " : ""}${escapeHtml(h.label)}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md border ${getHistoryTagStyle(h.label)}">${isFinished ? "🟢 " : ""}${escapeHtml(h.label)}</span>
                 <span class="text-[11px] text-slate-500">• ${escapeHtml(h.by || "")}</span>
               </div>
               ${h.note ? `<div class="text-xs text-slate-800 pt-0.5">${escapeHtml(h.note)}</div>` : ""}
@@ -882,25 +889,15 @@
       dir.innerHTML = masters.map((m, idx) => {
         const isBlocked = Boolean(m.blocked);
         return `
-          <div onclick="openMasterProfileFromAdmin(${idx})" class="min-w-[165px] p-2.5 rounded-xl ${isBlocked ? "bg-red-50/70 border-red-300" : "bg-slate-50 border-slate-200"} border hover:border-[#1849B8] flex flex-col justify-between gap-2 cursor-pointer shrink-0 transition">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div onclick="openMasterAvatarByIndex(${idx}, event)" class="w-10 h-10 rounded-full bg-blue-100 text-[#1849B8] text-xs font-bold flex items-center justify-center overflow-hidden border border-slate-300 shrink-0">
-                ${renderAvatarInnerHtml(m, m.name)}
-              </div>
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.name)}</div>
-                <div class="text-[10px] ${isBlocked ? "text-red-700" : (m.ready !== false ? "text-emerald-600" : "text-amber-600")} font-semibold">
-                  ${isBlocked ? "🚫 Bloklangan" : (m.ready !== false ? "● Tayyor" : "● Band")}
-                </div>
-              </div>
+          <div onclick="openMasterProfileFromAdmin(${idx})" class="min-w-[165px] p-2.5 rounded-xl ${isBlocked ? "bg-red-50/70 border-red-300" : "bg-slate-50 border-slate-200"} border hover:border-[#1849B8] flex items-center gap-2.5 cursor-pointer shrink-0 transition">
+            <div onclick="openMasterAvatarByIndex(${idx}, event)" class="w-10 h-10 rounded-full bg-blue-100 text-[#1849B8] text-xs font-bold flex items-center justify-center overflow-hidden border border-slate-300 shrink-0">
+              ${renderAvatarInnerHtml(m, m.name)}
             </div>
-            <div class="flex gap-1.5">
-              <button type="button" onclick="toggleMasterBlockByIndex(${idx}, event)" class="flex-1 py-1 px-2 rounded-lg text-[11px] font-bold ${isBlocked ? "bg-emerald-600 text-white" : "bg-amber-100 text-amber-900 hover:bg-amber-200"} transition">
-                ${isBlocked ? "Ochish" : "Bloklash"}
-              </button>
-              <button type="button" onclick="deleteMasterByIndex(${idx}, event)" class="py-1 px-2 rounded-lg text-[11px] font-bold bg-red-600 hover:bg-red-700 text-white transition" title="Profilni o'chirish">
-                O‘chirish
-              </button>
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.name)}</div>
+              <div class="text-[10px] ${isBlocked ? "text-red-700" : (m.ready !== false ? "text-emerald-600" : "text-amber-600")} font-semibold">
+                ${isBlocked ? "● Bloklangan" : (m.ready !== false ? "● Tayyor" : "● Band")}
+              </div>
             </div>
           </div>
         `;
@@ -1023,7 +1020,7 @@
 
     function resetAllLocalData() {
       if (!isAdminUser) return;
-      localStorage.removeItem("repair_orders_v11");
+      localStorage.removeItem("repair_orders_v12");
       localStorage.removeItem("repair_masters_v7");
       localStorage.removeItem("repair_app_settings_v1");
       location.reload();
@@ -1637,9 +1634,9 @@
       const closedPerm = isOrderClosedPermanently(order);
 
       if (closedPerm) {
-        btn.innerText = "YOPILGAN (Qulflangan)";
+        btn.innerText = "ISH TUGATILDI (Yakunlangan)";
         btn.disabled = !isAdminActor;
-        btn.className = "w-full bg-emerald-600 text-white font-semibold py-3.5 rounded-xl shadow opacity-85";
+        btn.className = "w-full bg-emerald-600 text-white font-semibold py-3.5 rounded-xl shadow";
         return;
       }
 
@@ -1655,7 +1652,7 @@
         btn.innerText = "OTMEN ni saqlash";
         btn.className = "w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition";
       } else if (isAdminActor) {
-        btn.innerText = "Admin tekshiruvi: Tasdiqlash va YOPILGAN qilish";
+        btn.innerText = "ISH TUGATILDI (Tasdiqlash)";
         btn.className = "w-full bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl shadow transition";
       } else {
         btn.innerText = "Admin tekshiruviga yuborish";
@@ -1677,7 +1674,10 @@
       renderOrderHistoryTimeline(order);
 
       document.getElementById("detailTitleId").innerText = `Buyurtma #${order.id}`;
-      document.getElementById("detailStatusBadge").innerText = isDelayed(order) ? `${order.status} • Kechikkan` : order.status;
+      const badgeLabel = order.status === "Topshirildi"
+        ? "ISH TUGATILDI"
+        : (isDelayed(order) ? `${order.status} • Kechikkan` : order.status);
+      document.getElementById("detailStatusBadge").innerText = badgeLabel;
       document.getElementById("detailStatusBadge").className = `text-xs font-semibold px-2.5 py-0.5 rounded-md ${badgeClass(order.status, isDelayed(order))}`;
       document.getElementById("detailClientText").innerText = `Mijoz: ${order.clientName}`;
       document.getElementById("detailModelText").innerText = order.model;
@@ -1692,8 +1692,8 @@
 
       const closedBox = document.getElementById("detailClosedByInfo");
       if (order.status === "Topshirildi") {
-        const closerName = order.closedByMaster || order.masterName || "Noma'lum usta";
-        closedBox.innerHTML = `<div class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-300 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap">🟢 YOPILGAN • Usta: ${renderMiniMasterPill(closerName)} ${order.closedAt ? `<span>(${order.closedAt})</span>` : ""}</div>`;
+        const closerName = order.closedByMaster || order.masterName || "Admin";
+        closedBox.innerHTML = `<div class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-300 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap"><span class="bg-emerald-600 text-white px-2 py-0.5 rounded font-bold">ISH TUGATILDI</span> <span>Usta:</span> ${renderMiniMasterPill(closerName)} ${order.closedAt ? `<span>(${order.closedAt})</span>` : ""}</div>`;
         closedBox.classList.remove("hidden");
       } else if (order.status === "Admin tekshiruvida") {
         closedBox.innerHTML = `<div class="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-300 rounded-lg px-2.5 py-1.5">⏳ Admin tekshiruvida — Admin tasdiqlamaguncha yopilmaydi</div>`;
@@ -1755,7 +1755,7 @@
       const isAdminActor = isAdminUser && currentRole === "admin";
 
       if (isOrderClosedPermanently(order) && !isAdminActor) {
-        forceAlert("Bu zayavka YOPILGAN — qayta ochilmaydi!");
+        forceAlert("Bu zayavka yakunlangan — qayta ochilmaydi!");
         return;
       }
 
@@ -1826,7 +1826,7 @@
 
         saveLocal();
         renderAll();
-        forceAlert(`Buyurtma #${order.id} Admin tekshiruviga yuborildi. Admin tekshirmaguncha yopilmaydi!`);
+        forceAlert(`Buyurtma #${order.id} Admin tekshiruviga yuborildi. Admin tasdiqlamaguncha yopilmaydi!`);
         goBackToList();
         return;
       }
@@ -1839,19 +1839,19 @@
       }
       order.closedAt = order.closedAt || nowStr;
 
-      const hasYopilgan = order.history.some(h => h.label === "YOPILGAN");
-      if (!hasYopilgan) {
+      const hasFinished = order.history.some(h => h.label === "ISH TUGATILDI");
+      if (!hasFinished) {
         order.history.unshift({
-          label: "YOPILGAN",
-          note: `${workDone} (${price.toLocaleString()} so'm) — Admin tekshiruvidan o'tdi`,
-          by: `Admin (Usta: ${order.closedByMaster})`,
+          label: "ISH TUGATILDI",
+          note: `${workDone} (${price.toLocaleString()} so'm) — Admin tomonidan yakunlandi`,
+          by: "Admin",
           time: nowStr
         });
       }
 
       saveLocal();
       renderAll();
-      forceAlert(`Buyurtma #${order.id} Admin tomonidan tekshirildi va YOPILGAN deb qayd etildi!`);
+      forceAlert(`Buyurtma #${order.id} bo'yicha ISH TUGATILDI deb belgilandi!`);
       goBackToList();
     }
 
@@ -1935,7 +1935,7 @@
         const closerName = o.closedByMaster || o.masterName || "";
         const lastHist = Array.isArray(o.history) && o.history.length ? o.history[0] : null;
         const isBroadcast = o.isBroadcast || o.masterName === ALL_MASTERS_LABEL;
-        const statusLabel = o.status === "Topshirildi" ? "YOPILGAN" : (delayed ? "Kechikkan" : o.status);
+        const statusLabel = o.status === "Topshirildi" ? "ISH TUGATILDI" : (delayed ? "Kechikkan" : o.status);
 
         return `
           <div onclick="openOrderDetail(${o.id})" class="${cardStyle}">
@@ -1956,12 +1956,13 @@
                 </div>
                 ${lastHist ? `
                   <div class="text-[11px] text-slate-600 mt-1">
-                    📋 Istorya: <span class="font-bold ${lastHist.label === "YOPILGAN" ? "text-emerald-700" : ""}">${escapeHtml(lastHist.label)}</span>${lastHist.note ? ` — ${escapeHtml(lastHist.note)}` : ""} <span class="text-slate-400">(${escapeHtml(lastHist.time)})</span>
+                    📋 Istorya: <span class="font-bold ${lastHist.label === "ISH TUGATILDI" ? "text-emerald-700" : (lastHist.label === "Ish yopildi" ? "text-neutral-900" : "")}">${escapeHtml(lastHist.label)}</span>${lastHist.note ? ` — ${escapeHtml(lastHist.note)}` : ""} <span class="text-slate-400">(${escapeHtml(lastHist.time)})</span>
                   </div>
                 ` : ""}
-                ${o.status === "Topshirildi" && closerName ? `
-                  <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md mt-1">
-                    🟢 YOPILGAN • Usta: ${renderMiniMasterPill(closerName)}
+                ${o.status === "Topshirildi" ? `
+                  <div class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-600 px-2.5 py-0.5 rounded-md mt-1">
+                    <span>ISH TUGATILDI</span>
+                    ${closerName ? `<span class="font-normal text-emerald-100">• ${escapeHtml(closerName)}</span>` : ""}
                   </div>
                 ` : ""}
                 ${o.status === "Admin tekshiruvida" ? `
@@ -2021,7 +2022,7 @@
           ? "bg-red-50 rounded-2xl p-4 shadow-sm border-2 border-red-400 space-y-2.5 cursor-pointer"
           : "bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5 cursor-pointer";
         const lastHist = Array.isArray(o.history) && o.history.length ? o.history[0] : null;
-        const statusLabel = o.status === "Topshirildi" ? "YOPILGAN" : (delayed ? "Kechikkan" : o.status);
+        const statusLabel = o.status === "Topshirildi" ? "ISH TUGATILDI" : (delayed ? "Kechikkan" : o.status);
 
         return `
           <div onclick="openOrderDetail(${o.id})" class="${cardClass}">
@@ -2076,16 +2077,16 @@
         const hasVideo = Boolean(o.video);
         const closerName = o.closedByMaster || o.masterName || "";
         const isOtmen = o.status === "OTMEN";
-        const statusText = isOtmen ? "OTMEN" : "YOPILGAN";
+        const statusText = isOtmen ? "OTMEN" : "ISH TUGATILDI";
         return `
           <div onclick="openOrderDetail(${o.id})" class="bg-white rounded-2xl p-4 shadow-sm space-y-1.5 cursor-pointer hover:border-[#1849B8] border border-transparent">
             <div class="flex justify-between text-xs text-slate-400">
               <span>#${o.id} • ${escapeHtml(o.createdAt)}</span>
-              <span class="${isOtmen ? "text-rose-700" : "text-emerald-700"} font-bold">${statusText}</span>
+              <span class="${isOtmen ? "text-rose-700 bg-rose-50" : "text-white bg-emerald-600"} px-2 py-0.5 rounded font-bold">${statusText}</span>
             </div>
             <div class="font-bold text-slate-900">${escapeHtml(o.model)}</div>
             <div class="text-xs text-slate-600">👤 ${escapeHtml(o.clientName || "")} • 📍 ${escapeHtml(o.address)} • 📞 ${escapeHtml(o.phone)}</div>
-            ${closerName ? `<div class="text-xs font-semibold ${isOtmen ? "text-rose-700" : "text-emerald-700"} flex items-center gap-1.5 flex-wrap"><span>${isOtmen ? "❌ OTMEN qilgan:" : "🟢 YOPILGAN • Usta:"}</span> ${renderMiniMasterPill(closerName)}</div>` : ""}
+            ${closerName ? `<div class="text-xs font-semibold ${isOtmen ? "text-rose-700" : "text-emerald-700"} flex items-center gap-1.5 flex-wrap"><span>${isOtmen ? "❌ OTMEN qilgan:" : "🟢 ISH TUGATILDI:"}</span> ${renderMiniMasterPill(closerName)}</div>` : ""}
             ${o.workDone ? `<div class="text-xs text-slate-700 pt-1">${escapeHtml(o.workDone)}</div>` : ""}
             <div class="flex items-center justify-between pt-1">
               <button type="button" onclick="openOrderPhotosModal(${o.id}, event)" class="text-xs font-semibold text-[#1849B8]">🖼 Rasmlar (${photoCount}/6)${hasVideo ? " + 🎥" : ""}</button>
@@ -2200,5 +2201,3 @@
   </script>
 </body>
 </html>
-
-
