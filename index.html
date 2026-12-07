@@ -53,7 +53,6 @@
         <input id="clientAddress" type="text" placeholder="Toshkent sh., Chilonzor 6" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
       </div>
 
-      <!-- "Usta qo'shish +" faqat qora ro'yxat (select) ichida -->
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1">Usta tanlang</label>
         <select id="masterSelect" onchange="handleMasterSelectChange(this)" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-sm focus:outline-none focus:border-[#1849B8]">
@@ -66,7 +65,7 @@
       </button>
     </section>
 
-    <!-- USTALAR RO'YXATI VA PROFIL RASMLARI (tugmalarsiz, bosib profilga o'tish bilan) -->
+    <!-- USTALAR PROFILLARI (tugmalarsiz) -->
     <section class="bg-white rounded-2xl p-4 shadow-sm space-y-2.5">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-bold">Ustalar profillari</h2>
@@ -75,7 +74,7 @@
       <div id="adminMastersDirectory" class="flex gap-2.5 overflow-x-auto pb-1"></div>
     </section>
 
-    <!-- Buyurtmalar ro'yxati + Qidiruv + Filtrlar -->
+    <!-- BUYURTMALAR RO'YXATI -->
     <section class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
       <div class="flex items-center justify-between">
         <h2 class="text-lg font-bold">Buyurtmalar ro‘yxati</h2>
@@ -148,9 +147,8 @@
       <div id="masterOrdersList" class="space-y-3"></div>
     </section>
 
-    <!-- 2. BUYURTMA ICHIDA: ISTORYA + MA'LUMOTLAR + 6 TA RASM + 7-IXTIYORIY VIDEO + TOPSHIRISH -->
+    <!-- 2. BUYURTMA TAFSILOTI -->
     <section id="masterDetailTab" class="hidden space-y-4">
-
       <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3 border border-slate-200">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900">📋 Zayavka istoryasi</h3>
@@ -224,7 +222,7 @@
     <section id="masterHistoryTab" class="hidden space-y-3">
       <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
         <div>
-          <div class="text-xs text-slate-500">Yopilgan buyurtmalar</div>
+          <div class="text-xs text-slate-500">Yakunlangan buyurtmalar</div>
           <div id="historyCount" class="text-xl font-bold text-slate-900">0 ta</div>
         </div>
         <div class="text-right">
@@ -274,7 +272,6 @@
           </button>
         </div>
 
-        <!-- Bloklash va Profilni o'chirish faqat shu Profil oynasida -->
         <div id="adminMasterActionsBox" class="hidden grid grid-cols-2 gap-2 pt-1">
           <button id="toggleBlockMasterBtn" type="button" onclick="toggleBlockCurrentMaster()" class="py-2.5 px-3 rounded-xl text-xs font-bold transition"></button>
           <button id="deleteCurrentMasterBtn" type="button" onclick="deleteCurrentMaster()" class="py-2.5 px-3 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white transition">
@@ -293,7 +290,7 @@
       <div class="bg-white rounded-2xl p-4 shadow-sm space-y-2">
         <div class="font-bold text-sm text-slate-700">Shaxsiy statistika</div>
         <div class="flex justify-between text-sm">
-          <span class="text-slate-500">Jami yopilgan:</span>
+          <span class="text-slate-500">Jami yakunlangan:</span>
           <span id="profileDoneCount" class="font-bold">0 ta</span>
         </div>
         <div class="flex justify-between text-sm">
@@ -346,7 +343,7 @@
     </section>
   </main>
 
-  <!-- Pastki Navigatsiya (Usta oynasi uchun) -->
+  <!-- Pastki Navigatsiya -->
   <nav id="bottomNav" class="fixed bottom-0 inset-x-0 bg-[#1849B8] text-white flex justify-around py-2.5 text-xs z-20 shadow-lg">
     <button id="nav-orders" onclick="switchMasterTab('orders')" class="flex flex-col items-center font-semibold opacity-100">
       <span>📋</span><span>Buyurtmalar</span>
@@ -359,7 +356,7 @@
     </button>
   </nav>
 
-  <!-- Zayavka rasmlari va videosini ko'rish modal oynasi -->
+  <!-- Zayavka rasmlari va videosini ko'rish modali -->
   <div id="orderPhotosModal" onclick="closeOrderPhotosModal()" class="hidden fixed inset-0 bg-black/65 z-40 flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="bg-[#1849B8] text-white px-4 py-3 flex items-center justify-between">
@@ -415,7 +412,7 @@
 
   <script>
     const ADMIN_IDS = [5823147762];
-    const MAX_VIDEO_BYTES = 10 * 1024 * 1024; // 10 MB
+    const MAX_VIDEO_BYTES = 10 * 1024 * 1024;
 
     const ADD_MASTER_OPTION_KEY = "__ADD_MASTER__";
     const ALL_MASTERS_KEY = "__ALL_MASTERS__";
@@ -449,7 +446,7 @@
     let modalOrderId = null;
     let openedFromRole = null;
 
-    let appSettings = JSON.parse(localStorage.getItem("repair_app_settings_v1") || "null") || {
+    let appSettings = JSON.parse(localStorage.getItem("repair_app_settings_v2") || "null") || {
       delayHours: 2,
       alertsEnabled: true
     };
@@ -470,12 +467,10 @@
       return REMOVED_MASTERS.includes(String(name || "").trim().toLowerCase());
     }
 
-    let masters = JSON.parse(localStorage.getItem("repair_masters_v7") || "null") || [defaultMaster];
+    let masters = JSON.parse(localStorage.getItem("repair_masters_v8") || "null") || [defaultMaster];
     masters = masters.filter(m => !isRemovedMaster(m.name));
-    if (!masters.length) {
-      masters = [defaultMaster];
-    }
-    localStorage.setItem("repair_masters_v7", JSON.stringify(masters));
+    if (!masters.length) masters = [defaultMaster];
+    localStorage.setItem("repair_masters_v8", JSON.stringify(masters));
 
     function resolveInitialMasterProfile() {
       if (tgUserId > 0 && !isAdminUser) {
@@ -494,7 +489,7 @@
             blocked: false
           };
           masters.push(byTg);
-          localStorage.setItem("repair_masters_v7", JSON.stringify(masters));
+          localStorage.setItem("repair_masters_v8", JSON.stringify(masters));
         }
         return byTg.name;
       }
@@ -503,7 +498,7 @@
 
     let activeProfileMasterName = resolveInitialMasterProfile();
 
-    let orders = JSON.parse(localStorage.getItem("repair_orders_v12") || "null") || [
+    let orders = JSON.parse(localStorage.getItem("repair_orders_v13") || "null") || [
       {
         id: 109,
         clientName: "Ggjut",
@@ -533,23 +528,19 @@
     ];
 
     orders = orders.map(o => {
-      if (isRemovedMaster(o.masterName)) {
-        o.masterName = "Sanjar Neyatullayev";
-      }
-      if (isRemovedMaster(o.closedByMaster)) {
-        o.closedByMaster = "Sanjar Neyatullayev";
-      }
+      if (isRemovedMaster(o.masterName)) o.masterName = "Sanjar Neyatullayev";
+      if (isRemovedMaster(o.closedByMaster)) o.closedByMaster = "Sanjar Neyatullayev";
       return o;
     });
-    localStorage.setItem("repair_orders_v12", JSON.stringify(orders));
+    localStorage.setItem("repair_orders_v13", JSON.stringify(orders));
 
     function saveLocal() {
       try {
-        localStorage.setItem("repair_orders_v12", JSON.stringify(orders));
-        localStorage.setItem("repair_masters_v7", JSON.stringify(masters));
-        localStorage.setItem("repair_app_settings_v1", JSON.stringify(appSettings));
+        localStorage.setItem("repair_orders_v13", JSON.stringify(orders));
+        localStorage.setItem("repair_masters_v8", JSON.stringify(masters));
+        localStorage.setItem("repair_app_settings_v2", JSON.stringify(appSettings));
       } catch (e) {
-        forceAlert("Brauzer xotirasi to'ldi! 10 MB gacha videoni saqlash uchun kichikroq fayl yoki server/bot xotirasi ishlating.");
+        forceAlert("Brauzer xotirasi to'ldi! Kichikroq fayl ishlating.");
       }
     }
 
@@ -628,17 +619,13 @@
     function deleteCurrentMaster() {
       const m = getCurrentProfileMaster();
       const idx = masters.findIndex(item => item.id === m.id || item.name === m.name);
-      if (idx >= 0) {
-        removeMasterProfileByIndex(idx);
-      }
+      if (idx >= 0) removeMasterProfileByIndex(idx);
     }
 
     function openMasterAvatarByIndex(idx, ev) {
       if (ev) ev.stopPropagation();
       const m = masters[idx];
-      if (m && m.avatar) {
-        openFullPhoto(m.avatar, `${m.name} — Profil rasmi`);
-      }
+      if (m && m.avatar) openFullPhoto(m.avatar, `${m.name} — Profil rasmi`);
     }
 
     function renderAvatarInnerHtml(masterObj, fallbackName) {
@@ -675,8 +662,7 @@
       const file = event.target.files[0];
       if (!file) return;
       const m = getCurrentProfileMaster();
-      const base64 = await compressImageToBase64(file, 450, 0.78);
-      m.avatar = base64;
+      m.avatar = await compressImageToBase64(file, 450, 0.78);
       saveLocal();
       renderAll();
       notify(`${m.name} profil rasmi saqlandi!`);
@@ -692,9 +678,7 @@
 
     function viewCurrentMasterAvatar() {
       const m = getCurrentProfileMaster();
-      if (m && m.avatar) {
-        openFullPhoto(m.avatar, `${m.name} — Profil rasmi`);
-      }
+      if (m && m.avatar) openFullPhoto(m.avatar, `${m.name} — Profil rasmi`);
     }
 
     function getDelayLimitMs() {
@@ -998,9 +982,7 @@
       m.spec = newSpec;
       m.phone = newPhone;
       m.tg = newTg;
-      if (isAdminUser && newTgIdVal > 0) {
-        m.tgId = newTgIdVal;
-      }
+      if (isAdminUser && newTgIdVal > 0) m.tgId = newTgIdVal;
       activeProfileMasterName = newName;
 
       if (oldName !== newName) {
@@ -1020,9 +1002,9 @@
 
     function resetAllLocalData() {
       if (!isAdminUser) return;
-      localStorage.removeItem("repair_orders_v12");
-      localStorage.removeItem("repair_masters_v7");
-      localStorage.removeItem("repair_app_settings_v1");
+      localStorage.removeItem("repair_orders_v13");
+      localStorage.removeItem("repair_masters_v8");
+      localStorage.removeItem("repair_app_settings_v2");
       location.reload();
     }
 
@@ -1062,26 +1044,22 @@
     function onVideoSelect(event) {
       const file = event.target.files[0];
       if (!file) return;
-
       if (file.size > MAX_VIDEO_BYTES) {
         forceAlert("Video hajmi 10 MB dan oshmasligi kerak!");
         return;
       }
-
       const reader = new FileReader();
       reader.onload = ev => {
-        const videoDataUrl = ev.target.result;
-        selectedBase64Photos.video = videoDataUrl;
-
+        selectedBase64Photos.video = ev.target.result;
         const order = orders.find(o => o.id === selectedOrderId);
         if (order) {
-          order.video = videoDataUrl;
+          order.video = ev.target.result;
           saveLocal();
           renderAdminOrders();
           renderHistory();
         }
         buildPhotoInputs();
-        notify("Ixtiyoriy video biriktirildi (10 MB gacha)!");
+        notify("Video biriktirildi!");
       };
       reader.readAsDataURL(file);
     }
@@ -1089,7 +1067,6 @@
     function removeDetailVideo(ev) {
       if (ev) ev.stopPropagation();
       delete selectedBase64Photos.video;
-
       const order = orders.find(o => o.id === selectedOrderId);
       if (order && order.video) {
         delete order.video;
@@ -1132,12 +1109,10 @@
       const base64 = await compressImageToBase64(file);
       if (!order.photos) order.photos = {};
       order.photos[photoKey] = base64;
-
       if (selectedOrderId === orderId) {
         selectedBase64Photos[photoKey] = base64;
         buildPhotoInputs();
       }
-
       saveLocal();
       renderAll();
       openOrderPhotosModal(orderId);
@@ -1148,7 +1123,6 @@
       if (ev) ev.stopPropagation();
       const order = orders.find(o => o.id === orderId);
       if (!order) return;
-
       if (photoKey === "video") {
         delete order.video;
         if (selectedOrderId === orderId) {
@@ -1162,7 +1136,6 @@
           buildPhotoInputs();
         }
       }
-
       saveLocal();
       renderAll();
       openOrderPhotosModal(orderId);
@@ -1201,24 +1174,19 @@
           const vidUrl = order.video;
           const safeVidName = `zayavka_${order.id}_video.mp4`;
           if (!vidUrl && !canEdit) return "";
-
           return `
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
               <div class="text-sm font-semibold text-slate-900">🎥 ${f.label} <span class="text-[11px] font-normal text-slate-400">(ixtiyoriy, max 10 MB)</span></div>
               ${vidUrl ? `
                 <video src="${vidUrl}" controls playsinline class="w-full max-h-52 rounded-lg bg-black"></video>
                 <div class="grid ${canEdit ? "grid-cols-3" : "grid-cols-1"} gap-1.5">
-                  <button type="button" onclick="downloadModalPhotoByKey(${order.id}, 'video', '${safeVidName}', event)" class="py-1.5 px-2 rounded-lg bg-[#1849B8] text-white text-xs font-semibold text-center">
-                    Saqlash
-                  </button>
+                  <button type="button" onclick="downloadModalPhotoByKey(${order.id}, 'video', '${safeVidName}', event)" class="py-1.5 px-2 rounded-lg bg-[#1849B8] text-white text-xs font-semibold text-center">Saqlash</button>
                   ${canEdit ? `
                     <label class="py-1.5 px-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold text-center cursor-pointer">
                       Almashtirish
                       <input type="file" accept="video/*" class="hidden" onchange="onAdminModalPhotoUpload(${order.id}, 'video', event)" />
                     </label>
-                    <button type="button" onclick="deleteModalPhoto(${order.id}, 'video', event)" class="py-1.5 px-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-semibold text-center">
-                      O'chirish
-                    </button>
+                    <button type="button" onclick="deleteModalPhoto(${order.id}, 'video', event)" class="py-1.5 px-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-semibold text-center">O'chirish</button>
                   ` : ""}
                 </div>
               ` : `
@@ -1238,7 +1206,6 @@
         const safeName = `zayavka_${order.id}_${f.key}.jpg`;
         const isReq = f.required && !exempt;
         const tag = isReq ? "" : ` <span class="text-[11px] font-normal text-slate-400">(ixtiyoriy)</span>`;
-
         if (!url && !canEdit) return "";
 
         return `
@@ -1252,17 +1219,13 @@
                 </div>
               </div>
               <div class="grid ${canEdit ? "grid-cols-3" : "grid-cols-1"} gap-1.5">
-                <button type="button" onclick="downloadModalPhotoByKey(${order.id}, '${f.key}', '${safeName}', event)" class="py-1.5 px-2 rounded-lg bg-[#1849B8] text-white text-xs font-semibold text-center">
-                  Saqlash
-                </button>
+                <button type="button" onclick="downloadModalPhotoByKey(${order.id}, '${f.key}', '${safeName}', event)" class="py-1.5 px-2 rounded-lg bg-[#1849B8] text-white text-xs font-semibold text-center">Saqlash</button>
                 ${canEdit ? `
                   <label class="py-1.5 px-2 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold text-center cursor-pointer">
                     Almashtirish
                     <input type="file" accept="image/*" class="hidden" onchange="onAdminModalPhotoUpload(${order.id}, '${f.key}', event)" />
                   </label>
-                  <button type="button" onclick="deleteModalPhoto(${order.id}, '${f.key}', event)" class="py-1.5 px-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-semibold text-center">
-                    O'chirish
-                  </button>
+                  <button type="button" onclick="deleteModalPhoto(${order.id}, '${f.key}', event)" class="py-1.5 px-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-semibold text-center">O'chirish</button>
                 ` : ""}
               </div>
             ` : `
@@ -1285,11 +1248,8 @@
       }).filter(Boolean).join("");
 
       document.getElementById("photosModalBody").innerHTML = itemsHtml || `
-        <div class="text-center py-8 text-sm text-slate-500">
-          Ushbu zayavkaga hali rasm yoki video biriktirilmagan.
-        </div>
+        <div class="text-center py-8 text-sm text-slate-500">Ushbu zayavkaga hali rasm yoki video biriktirilmagan.</div>
       `;
-
       document.getElementById("orderPhotosModal").classList.remove("hidden");
     }
 
@@ -1316,11 +1276,7 @@
         masters.map(m =>
           `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${escapeHtml(m.phone)})${m.blocked ? " [BLOK]" : ""}</option>`
         ).join("");
-      if (currentVal && currentVal !== ADD_MASTER_OPTION_KEY) {
-        sel.value = currentVal;
-      } else {
-        sel.value = "";
-      }
+      sel.value = (currentVal && currentVal !== ADD_MASTER_OPTION_KEY) ? currentVal : "";
     }
 
     function handleMasterSelectChange(sel) {
@@ -1362,9 +1318,7 @@
       }
 
       let avatarBase64 = "";
-      if (avatarFile) {
-        avatarBase64 = await compressImageToBase64(avatarFile, 450, 0.78);
-      }
+      if (avatarFile) avatarBase64 = await compressImageToBase64(avatarFile, 450, 0.78);
 
       masters.push({
         id: `m_${Date.now()}`,
@@ -1383,7 +1337,7 @@
       document.getElementById("masterSelect").value = name;
       closeAddMasterModal();
       renderAll();
-      notify(`"${name}" uchun alohida profil yaratildi!`);
+      notify(`"${name}" uchun profil yaratildi!`);
     }
 
     function openDetailPhotoByKey(key, label, ev) {
@@ -1417,23 +1371,18 @@
                 </div>
                 <video src="${vidUrl}" controls playsinline class="w-full max-h-56 rounded-xl bg-black"></video>
                 <div class="grid ${locked ? "grid-cols-1" : "grid-cols-3"} gap-1.5 pt-0.5">
-                  <button type="button" onclick="downloadDetailPhotoByKey('video', '${safeVidName}', event)" class="py-1.5 px-2 rounded-lg bg-[#1849B8] text-white text-xs font-semibold text-center">
-                    Saqlash
-                  </button>
+                  <button type="button" onclick="downloadDetailPhotoByKey('video', '${safeVidName}', event)" class="py-1.5 px-2 rounded-lg bg-[#1849B8] text-white text-xs font-semibold text-center">Saqlash</button>
                   ${!locked ? `
                     <label class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold text-center cursor-pointer">
                       Almashtirish
                       <input type="file" accept="video/*" capture="environment" class="hidden" onchange="onVideoSelect(event)" />
                     </label>
-                    <button type="button" onclick="removeDetailVideo(event)" class="py-1.5 px-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold text-center">
-                      O'chirish
-                    </button>
+                    <button type="button" onclick="removeDetailVideo(event)" class="py-1.5 px-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold text-center">O'chirish</button>
                   ` : ""}
                 </div>
               </div>
             `;
           }
-
           return `
             <label class="block bg-white rounded-2xl p-3 shadow-sm border border-slate-200 ${locked ? "opacity-60 pointer-events-none" : "cursor-pointer hover:border-[#1849B8]"}">
               <input type="file" accept="video/*" capture="environment" class="hidden" onchange="onVideoSelect(event)" />
@@ -1472,17 +1421,13 @@
                 <span class="text-emerald-600 font-bold text-lg shrink-0">✓</span>
               </div>
               <div class="grid ${locked ? "grid-cols-1" : "grid-cols-3"} gap-1.5 pt-0.5">
-                <button type="button" onclick="downloadDetailPhotoByKey('${f.key}', '${safeName}', event)" class="py-1.5 px-2 rounded-lg bg-[#1849B8] text-white text-xs font-semibold text-center">
-                  Saqlash
-                </button>
+                <button type="button" onclick="downloadDetailPhotoByKey('${f.key}', '${safeName}', event)" class="py-1.5 px-2 rounded-lg bg-[#1849B8] text-white text-xs font-semibold text-center">Saqlash</button>
                 ${!locked ? `
                   <label class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold text-center cursor-pointer">
                     Almashtirish
                     <input type="file" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelect('${f.key}', event)" />
                   </label>
-                  <button type="button" onclick="removeDetailPhoto('${f.key}', event)" class="py-1.5 px-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold text-center">
-                    O'chirish
-                  </button>
+                  <button type="button" onclick="removeDetailPhoto('${f.key}', event)" class="py-1.5 px-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold text-center">O'chirish</button>
                 ` : ""}
               </div>
             </div>
@@ -1512,7 +1457,6 @@
       if (!file) return;
       const base64 = await compressImageToBase64(file);
       selectedBase64Photos[key] = base64;
-
       const order = orders.find(o => o.id === selectedOrderId);
       if (order) {
         if (!order.photos) order.photos = {};
@@ -1527,7 +1471,6 @@
     function removeDetailPhoto(key, ev) {
       if (ev) ev.stopPropagation();
       delete selectedBase64Photos[key];
-
       const order = orders.find(o => o.id === selectedOrderId);
       if (order && order.photos) {
         delete order.photos[key];
@@ -1559,9 +1502,9 @@
 
       const isAllMasters = selectedMaster === ALL_MASTERS_KEY || !selectedMaster;
       const assignedLabel = isAllMasters ? ALL_MASTERS_LABEL : selectedMaster;
-
       const nowMs = Date.now();
       const createdStr = new Date(nowMs).toLocaleString("uz-UZ");
+
       orders.unshift({
         id,
         clientName,
@@ -1596,10 +1539,7 @@
       document.getElementById("deviceModel").value = "";
       document.getElementById("clientAddress").value = "";
       renderAll();
-      notify(isAllMasters
-        ? `Zayavka #${id} hamma ustaga yuborildi!`
-        : `Zayavka #${id} (${selectedMaster}) ga yuborildi!`
-      );
+      notify(isAllMasters ? `Zayavka #${id} hamma ustaga yuborildi!` : `Zayavka #${id} (${selectedMaster}) ga yuborildi!`);
     }
 
     function acceptOrder(id, ev) {
@@ -1615,7 +1555,6 @@
       order.status = "Ishda";
       order.isBroadcast = false;
       order.masterName = actor;
-
       if (!Array.isArray(order.history)) order.history = [];
       order.history.unshift({
         label: "Qabul qilindi (Ishda)",
@@ -1634,7 +1573,7 @@
       const closedPerm = isOrderClosedPermanently(order);
 
       if (closedPerm) {
-        btn.innerText = "ISH TUGATILDI (Yakunlangan)";
+        btn.innerText = "ISH TUGATILDI";
         btn.disabled = !isAdminActor;
         btn.className = "w-full bg-emerald-600 text-white font-semibold py-3.5 rounded-xl shadow";
         return;
@@ -1652,7 +1591,7 @@
         btn.innerText = "OTMEN ni saqlash";
         btn.className = "w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition";
       } else if (isAdminActor) {
-        btn.innerText = "ISH TUGATILDI (Tasdiqlash)";
+        btn.innerText = "ISH TUGATILDI";
         btn.className = "w-full bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl shadow transition";
       } else {
         btn.innerText = "Admin tekshiruviga yuborish";
@@ -1753,19 +1692,16 @@
       if (!order) return;
 
       const isAdminActor = isAdminUser && currentRole === "admin";
-
       if (isOrderClosedPermanently(order) && !isAdminActor) {
         forceAlert("Bu zayavka yakunlangan — qayta ochilmaydi!");
         return;
       }
-
       if (!isAdminActor && isCurrentMasterBlocked()) {
         forceAlert("Siz bloklangansiz! Buyurtmani yubora olmaysiz.");
         return;
       }
 
       const skipPhotos = isAdminOtmenExempt(order);
-
       if (!skipPhotos) {
         for (const f of PHOTO_FIELDS) {
           if (f.required && !selectedBase64Photos[f.key]) {
@@ -1777,7 +1713,6 @@
 
       const workDone = document.getElementById("workDoneInput").value.trim();
       const price = Number(document.getElementById("servicePriceInput").value || 0);
-
       if (!skipPhotos && !workDone) {
         notify("Nima ish bajarilganini yozing!");
         return;
@@ -1788,7 +1723,6 @@
         ? order.masterName
         : currentMaster;
       const nowStr = new Date().toLocaleString("uz-UZ");
-
       const { video: vidData, ...onlyPhotos } = selectedBase64Photos;
 
       if (skipPhotos) {
@@ -1799,7 +1733,6 @@
         order.video = vidData || "";
         order.closedByMaster = order.closedByMaster || "Admin";
         order.closedAt = order.closedAt || nowStr;
-
         saveLocal();
         renderAll();
         notify(`Buyurtma #${order.id} rasmsiz OTMEN holatida saqlandi!`);
@@ -1823,10 +1756,9 @@
           by: closerName,
           time: nowStr
         });
-
         saveLocal();
         renderAll();
-        forceAlert(`Buyurtma #${order.id} Admin tekshiruviga yuborildi. Admin tasdiqlamaguncha yopilmaydi!`);
+        forceAlert(`Buyurtma #${order.id} Admin tekshiruviga yuborildi.`);
         goBackToList();
         return;
       }
@@ -1839,11 +1771,10 @@
       }
       order.closedAt = order.closedAt || nowStr;
 
-      const hasFinished = order.history.some(h => h.label === "ISH TUGATILDI");
-      if (!hasFinished) {
+      if (!order.history.some(h => h.label === "ISH TUGATILDI")) {
         order.history.unshift({
           label: "ISH TUGATILDI",
-          note: `${workDone} (${price.toLocaleString()} so'm) — Admin tomonidan yakunlandi`,
+          note: `${workDone} (${price.toLocaleString()} so'm)`,
           by: "Admin",
           time: nowStr
         });
@@ -1851,7 +1782,7 @@
 
       saveLocal();
       renderAll();
-      forceAlert(`Buyurtma #${order.id} bo'yicha ISH TUGATILDI deb belgilandi!`);
+      forceAlert(`Buyurtma #${order.id} bo'yicha ISH TUGATILDI!`);
       goBackToList();
     }
 
@@ -2094,7 +2025,7 @@
             </div>
           </div>
         `;
-      }).join("") : `<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-400">Sizda hali yopilgan buyurtmalar yo'q</div>`;
+      }).join("") : `<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-400">Sizda hali yakunlangan buyurtmalar yo'q</div>`;
     }
 
     function renderAll() {
