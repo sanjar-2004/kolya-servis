@@ -15,7 +15,6 @@
       <button id="backBtn" onclick="goBackToList()" class="hidden text-lg font-bold px-2 py-0.5 rounded hover:bg-white/15">←</button>
       <span id="headerTitle" class="text-lg font-semibold">Admin Panel</span>
     </div>
-    <!-- Faqat Admin uchun ko'rinadigan almashish tugmasi -->
     <button id="roleSwitchBtn" onclick="toggleRole()" class="hidden bg-white text-[#1849B8] text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition">
       Usta oynasi ⇄
     </button>
@@ -31,7 +30,7 @@
 
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1">Zayavka ID</label>
-        <input id="orderId" type="number" value="105" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+        <input id="orderId" type="number" value="110" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
       </div>
 
       <div>
@@ -54,7 +53,7 @@
         <input id="clientAddress" type="text" placeholder="Toshkent sh., Chilonzor 6" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
       </div>
 
-      <!-- Usta tanlang ro'yxati ichida "Usta qo'shish +" -->
+      <!-- "Usta qo'shish +" faqat qora ro'yxat (select) ichida -->
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1">Usta tanlang</label>
         <select id="masterSelect" onchange="handleMasterSelectChange(this)" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-sm focus:outline-none focus:border-[#1849B8]">
@@ -140,7 +139,7 @@
           id="masterSearch"
           type="text"
           oninput="renderMasterOrders()"
-          placeholder="Zayavka ID (#109), F.I.O yoki manzil..."
+          placeholder="Zayavka raqamini qidiring (masalan: 109)..."
           class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-9 py-2.5 text-sm focus:outline-none focus:border-[#1849B8]"
         />
         <button id="clearMasterSearch" onclick="clearSearch('master')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">✕</button>
@@ -149,10 +148,9 @@
       <div id="masterOrdersList" class="space-y-3"></div>
     </section>
 
-    <!-- 2. BUYURTMA ICHIDA: ISTORYA (ZAYAVKA USTIDA) + MA'LUMOTLAR + 6 TA RASM + 7-IXTIYORIY VIDEO + TOPSHIRISH -->
+    <!-- 2. BUYURTMA ICHIDA: ISTORYA + MA'LUMOTLAR + 6 TA RASM + 7-IXTIYORIY VIDEO + TOPSHIRISH -->
     <section id="masterDetailTab" class="hidden space-y-4">
 
-      <!-- ZAYAVKA ISTORYASI (ZAYAVKA USTIDA KO'RINIB TURADI) -->
       <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3 border border-slate-200">
         <div class="flex items-center justify-between">
           <h3 class="text-sm font-bold text-slate-900">📋 Zayavka istoryasi</h3>
@@ -186,11 +184,10 @@
         <div id="orderHistoryTimeline" class="space-y-2 pt-1 max-h-52 overflow-y-auto"></div>
       </div>
 
-      <!-- BUYURTMA ASOSIY MA'LUMOTLARI -->
       <div class="bg-white rounded-2xl p-4 shadow-sm space-y-1.5">
         <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="detailTitleId" class="text-lg font-bold">Buyurtma #104</span>
+            <span id="detailTitleId" class="text-lg font-bold">Buyurtma #109</span>
             <span id="detailStatusBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">Ishda</span>
           </div>
         </div>
@@ -201,10 +198,8 @@
         <div id="detailClosedByInfo" class="hidden mt-1.5"></div>
       </div>
 
-      <!-- 6 TA RASM + 7-IXTIYORIY VIDEO KARTOCHKALARI -->
       <div class="space-y-2.5" id="photosInputsContainer"></div>
 
-      <!-- BAJARILGAN ISH VA NARX -->
       <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1">Nima ish bajarildi?</label>
@@ -421,7 +416,6 @@
     const ADD_MASTER_OPTION_KEY = "__ADD_MASTER__";
     const ALL_MASTERS_KEY = "__ALL_MASTERS__";
     const ALL_MASTERS_LABEL = "Hamma ustaga yuborish";
-
     const REMOVED_MASTERS = ["javohir karimov", "sardorbek rustamov"];
 
     const PHOTO_FIELDS = [
@@ -468,12 +462,16 @@
       blocked: false
     };
 
-    let masters = JSON.parse(localStorage.getItem("repair_masters_v6") || "null") || [defaultMaster];
-    masters = masters.filter(m => !REMOVED_MASTERS.includes((m.name || "").trim().toLowerCase()));
+    function isRemovedMaster(name) {
+      return REMOVED_MASTERS.includes(String(name || "").trim().toLowerCase());
+    }
+
+    let masters = JSON.parse(localStorage.getItem("repair_masters_v7") || "null") || [defaultMaster];
+    masters = masters.filter(m => !isRemovedMaster(m.name));
     if (!masters.length) {
       masters = [defaultMaster];
     }
-    localStorage.setItem("repair_masters_v6", JSON.stringify(masters));
+    localStorage.setItem("repair_masters_v7", JSON.stringify(masters));
 
     function resolveInitialMasterProfile() {
       if (tgUserId > 0 && !isAdminUser) {
@@ -492,7 +490,7 @@
             blocked: false
           };
           masters.push(byTg);
-          localStorage.setItem("repair_masters_v6", JSON.stringify(masters));
+          localStorage.setItem("repair_masters_v7", JSON.stringify(masters));
         }
         return byTg.name;
       }
@@ -501,7 +499,7 @@
 
     let activeProfileMasterName = resolveInitialMasterProfile();
 
-    let orders = JSON.parse(localStorage.getItem("repair_orders_v10") || "null") || [
+    let orders = JSON.parse(localStorage.getItem("repair_orders_v11") || "null") || [
       {
         id: 109,
         clientName: "Ggjut",
@@ -530,10 +528,21 @@
       }
     ];
 
+    orders = orders.map(o => {
+      if (isRemovedMaster(o.masterName)) {
+        o.masterName = "Sanjar Neyatullayev";
+      }
+      if (isRemovedMaster(o.closedByMaster)) {
+        o.closedByMaster = "Sanjar Neyatullayev";
+      }
+      return o;
+    });
+    localStorage.setItem("repair_orders_v11", JSON.stringify(orders));
+
     function saveLocal() {
       try {
-        localStorage.setItem("repair_orders_v10", JSON.stringify(orders));
-        localStorage.setItem("repair_masters_v6", JSON.stringify(masters));
+        localStorage.setItem("repair_orders_v11", JSON.stringify(orders));
+        localStorage.setItem("repair_masters_v7", JSON.stringify(masters));
         localStorage.setItem("repair_app_settings_v1", JSON.stringify(appSettings));
       } catch (e) {
         forceAlert("Brauzer xotirasi to'ldi! 10 MB gacha videoni saqlash uchun kichikroq fayl yoki server/bot xotirasi ishlating.");
@@ -852,17 +861,7 @@
         activeProfileMasterName = found.name;
       }
       if (!found) {
-        found = {
-          id: "m_default",
-          tgId: tgUserId || 0,
-          name: activeProfileMasterName || "Usta",
-          spec: "Maishiy texnika ustasi",
-          phone: "+998 90 000 00 00",
-          tg: "@usta",
-          avatar: "",
-          ready: true,
-          blocked: false
-        };
+        found = defaultMaster;
         masters.push(found);
       }
       return found;
@@ -1024,8 +1023,8 @@
 
     function resetAllLocalData() {
       if (!isAdminUser) return;
-      localStorage.removeItem("repair_orders_v10");
-      localStorage.removeItem("repair_masters_v6");
+      localStorage.removeItem("repair_orders_v11");
+      localStorage.removeItem("repair_masters_v7");
       localStorage.removeItem("repair_app_settings_v1");
       location.reload();
     }
@@ -2201,4 +2200,5 @@
   </script>
 </body>
 </html>
+
 
