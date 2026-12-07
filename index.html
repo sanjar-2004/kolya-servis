@@ -1,1 +1,221 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ta'mirlash Telegram Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-900 font-sans pb-20">
 
+  <!-- Yuqori Header -->
+  <header class="bg-[#1849B8] text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-10 shadow">
+    <button id="backBtn" onclick="switchRole('admin')" class="hidden text-lg font-bold px-2">←</button>
+    <h1 id="headerTitle" class="text-lg font-semibold mx-auto">Admin Panel</h1>
+    <button onclick="toggleRole()" class="text-xs bg-white/20 px-2.5 py-1 rounded-full">
+      Rejimni almashtirish
+    </button>
+  </header>
+
+  <!-- 1. ADMIN PANEL OYNASI -->
+  <main id="adminView" class="p-4 space-y-4 max-w-md mx-auto">
+    <section class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+      <h2 class="text-xl font-bold">Yangi buyurtma yaratish</h2>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Zayavka ID</label>
+        <input id="orderId" type="number" value="105" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Klent tel raqam</label>
+        <input id="clientPhone" type="tel" placeholder="+998 90 123 45 67" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Model / brend</label>
+        <input id="deviceModel" type="text" placeholder="Samsung muzlatgich" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Adres</label>
+        <input id="clientAddress" type="text" placeholder="Toshkent sh., Chilonzor 6" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <button onclick="createOrder()" class="w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3 rounded-xl shadow transition">
+        Zayavka yuborish
+      </button>
+    </section>
+
+    <!-- Buyurtmalar ro'yxati -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm space-y-2.5">
+      <h2 class="text-lg font-bold">Buyurtmalar ro‘yxati</h2>
+      <div id="ordersList" class="space-y-2"></div>
+    </section>
+  </main>
+
+  <!-- 2. USTA (BUYURTMANI TOPSHIRISH) OYNASI -->
+  <main id="masterView" class="hidden p-4 space-y-4 max-w-md mx-auto">
+    <div class="bg-white rounded-2xl p-4 shadow-sm">
+      <div class="flex items-center gap-2 mb-1">
+        <span id="detailOrderId" class="text-lg font-bold">Buyurtma #104</span>
+        <span id="detailStatus" class="text-xs font-medium bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-md">Ishda</span>
+      </div>
+      <p id="detailTitle" class="text-slate-700 font-medium">Muzlatgich ta'mirlash</p>
+      <p id="detailMeta" class="text-xs text-slate-500 mt-1"></p>
+    </div>
+
+    <!-- Rasm biriktirish -->
+    <label class="block bg-white border-2 border-dashed border-slate-300 rounded-2xl p-6 text-center cursor-pointer hover:border-[#1849B8]">
+      <input id="photoInput" type="file" accept="image/*" class="hidden" onchange="previewPhoto(event)" />
+      <div id="photoPlaceholder" class="space-y-1 text-slate-600">
+        <div class="text-2xl">📷</div>
+        <div class="text-sm font-medium">Rasm biriktirish</div>
+      </div>
+      <img id="photoPreview" class="hidden max-h-44 mx-auto rounded-xl object-cover" />
+    </label>
+
+    <!-- Bajarilgan ish -->
+    <div class="space-y-1.5">
+      <label class="block text-sm font-medium">Nima ish bajarildi?</label>
+      <textarea id="workDone" rows="3" placeholder="Termostat almashtirildi va sovutish tekshirildi" class="w-full bg-white border border-slate-300 rounded-xl p-3 focus:outline-none focus:border-[#1849B8]"></textarea>
+    </div>
+
+    <!-- Xizmat narxi -->
+    <div class="space-y-1.5">
+      <label class="block text-sm font-medium">Xizmat narxi (so'm)</label>
+      <input id="servicePrice" type="number" value="180000" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold focus:outline-none focus:border-[#1849B8]" />
+    </div>
+
+    <button onclick="completeOrder()" class="w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow">
+      Topshirish
+    </button>
+  </main>
+
+  <!-- Pastki Navigatsiya (Usta oynasi uchun) -->
+  <nav id="bottomNav" class="hidden fixed bottom-0 inset-x-0 bg-[#1849B8] text-white flex justify-around py-2 text-xs">
+    <button onclick="showTab('orders')" class="flex flex-col items-center opacity-100 font-semibold">
+      <span>📋</span><span>Buyurtmalar</span>
+    </button>
+    <button onclick="showTab('history')" class="flex flex-col items-center opacity-75">
+      <span>🕒</span><span>Tarix</span>
+    </button>
+    <button onclick="showTab('profile')" class="flex flex-col items-center opacity-75">
+      <span>👤</span><span>Profil</span>
+    </button>
+  </nav>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    let currentRole = 'admin';
+    let selectedOrderId = 104;
+    let orders = [
+      { id: 104, model: 'Muzlatgich', phone: '+998 90 987 65 43', address: 'Chilonzor 9', status: 'Ishda', work: '', price: 180000 }
+    ];
+
+    function renderOrders() {
+      const list = document.getElementById('ordersList');
+      list.innerHTML = orders.map(o => `
+        <div onclick="openOrder(${o.id})" class="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+          <div>
+            <span class="font-bold">#${o.id}</span> ${o.model}
+            <div class="text-xs text-slate-500">${o.address} • ${o.phone}</div>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-md font-medium ${o.status === 'Ishda' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+            ${o.status}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function createOrder() {
+      const id = Number(document.getElementById('orderId').value);
+      const phone = document.getElementById('clientPhone').value.trim();
+      const model = document.getElementById('deviceModel').value.trim();
+      const address = document.getElementById('clientAddress').value.trim();
+
+      if (!phone || !model || !address) {
+        tg ? tg.showAlert("Barcha maydonlarni to'ldiring!") : alert("Barcha maydonlarni to'ldiring!");
+        return;
+      }
+
+      orders.unshift({ id, model, phone, address, status: 'Ishda', work: '', price: 0 });
+      document.getElementById('orderId').value = id + 1;
+      document.getElementById('clientPhone').value = '';
+      document.getElementById('deviceModel').value = '';
+      document.getElementById('clientAddress').value = '';
+      renderOrders();
+
+      // Backend API ga yuborish joyi:
+      // fetch('https://YOUR_API_URL/orders', { method: 'POST', body: JSON.stringify(...) })
+      if (tg) tg.HapticFeedback.notificationOccurred('success');
+    }
+
+    function openOrder(id) {
+      selectedOrderId = id;
+      const order = orders.find(o => o.id === id);
+      if (!order) return;
+
+      document.getElementById('detailOrderId').innerText = `Buyurtma #${order.id}`;
+      document.getElementById('detailTitle').innerText = `${order.model} ta'mirlash`;
+      document.getElementById('detailMeta').innerText = `${order.address} | Tel: ${order.phone}`;
+      document.getElementById('detailStatus').innerText = order.status;
+      document.getElementById('workDone').value = order.work || '';
+      document.getElementById('servicePrice').value = order.price || '';
+      switchRole('master');
+    }
+
+    function completeOrder() {
+      const order = orders.find(o => o.id === selectedOrderId);
+      if (!order) return;
+
+      order.work = document.getElementById('workDone').value;
+      order.price = Number(document.getElementById('servicePrice').value);
+      order.status = 'Topshirildi';
+
+      // Backend API ga FormData (rasm + ma'lumot) yuborish joyi
+      if (tg) tg.showAlert(`Buyurtma #${order.id} muvaffaqiyatli topshirildi!`);
+      switchRole('admin');
+    }
+
+    function previewPhoto(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const img = document.getElementById('photoPreview');
+      img.src = URL.createObjectURL(file);
+      img.classList.remove('hidden');
+      document.getElementById('photoPlaceholder').classList.add('hidden');
+    }
+
+    function switchRole(role) {
+      currentRole = role;
+      const isAdmin = role === 'admin';
+      document.getElementById('adminView').classList.toggle('hidden', !isAdmin);
+      document.getElementById('masterView').classList.toggle('hidden', isAdmin);
+      document.getElementById('backBtn').classList.toggle('hidden', isAdmin);
+      document.getElementById('bottomNav').classList.toggle('hidden', isAdmin);
+      document.getElementById('headerTitle').innerText = isAdmin ? 'Admin Panel' : 'Buyurtmalar';
+      renderOrders();
+    }
+
+    function toggleRole() {
+      switchRole(currentRole === 'admin' ? 'master' : 'admin');
+    }
+
+    function showTab(tab) {
+      if (tab === 'history') {
+        const done = orders.filter(o => o.status === 'Topshirildi');
+        alert(`Topshirilgan buyurtmalar soni: ${done.length}`);
+      }
+    }
+
+    renderOrders();
+  </script>
+</body>
+</html>
