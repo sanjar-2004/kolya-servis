@@ -44,6 +44,11 @@
       </div>
 
       <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Klent 2-tel nomer <span class="text-xs font-normal text-slate-400">(ixtiyoriy)</span></label>
+        <input id="clientPhone2" type="tel" placeholder="+998 91 765 43 21" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <div>
         <label class="block text-sm font-medium text-slate-700 mb-1">Model / brend</label>
         <input id="deviceModel" type="text" placeholder="Samsung muzlatgich" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
       </div>
@@ -195,6 +200,7 @@
         <p id="detailClientText" class="text-sm font-semibold text-slate-900"></p>
         <p id="detailModelText" class="text-slate-800 font-medium"></p>
         <p id="detailMetaText" class="text-xs text-slate-500 mt-1"></p>
+        <div id="detailCallButtons" class="flex items-center gap-2 pt-1 flex-wrap"></div>
         <div id="detailMasterInfo" class="pt-1"></div>
         <div id="detailClosedByInfo" class="hidden mt-1.5"></div>
       </div>
@@ -498,11 +504,12 @@
 
     let activeProfileMasterName = resolveInitialMasterProfile();
 
-    let orders = JSON.parse(localStorage.getItem("repair_orders_v13") || "null") || [
+    let orders = JSON.parse(localStorage.getItem("repair_orders_v14") || "null") || [
       {
         id: 109,
         clientName: "Ggjut",
         phone: "9665412882",
+        phone2: "",
         model: "Ckifhfj",
         address: "Ckifhfj",
         masterName: "Sanjar Neyatullayev",
@@ -532,11 +539,11 @@
       if (isRemovedMaster(o.closedByMaster)) o.closedByMaster = "Sanjar Neyatullayev";
       return o;
     });
-    localStorage.setItem("repair_orders_v13", JSON.stringify(orders));
+    localStorage.setItem("repair_orders_v14", JSON.stringify(orders));
 
     function saveLocal() {
       try {
-        localStorage.setItem("repair_orders_v13", JSON.stringify(orders));
+        localStorage.setItem("repair_orders_v14", JSON.stringify(orders));
         localStorage.setItem("repair_masters_v8", JSON.stringify(masters));
         localStorage.setItem("repair_app_settings_v2", JSON.stringify(appSettings));
       } catch (e) {
@@ -564,6 +571,30 @@
         .replace(/'/g, "&#39;");
     }
 
+    function cleanTelHref(raw) {
+      return String(raw || "").replace(/[^+\d]/g, "");
+    }
+
+    function formatPhonesDisplay(order) {
+      const p1 = (order.phone || "").trim();
+      const p2 = (order.phone2 || "").trim();
+      if (p1 && p2) return `${p1} / ${p2}`;
+      return p1 || p2 || "";
+    }
+
+    function renderCallButtonsHtml(order, extraClass = "") {
+      const t1 = cleanTelHref(order.phone);
+      const t2 = cleanTelHref(order.phone2);
+      const btns = [];
+      if (t1) {
+        btns.push(`<a href="tel:${t1}" onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-[#1849B8] text-slate-800 text-xs font-semibold inline-flex items-center gap-1 ${extraClass}">📞 Qo‘ng‘iroq</a>`);
+      }
+      if (t2) {
+        btns.push(`<a href="tel:${t2}" onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 hover:border-[#1849B8] text-[#1849B8] text-xs font-semibold inline-flex items-center gap-1 ${extraClass}">📞 2-tel</a>`);
+      }
+      return btns.join("");
+    }
+
     function getInitials(name) {
       if (!name) return "U";
       const parts = name.trim().split(/\s+/);
@@ -572,7 +603,11 @@
     }
 
     function isOrderClosedPermanently(order) {
-      return order && order.status === "Topshirildi";
+      return Boolean(order && order.status === "Topshirildi");
+    }
+
+    function isMediaLocked(order) {
+      return isOrderClosedPermanently(order);
     }
 
     function isCurrentMasterBlocked() {
@@ -1002,7 +1037,7 @@
 
     function resetAllLocalData() {
       if (!isAdminUser) return;
-      localStorage.removeItem("repair_orders_v13");
+      localStorage.removeItem("repair_orders_v14");
       localStorage.removeItem("repair_masters_v8");
       localStorage.removeItem("repair_app_settings_v2");
       location.reload();
@@ -1042,6 +1077,11 @@
     }
 
     function onVideoSelect(event) {
+      const order = orders.find(o => o.id === selectedOrderId);
+      if (isMediaLocked(order)) {
+        forceAlert("Ish tugatilgan! Video qo'shish yoki almashtirish mumkin emas.");
+        return;
+      }
       const file = event.target.files[0];
       if (!file) return;
       if (file.size > MAX_VIDEO_BYTES) {
@@ -1051,7 +1091,6 @@
       const reader = new FileReader();
       reader.onload = ev => {
         selectedBase64Photos.video = ev.target.result;
-        const order = orders.find(o => o.id === selectedOrderId);
         if (order) {
           order.video = ev.target.result;
           saveLocal();
@@ -1066,8 +1105,12 @@
 
     function removeDetailVideo(ev) {
       if (ev) ev.stopPropagation();
-      delete selectedBase64Photos.video;
       const order = orders.find(o => o.id === selectedOrderId);
+      if (isMediaLocked(order)) {
+        forceAlert("Ish tugatilgan! Videoni o'chirish mumkin emas.");
+        return;
+      }
+      delete selectedBase64Photos.video;
       if (order && order.video) {
         delete order.video;
         saveLocal();
@@ -1079,11 +1122,15 @@
     }
 
     async function onAdminModalPhotoUpload(orderId, photoKey, event) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      if (isMediaLocked(order)) {
+        forceAlert("Ish tugatilgan! Rasm yoki videoni o'zgartirish mumkin emas.");
+        return;
+      }
       if (!isAdminUser) return;
       const file = event.target.files[0];
       if (!file) return;
-      const order = orders.find(o => o.id === orderId);
-      if (!order) return;
 
       if (photoKey === "video") {
         if (file.size > MAX_VIDEO_BYTES) {
@@ -1123,6 +1170,10 @@
       if (ev) ev.stopPropagation();
       const order = orders.find(o => o.id === orderId);
       if (!order) return;
+      if (isMediaLocked(order)) {
+        forceAlert("Ish tugatilgan! Rasm yoki videoni o'chirish mumkin emas.");
+        return;
+      }
       if (photoKey === "video") {
         delete order.video;
         if (selectedOrderId === orderId) {
@@ -1166,7 +1217,8 @@
       document.getElementById("photosModalSubtitle").innerText = `${order.clientName || ""} • ${order.model}`;
 
       const photosObj = order.photos || {};
-      const canEdit = isAdminUser && currentRole === "admin";
+      const locked = isMediaLocked(order);
+      const canEdit = isAdminUser && currentRole === "admin" && !locked;
       const exempt = isAdminOtmenExempt(order);
 
       const itemsHtml = PHOTO_FIELDS.map(f => {
@@ -1356,7 +1408,7 @@
       const box = document.getElementById("photosInputsContainer");
       const order = orders.find(o => o.id === selectedOrderId);
       const exempt = isAdminOtmenExempt(order);
-      const locked = isOrderClosedPermanently(order) && !isAdminUser;
+      const locked = isMediaLocked(order);
 
       box.innerHTML = PHOTO_FIELDS.map(f => {
         if (f.isVideo) {
@@ -1383,8 +1435,9 @@
               </div>
             `;
           }
+          if (locked) return "";
           return `
-            <label class="block bg-white rounded-2xl p-3 shadow-sm border border-slate-200 ${locked ? "opacity-60 pointer-events-none" : "cursor-pointer hover:border-[#1849B8]"}">
+            <label class="block bg-white rounded-2xl p-3 shadow-sm border border-slate-200 cursor-pointer hover:border-[#1849B8]">
               <input type="file" accept="video/*" capture="environment" class="hidden" onchange="onVideoSelect(event)" />
               <div class="flex items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
@@ -1434,8 +1487,10 @@
           `;
         }
 
+        if (locked) return "";
+
         return `
-          <label class="block bg-white rounded-2xl p-3 shadow-sm border border-slate-200 ${locked ? "opacity-60 pointer-events-none" : "cursor-pointer hover:border-[#1849B8]"}">
+          <label class="block bg-white rounded-2xl p-3 shadow-sm border border-slate-200 cursor-pointer hover:border-[#1849B8]">
             <input type="file" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelect('${f.key}', event)" />
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3">
@@ -1453,11 +1508,15 @@
     }
 
     async function onPhotoSelect(key, event) {
+      const order = orders.find(o => o.id === selectedOrderId);
+      if (isMediaLocked(order)) {
+        forceAlert("Ish tugatilgan! Rasm qo'shish yoki almashtirish mumkin emas.");
+        return;
+      }
       const file = event.target.files[0];
       if (!file) return;
       const base64 = await compressImageToBase64(file);
       selectedBase64Photos[key] = base64;
-      const order = orders.find(o => o.id === selectedOrderId);
       if (order) {
         if (!order.photos) order.photos = {};
         order.photos[key] = base64;
@@ -1470,8 +1529,12 @@
 
     function removeDetailPhoto(key, ev) {
       if (ev) ev.stopPropagation();
-      delete selectedBase64Photos[key];
       const order = orders.find(o => o.id === selectedOrderId);
+      if (isMediaLocked(order)) {
+        forceAlert("Ish tugatilgan! Rasmni o'chirish mumkin emas.");
+        return;
+      }
+      delete selectedBase64Photos[key];
       if (order && order.photos) {
         delete order.photos[key];
         saveLocal();
@@ -1487,6 +1550,7 @@
       const id = Number(document.getElementById("orderId").value);
       const clientName = document.getElementById("clientName").value.trim();
       const phone = document.getElementById("clientPhone").value.trim();
+      const phone2 = document.getElementById("clientPhone2").value.trim();
       const model = document.getElementById("deviceModel").value.trim();
       const address = document.getElementById("clientAddress").value.trim();
       const selectedMaster = document.getElementById("masterSelect").value;
@@ -1509,6 +1573,7 @@
         id,
         clientName,
         phone,
+        phone2,
         model,
         address,
         masterName: assignedLabel,
@@ -1536,6 +1601,7 @@
       document.getElementById("orderId").value = id + 1;
       document.getElementById("clientName").value = "";
       document.getElementById("clientPhone").value = "";
+      document.getElementById("clientPhone2").value = "";
       document.getElementById("deviceModel").value = "";
       document.getElementById("clientAddress").value = "";
       renderAll();
@@ -1620,7 +1686,8 @@
       document.getElementById("detailStatusBadge").className = `text-xs font-semibold px-2.5 py-0.5 rounded-md ${badgeClass(order.status, isDelayed(order))}`;
       document.getElementById("detailClientText").innerText = `Mijoz: ${order.clientName}`;
       document.getElementById("detailModelText").innerText = order.model;
-      document.getElementById("detailMetaText").innerText = `${order.address} • Tel: ${order.phone}`;
+      document.getElementById("detailMetaText").innerText = `${order.address} • Tel: ${formatPhonesDisplay(order)}`;
+      document.getElementById("detailCallButtons").innerHTML = renderCallButtonsHtml(order);
 
       const detailMasterEl = document.getElementById("detailMasterInfo");
       if (order.isBroadcast || order.masterName === ALL_MASTERS_LABEL) {
@@ -1815,9 +1882,10 @@
       return list.filter(o =>
         String(o.id).toLowerCase().includes(clean) ||
         (o.clientName || "").toLowerCase().includes(clean) ||
-        o.phone.toLowerCase().includes(clean) ||
-        o.model.toLowerCase().includes(clean) ||
-        o.address.toLowerCase().includes(clean) ||
+        (o.phone || "").toLowerCase().includes(clean) ||
+        (o.phone2 || "").toLowerCase().includes(clean) ||
+        (o.model || "").toLowerCase().includes(clean) ||
+        (o.address || "").toLowerCase().includes(clean) ||
         (o.masterName || "").toLowerCase().includes(clean) ||
         (o.closedByMaster || "").toLowerCase().includes(clean) ||
         (o.status || "").toLowerCase().includes(clean)
@@ -1862,7 +1930,6 @@
           ? "p-3.5 rounded-xl bg-red-50 border-2 border-red-400 space-y-2 cursor-pointer hover:bg-red-100/60 transition"
           : "p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 cursor-pointer hover:border-[#1849B8] transition";
 
-        const cleanPhone = (o.phone || "").replace(/[^+\d]/g, "");
         const closerName = o.closedByMaster || o.masterName || "";
         const lastHist = Array.isArray(o.history) && o.history.length ? o.history[0] : null;
         const isBroadcast = o.isBroadcast || o.masterName === ALL_MASTERS_LABEL;
@@ -1877,7 +1944,7 @@
                   <span class="font-semibold text-slate-800">${escapeHtml(o.model)}</span>
                   <span class="text-xs px-2 py-0.5 rounded-md font-semibold ${badgeClass(o.status, delayed)}">${escapeHtml(statusLabel)}</span>
                 </div>
-                <div class="text-xs font-medium text-slate-700 mt-1">👤 ${escapeHtml(o.clientName || "Noma'lum")} • 📞 ${escapeHtml(o.phone)}</div>
+                <div class="text-xs font-medium text-slate-700 mt-1">👤 ${escapeHtml(o.clientName || "Noma'lum")} • 📞 ${escapeHtml(formatPhonesDisplay(o))}</div>
                 <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 flex-wrap">
                   <span>📍 ${escapeHtml(o.address)} •</span>
                   ${isBroadcast
@@ -1910,11 +1977,11 @@
               <div class="text-sm font-bold text-slate-900 whitespace-nowrap">${Number(o.price || 0).toLocaleString()} so'm</div>
             </div>
             ${o.workDone ? `<div class="text-xs text-slate-700 bg-white p-2 rounded-lg border border-slate-100">${escapeHtml(o.workDone)}</div>` : ""}
-            <div class="flex items-center gap-2 pt-1">
+            <div class="flex items-center gap-2 pt-1 flex-wrap">
               <button type="button" onclick="openOrderPhotosModal(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-[#1849B8] text-white text-xs font-semibold">
                 🖼 Rasmlar (${photoCount}/6)${hasVideo ? " + 🎥" : ""}
               </button>
-              ${cleanPhone ? `<a href="tel:${cleanPhone}" onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold">📞 Qo‘ng‘iroq</a>` : ""}
+              ${renderCallButtonsHtml(o)}
             </div>
           </div>
         `;
@@ -1969,13 +2036,16 @@
               <span class="text-xs px-2.5 py-1 rounded-md font-semibold text-right ${badgeClass(o.status, delayed)}">${escapeHtml(statusLabel)}</span>
             </div>
             <div class="text-xs text-slate-600">Manzil: ${escapeHtml(o.address)}</div>
-            <div class="text-xs text-slate-600">Tel: ${escapeHtml(o.phone)}</div>
+            <div class="text-xs text-slate-600">Tel: ${escapeHtml(formatPhonesDisplay(o))}</div>
             ${!isBroadcast && o.masterName ? `<div class="text-xs text-slate-600 flex items-center gap-1.5"><span>Usta:</span> ${renderMiniMasterPill(o.masterName)}</div>` : ""}
             ${lastHist ? `
               <div class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
                 📋 Oxirgi istorya: <span class="font-semibold">${escapeHtml(lastHist.label)}</span>${lastHist.note ? ` (${escapeHtml(lastHist.note)})` : ""}
               </div>
             ` : ""}
+            <div class="flex items-center gap-2 pt-0.5 flex-wrap">
+              ${renderCallButtonsHtml(o)}
+            </div>
             ${!isAssignedToMe
               ? `<div class="text-xs text-slate-500 font-medium">Boshqa ustaga biriktirilgan • Ko‘rish uchun bosing →</div>`
               : (blocked
@@ -2016,7 +2086,7 @@
               <span class="${isOtmen ? "text-rose-700 bg-rose-50" : "text-white bg-emerald-600"} px-2 py-0.5 rounded font-bold">${statusText}</span>
             </div>
             <div class="font-bold text-slate-900">${escapeHtml(o.model)}</div>
-            <div class="text-xs text-slate-600">👤 ${escapeHtml(o.clientName || "")} • 📍 ${escapeHtml(o.address)} • 📞 ${escapeHtml(o.phone)}</div>
+            <div class="text-xs text-slate-600">👤 ${escapeHtml(o.clientName || "")} • 📍 ${escapeHtml(o.address)} • 📞 ${escapeHtml(formatPhonesDisplay(o))}</div>
             ${closerName ? `<div class="text-xs font-semibold ${isOtmen ? "text-rose-700" : "text-emerald-700"} flex items-center gap-1.5 flex-wrap"><span>${isOtmen ? "❌ OTMEN qilgan:" : "🟢 ISH TUGATILDI:"}</span> ${renderMiniMasterPill(closerName)}</div>` : ""}
             ${o.workDone ? `<div class="text-xs text-slate-700 pt-1">${escapeHtml(o.workDone)}</div>` : ""}
             <div class="flex items-center justify-between pt-1">
