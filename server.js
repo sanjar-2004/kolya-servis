@@ -1,4 +1,3 @@
-
 const express = require("express");
 const cors = require("cors");
 
@@ -7,10 +6,22 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: "100kb" }));
 
-// Supabase sozlamalari
-const SUPABASE_URL = process.env.SUPABASE_URL;
-const SUPABASE_SECRET_KEY =
-  process.env.SUPABASE_SERVICE_ROLE_KEY;
+const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
+const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+
+const PORT = process.env.PORT || 3000;
+
+// Supabase sozlamalarini tekshirish
+function checkSupabase(res) {
+  if (!SUPABASE_URL || !SUPABASE_KEY) {
+    res.status(500).json({
+      success: false,
+      message: "SUPABASE_URL yoki SUPABASE_SERVICE_ROLE_KEY topilmadi"
+    });
+    return false;
+  }
+  return true;
+}
 
 // Asosiy sahifa
 app.get("/", (req, res) => {
@@ -28,31 +39,26 @@ app.get("/health", (req, res) => {
   });
 });
 
-// Supabase ulanishini tekshirish
+// Buyurtmalarni olish
 app.get("/api/orders", async (req, res) => {
-  try {
-    if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) {
-      return res.status(500).json({
-        success: false,
-        message: "Supabase sozlamalari topilmadi"
-      });
-    }
+  if (!checkSupabase(res)) return;
 
+  try {
     const response = await fetch(
-      `${SUPABASE_URL}/rest/v1/orders?select=id,order_data,created_at&order=created_at.desc&limit=20`,
+      `${SUPABASE_URL}/rest/v1/orders?select=id,order_data,created_at&order=created_at.desc&limit=100`,
       {
         headers: {
-          apikey: SUPABASE_SECRET_KEY,
-          Authorization: `Bearer ${SUPABASE_SECRET_KEY}`
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`
         }
       }
     );
 
-    const result = await response.json();
+    const data = await response.json();
 
     if (!response.ok) {
-      console.error("Supabase xatosi:", result);
-      return res.status(500).json({
+      console.error("Supabase:", data);
+      return res.status(response.status).json({
         success: false,
         message: "Buyurtmalarni olishda xatolik"
       });
@@ -60,29 +66,23 @@ app.get("/api/orders", async (req, res) => {
 
     res.json({
       success: true,
-      orders: result
+      orders: data
     });
 
   } catch (error) {
-    console.error("Server xatosi:", error);
-
+    console.error(error);
     res.status(500).json({
       success: false,
-      message: "Serverda xatolik"
+      message: "Server xatosi"
     });
   }
 });
 
-// Yangi buyurtma saqlash
+// Yangi buyurtma qo'shish
 app.post("/api/orders", async (req, res) => {
-  try {
-    if (!SUPABASE_URL || !SUPABASE_SECRET_KEY) {
-      return res.status(500).json({
-        success: false,
-        message: "Supabase sozlamalari topilmadi"
-      });
-    }
+  if (!checkSupabase(res)) return;
 
+  try {
     const order = req.body;
 
     if (
@@ -93,7 +93,7 @@ app.post("/api/orders", async (req, res) => {
     ) {
       return res.status(400).json({
         success: false,
-        message: "Buyurtma ma'lumotlari noto'g'ri"
+        message: "Buyurtma ma'lumotlari bo'sh"
       });
     }
 
@@ -103,8 +103,8 @@ app.post("/api/orders", async (req, res) => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          apikey: SUPABASE_SECRET_KEY,
-          Authorization: `Bearer ${SUPABASE_SECRET_KEY}`,
+          apikey: SUPABASE_KEY,
+          Authorization: `Bearer ${SUPABASE_KEY}`,
           Prefer: "return=representation"
         },
         body: JSON.stringify({
@@ -113,38 +113,32 @@ app.post("/api/orders", async (req, res) => {
       }
     );
 
-    const result = await response.json();
+    const data = await response.json();
 
     if (!response.ok) {
-      console.error("Supabase xatosi:", result);
-
-      return res.status(500).json({
+      console.error("Supabase:", data);
+      return res.status(response.status).json({
         success: false,
         message: "Buyurtmani saqlashda xatolik"
       });
     }
 
-    return res.status(201).json({
+    res.status(201).json({
       success: true,
-      message: "Buyurtma Supabase bazasiga saqlandi",
-      order: result[0]
+      message: "Buyurtma muvaffaqiyatli saqlandi",
+      order: data[0]
     });
 
   } catch (error) {
-    console.error("Server xatosi:", error);
-
+    console.error(error);
     res.status(500).json({
       success: false,
-      message: "Serverda xatolik yuz berdi"
+      message: "Server xatosi"
     });
   }
 });
 
 // Serverni ishga tushirish
-const PORT = process.env.PORT || 3000;
-
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(
-    `Kolya Servis ${PORT} portda ishlayapti`
-  );
+  console.log(`Kolya Servis ${PORT} portda ishlayapti`);
 });
