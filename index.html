@@ -70,7 +70,7 @@
       </button>
     </section>
 
-    <!-- USTALAR PROFILLARI (tugmalarsiz) -->
+    <!-- USTALAR PROFILLARI -->
     <section class="bg-white rounded-2xl p-4 shadow-sm space-y-2.5">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-bold">Ustalar profillari</h2>
@@ -417,6 +417,7 @@
   </div>
 
   <script>
+    const API_URL = "https://SIZNING-SERVER-DOMENINGIZ.uz";
     const ADMIN_IDS = [5823147762];
     const MAX_VIDEO_MB = 50;
     const MAX_VIDEO_BYTES = MAX_VIDEO_MB * 1024 * 1024;
@@ -554,6 +555,78 @@
       }
     }
 
+    async function syncFromServer() {
+      if (!API_URL || API_URL.includes("SIZNING-SERVER-DOMENINGIZ")) return;
+      try {
+        const res = await fetch(`${API_URL}/api/bootstrap`);
+        if (!res.ok) return;
+        const data = await res.json();
+
+        if (Array.isArray(data.masters) && data.masters.length) {
+          masters = data.masters.filter(m => !isRemovedMaster(m.name));
+          if (!masters.length) masters = [defaultMaster];
+          activeProfileMasterName = resolveInitialMasterProfile();
+        }
+        if (Array.isArray(data.orders) && data.orders.length) {
+          orders = data.orders;
+        }
+        saveLocal();
+        renderAll();
+      } catch (e) {
+        console.warn("Server sinxronizatsiyasi amalga oshmadi:", e);
+      }
+    }
+
+    async function pushOrderToServer(order) {
+      if (!API_URL || API_URL.includes("SIZNING-SERVER-DOMENINGIZ")) return;
+      try {
+        await fetch(`${API_URL}/api/orders`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(order)
+        });
+      } catch (e) {
+        console.warn("Zayavka serverga yuborilmadi:", e);
+      }
+    }
+
+    async function updateOrderOnServer(order) {
+      if (!API_URL || API_URL.includes("SIZNING-SERVER-DOMENINGIZ") || !order) return;
+      try {
+        await fetch(`${API_URL}/api/orders/${order.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(order)
+        });
+      } catch (e) {
+        console.warn("Zayavka serverda yangilanmadi:", e);
+      }
+    }
+
+    async function saveMasterToServer(master) {
+      if (!API_URL || API_URL.includes("SIZNING-SERVER-DOMENINGIZ") || !master) return;
+      try {
+        await fetch(`${API_URL}/api/masters`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(master)
+        });
+      } catch (e) {
+        console.warn("Usta serverga saqlanmadi:", e);
+      }
+    }
+
+    async function deleteMasterOnServer(masterId) {
+      if (!API_URL || API_URL.includes("SIZNING-SERVER-DOMENINGIZ") || !masterId) return;
+      try {
+        await fetch(`${API_URL}/api/masters/${encodeURIComponent(masterId)}`, {
+          method: "DELETE"
+        });
+      } catch (e) {
+        console.warn("Usta serverdan o'chirilmadi:", e);
+      }
+    }
+
     function notify(msg) {
       if (!appSettings.alertsEnabled) return;
       if (tg && tg.showAlert) tg.showAlert(msg);
@@ -627,6 +700,7 @@
       const m = getCurrentProfileMaster();
       m.blocked = !m.blocked;
       saveLocal();
+      saveMasterToServer(m);
       renderAll();
       forceAlert(m.blocked ? `${m.name} bloklandi!` : `${m.name} blokdan chiqarildi!`);
     }
@@ -650,6 +724,7 @@
         activeProfileMasterName = masters[0].name;
       }
       saveLocal();
+      deleteMasterOnServer(target.id);
       renderAll();
       forceAlert(`"${target.name}" profili o'chirildi!`);
     }
@@ -702,6 +777,7 @@
       const m = getCurrentProfileMaster();
       m.avatar = await compressImageToBase64(file, 450, 0.78);
       saveLocal();
+      saveMasterToServer(m);
       renderAll();
       notify(`${m.name} profil rasmi saqlandi!`);
     }
@@ -710,6 +786,7 @@
       const m = getCurrentProfileMaster();
       m.avatar = "";
       saveLocal();
+      saveMasterToServer(m);
       renderAll();
       notify("Profil rasmi o'chirildi!");
     }
@@ -795,6 +872,7 @@
 
       document.getElementById("historyNoteInput").value = "";
       saveLocal();
+      updateOrderOnServer(order);
       buildPhotoInputs();
       renderOrderHistoryTimeline(order);
 
@@ -829,6 +907,7 @@
       if (isOrderClosedPermanently(order) && !isAdminUser) return;
       order.history.splice(index, 1);
       saveLocal();
+      updateOrderOnServer(order);
       renderOrderHistoryTimeline(order);
       renderAdminOrders();
       renderMasterOrders();
@@ -947,7 +1026,7 @@
         resetBtn.classList.remove("hidden");
         actionsBox.classList.remove("hidden");
         profileSel.innerHTML = masters.map(m =>
-          `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${escapeHtml(m.phone)})</option>`
+          `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${escapeHtml(m.phone || "Tel yo'q")})</option>`
         ).join("");
         profileSel.value = activeProfileMasterName;
       } else {
@@ -981,7 +1060,7 @@
       document.getElementById("profileNameText").innerText = m.name;
       document.getElementById("profileIdBadge").innerText = `Usta #${mIndex >= 0 ? mIndex + 1 : 1}`;
       document.getElementById("profileSpecText").innerText = m.spec || "Maishiy texnika ustasi";
-      document.getElementById("profilePhoneText").innerText = `📞 ${m.phone}`;
+      document.getElementById("profilePhoneText").innerText = `📞 ${m.phone || "Kiritilmagan"}`;
       document.getElementById("profileTgText").innerText = `✈️ ${m.tg || "@usta"}`;
       document.getElementById("profileMasterTgIdText").innerText = m.tgId ? `🆔 Usta TG ID: ${m.tgId}` : "🆔 TG ID biriktirilmagan";
       document.getElementById("tgIdDebug").innerText = tgUserId ? `Sizning Telegram ID: ${tgUserId}` : "Vaqtinchalik lokal rejim";
@@ -1034,6 +1113,7 @@
       appSettings.alertsEnabled = document.getElementById("alertsEnabledToggle").checked;
 
       saveLocal();
+      saveMasterToServer(m);
       renderAll();
       forceAlert("Usta profili va sozlamalar saqlandi!");
     }
@@ -1104,6 +1184,7 @@
             else delete selectedBase64Photos.video;
             return;
           }
+          updateOrderOnServer(order);
           renderAdminOrders();
           renderHistory();
         }
@@ -1124,6 +1205,7 @@
       if (order && order.video) {
         delete order.video;
         saveLocal();
+        updateOrderOnServer(order);
         renderAdminOrders();
         renderHistory();
       }
@@ -1165,6 +1247,7 @@
             }
             return;
           }
+          updateOrderOnServer(order);
           renderAll();
           openOrderPhotosModal(orderId);
           notify("Video saqlandi!");
@@ -1181,6 +1264,7 @@
         buildPhotoInputs();
       }
       saveLocal();
+      updateOrderOnServer(order);
       renderAll();
       openOrderPhotosModal(orderId);
       notify("Rasm saqlandi!");
@@ -1208,6 +1292,7 @@
         }
       }
       saveLocal();
+      updateOrderOnServer(order);
       renderAll();
       openOrderPhotosModal(orderId);
       notify("O'chirildi!");
@@ -1346,7 +1431,7 @@
         `<option value="">Usta tanlang</option>` +
         `<option value="${ALL_MASTERS_KEY}">📢 ${ALL_MASTERS_LABEL}</option>` +
         masters.map(m =>
-          `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${escapeHtml(m.phone)})${m.blocked ? " [BLOK]" : ""}</option>`
+          `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${escapeHtml(m.phone || "TG ID: " + (m.tgId || "-"))}${m.blocked ? " [BLOK]" : ""})</option>`
         ).join("");
       sel.value = (currentVal && currentVal !== ADD_MASTER_OPTION_KEY) ? currentVal : "";
     }
@@ -1392,8 +1477,8 @@
       let avatarBase64 = "";
       if (avatarFile) avatarBase64 = await compressImageToBase64(avatarFile, 450, 0.78);
 
-      masters.push({
-        id: `m_${Date.now()}`,
+      const newMaster = {
+        id: tgIdVal > 0 ? `m_${tgIdVal}` : `m_${Date.now()}`,
         tgId: tgIdVal,
         name,
         spec,
@@ -1402,9 +1487,12 @@
         avatar: avatarBase64,
         ready: true,
         blocked: false
-      });
+      };
+
+      masters.push(newMaster);
       activeProfileMasterName = name;
       saveLocal();
+      saveMasterToServer(newMaster);
       renderMasterSelect();
       document.getElementById("masterSelect").value = name;
       closeAddMasterModal();
@@ -1541,6 +1629,7 @@
         if (!order.photos) order.photos = {};
         order.photos[key] = base64;
         saveLocal();
+        updateOrderOnServer(order);
         renderAdminOrders();
         renderHistory();
       }
@@ -1558,6 +1647,7 @@
       if (order && order.photos) {
         delete order.photos[key];
         saveLocal();
+        updateOrderOnServer(order);
         renderAdminOrders();
         renderHistory();
       }
@@ -1589,7 +1679,7 @@
       const nowMs = Date.now();
       const createdStr = new Date(nowMs).toLocaleString("uz-UZ");
 
-      orders.unshift({
+      const newOrder = {
         id,
         clientName,
         phone,
@@ -1615,9 +1705,12 @@
         video: "",
         createdAtMs: nowMs,
         createdAt: createdStr
-      });
+      };
 
+      orders.unshift(newOrder);
       saveLocal();
+      pushOrderToServer(newOrder);
+
       document.getElementById("orderId").value = "";
       document.getElementById("clientName").value = "";
       document.getElementById("clientPhone").value = "";
@@ -1649,6 +1742,7 @@
         time: new Date().toLocaleString("uz-UZ")
       });
       saveLocal();
+      updateOrderOnServer(order);
       renderAll();
       openOrderDetail(id);
     }
@@ -1821,6 +1915,7 @@
         order.closedByMaster = order.closedByMaster || "Admin";
         order.closedAt = order.closedAt || nowStr;
         saveLocal();
+        updateOrderOnServer(order);
         renderAll();
         notify(`Buyurtma #${order.id} rasmsiz OTMEN holatida saqlandi!`);
         goBackToList();
@@ -1844,6 +1939,7 @@
           time: nowStr
         });
         saveLocal();
+        updateOrderOnServer(order);
         renderAll();
         forceAlert(`Buyurtma #${order.id} Admin tekshiruviga yuborildi.`);
         goBackToList();
@@ -1868,6 +1964,7 @@
       }
 
       saveLocal();
+      updateOrderOnServer(order);
       renderAll();
       forceAlert(`Buyurtma #${order.id} bo'yicha ISH TUGATILDI!`);
       goBackToList();
@@ -2214,11 +2311,13 @@
       const m = getCurrentProfileMaster();
       m.ready = ready;
       saveLocal();
+      saveMasterToServer(m);
       updateReadyBadge(ready, Boolean(m.blocked));
       renderAdminMastersDirectory();
     }
 
     syncRoleUI();
+    syncFromServer();
   </script>
 </body>
 </html>
