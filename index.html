@@ -55,11 +55,11 @@
 
   <!-- Yuqori Header -->
   <header class="bg-[#1849B8] text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-20 shadow">
-    <div class="flex items-center gap-2">
-      <button id="backBtn" onclick="goBackToList()" class="hidden text-lg font-bold px-2 py-0.5 rounded hover:bg-white/15">←</button>
-      <span id="headerTitle" class="text-lg font-semibold">Admin Panel</span>
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="backBtn" onclick="goBackToList()" class="hidden text-lg font-bold px-2 py-0.5 rounded hover:bg-white/15 shrink-0">←</button>
+      <span id="headerTitle" class="text-lg font-semibold truncate">Admin Panel</span>
     </div>
-    <button id="roleSwitchBtn" onclick="toggleRole()" class="hidden bg-white text-[#1849B8] text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition">
+    <button id="roleSwitchBtn" onclick="toggleRole()" class="hidden bg-white text-[#1849B8] text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition shrink-0">
       Usta oynasi ⇄
     </button>
   </header>
@@ -67,9 +67,9 @@
   <!-- ADMIN PANEL -->
   <main id="adminView" class="hidden p-4 space-y-4 max-w-md mx-auto">
     <section class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <h2 class="text-xl font-bold">Yangi buyurtma yaratish</h2>
-        <span class="text-xs bg-blue-50 text-[#1849B8] font-medium px-2.5 py-1 rounded-full">Dispatcher</span>
+        <span class="text-xs bg-blue-50 text-[#1849B8] font-medium px-2.5 py-1 rounded-full shrink-0">Dispatcher</span>
       </div>
 
       <div>
@@ -107,8 +107,19 @@
         <input id="deviceProblem" type="text" placeholder="Masalan: Sovutmayapti yoki yoqilmayapti" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
       </div>
 
-      <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Usta tanlang</label>
+      <div class="space-y-1.5">
+        <label for="masterSearchInput" class="block text-sm font-medium text-slate-700">Usta qidiruv</label>
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input
+            id="masterSearchInput"
+            type="text"
+            oninput="renderMasterSelect()"
+            placeholder="Usta ismi, tel yoki 'Hamma'..."
+            class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-8 py-2 text-sm focus:outline-none focus:border-[#1849B8] focus:bg-white"
+          />
+          <button id="clearMasterSelectSearch" type="button" onclick="clearMasterSelectSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">✕</button>
+        </div>
         <select id="masterSelect" onchange="handleMasterSelectChange(this)" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-sm focus:outline-none focus:border-[#1849B8]">
           <option value="">Usta tanlang</option>
         </select>
@@ -121,14 +132,25 @@
 
     <!-- FAQAT ADMIN PANELDA KO'RINADIGAN PRINTER BO'LIMI -->
     <section id="adminPrinterSection" class="bg-white rounded-2xl p-4 shadow-sm space-y-3 border border-blue-100">
-      <div class="flex items-center justify-between">
-        <h2 class="text-base font-bold text-slate-900">🖨 Printer va ma'lumot chiqarish</h2>
-        <span class="text-[11px] font-medium text-[#1849B8] bg-blue-50 px-2 py-0.5 rounded-full">Admin panel</span>
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-base font-bold text-slate-900 leading-tight">🖨 Printer va ma'lumot chiqarish</h2>
+        <span class="text-[11px] font-medium text-[#1849B8] bg-blue-50 px-2.5 py-1 rounded-full whitespace-nowrap shrink-0">Admin panel</span>
       </div>
 
-      <div>
-        <label class="block text-xs font-medium text-slate-600 mb-1">Zayavkani tanlang</label>
-        <select id="adminPrintOrderSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#1849B8]"></select>
+      <div class="space-y-1.5">
+        <label for="adminPrintOrderSearch" class="block text-xs font-medium text-slate-600">Zayavka qidiruv</label>
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input
+            id="adminPrintOrderSearch"
+            type="text"
+            oninput="renderAdminPrinterOrderSelect()"
+            placeholder="ID, mijoz ismi, tel yoki model..."
+            class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-8 py-2 text-sm focus:outline-none focus:border-[#1849B8] focus:bg-white"
+          />
+          <button id="clearPrintOrderSearch" type="button" onclick="clearPrintOrderSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">✕</button>
+        </div>
+        <select id="adminPrintOrderSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#1849B8] truncate"></select>
       </div>
 
       <div>
@@ -148,18 +170,18 @@
 
     <!-- USTALAR PROFILLARI -->
     <section class="bg-white rounded-2xl p-4 shadow-sm space-y-2.5">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <h2 class="text-base font-bold">Ustalar profillari</h2>
-        <span id="adminMastersCount" class="text-xs text-slate-500 font-medium">0 ta usta</span>
+        <span id="adminMastersCount" class="text-xs text-slate-500 font-medium shrink-0">0 ta usta</span>
       </div>
       <div id="adminMastersDirectory" class="flex gap-2.5 overflow-x-auto pb-1"></div>
     </section>
 
     <!-- BUYURTMALAR RO'YXATI -->
     <section class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-2">
         <h2 class="text-lg font-bold">Buyurtmalar ro‘yxati</h2>
-        <span id="adminCount" class="text-xs text-slate-500 font-medium">0 ta</span>
+        <span id="adminCount" class="text-xs text-slate-500 font-medium shrink-0">0 ta</span>
       </div>
 
       <div class="relative">
@@ -728,32 +750,66 @@
         .replace(/'/g, "&#39;");
     }
 
+    function shortText(str, maxLen = 20) {
+      const clean = String(str || "").trim();
+      if (!clean) return "";
+      return clean.length > maxLen ? `${clean.slice(0, maxLen)}…` : clean;
+    }
+
     function canUseAdminPrinter() {
       return isAdminUser && currentRole === "admin";
     }
 
+    function clearPrintOrderSearch() {
+      const input = document.getElementById("adminPrintOrderSearch");
+      if (input) input.value = "";
+      renderAdminPrinterOrderSelect();
+    }
+
     function renderAdminPrinterOrderSelect() {
       const sel = document.getElementById("adminPrintOrderSelect");
+      const searchInput = document.getElementById("adminPrintOrderSearch");
+      const clearBtn = document.getElementById("clearPrintOrderSearch");
       const printerSection = document.getElementById("adminPrinterSection");
       if (!sel || !printerSection) return;
 
       printerSection.classList.toggle("hidden", !canUseAdminPrinter());
       if (!canUseAdminPrinter()) return;
 
+      const rawQ = (searchInput?.value || "").replace("#", "").trim().toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle("hidden", !rawQ);
+
       const prevVal = sel.value;
-      if (!orders.length) {
-        sel.innerHTML = `<option value="">Zayavkalar mavjud emas</option>`;
+      const filtered = rawQ
+        ? orders.filter(o =>
+            String(o.id).toLowerCase().includes(rawQ) ||
+            (o.clientName || "").toLowerCase().includes(rawQ) ||
+            (o.phone || "").toLowerCase().includes(rawQ) ||
+            (o.phone2 || "").toLowerCase().includes(rawQ) ||
+            (o.model || "").toLowerCase().includes(rawQ) ||
+            (o.problem || "").toLowerCase().includes(rawQ) ||
+            (o.address || "").toLowerCase().includes(rawQ)
+          )
+        : orders;
+
+      if (!filtered.length) {
+        sel.innerHTML = `<option value="">Mos zayavka topilmadi</option>`;
         return;
       }
 
-      sel.innerHTML = orders.map(o =>
-        `<option value="${o.id}">#${o.id} — ${escapeHtml(o.clientName || "Mijoz")} (${escapeHtml(o.model || "")})</option>`
-      ).join("");
+      sel.innerHTML = filtered.map(o => {
+        const clientShort = shortText(o.clientName || "Mijoz", 16);
+        const modelShort = shortText(o.model || "", 18);
+        const label = modelShort ? `#${o.id} — ${clientShort} (${modelShort})` : `#${o.id} — ${clientShort}`;
+        return `<option value="${o.id}">${escapeHtml(label)}</option>`;
+      }).join("");
 
-      if (prevVal && orders.some(o => String(o.id) === String(prevVal))) {
+      if (prevVal && filtered.some(o => String(o.id) === String(prevVal))) {
         sel.value = prevVal;
-      } else if (selectedOrderId && orders.some(o => o.id === selectedOrderId)) {
+      } else if (selectedOrderId && filtered.some(o => o.id === selectedOrderId)) {
         sel.value = String(selectedOrderId);
+      } else {
+        sel.value = String(filtered[0].id);
       }
     }
 
@@ -1166,16 +1222,16 @@
       countLbl.innerText = `${masters.length} ta usta`;
       dir.innerHTML = masters.map((m, idx) => {
         const isBlocked = Boolean(m.blocked);
+        const statusText = isBlocked ? "● Bloklangan" : (m.ready !== false ? "● Tayyor" : "● Band");
+        const statusColor = isBlocked ? "text-red-700" : (m.ready !== false ? "text-emerald-600" : "text-amber-600");
         return `
-          <div onclick="openMasterProfileFromAdmin(${idx})" class="min-w-[165px] p-2.5 rounded-xl ${isBlocked ? "bg-red-50/70 border-red-300" : "bg-slate-50 border-slate-200"} border hover:border-[#1849B8] flex items-center gap-2.5 cursor-pointer shrink-0 transition">
+          <div onclick="openMasterProfileFromAdmin(${idx})" class="w-[185px] p-2.5 rounded-xl ${isBlocked ? "bg-red-50/70 border-red-300" : "bg-slate-50 border-slate-200"} border hover:border-[#1849B8] flex items-center gap-2.5 cursor-pointer shrink-0 transition">
             <div onclick="openMasterAvatarByIndex(${idx}, event)" class="w-10 h-10 rounded-full bg-blue-100 text-[#1849B8] text-xs font-bold flex items-center justify-center overflow-hidden border border-slate-300 shrink-0">
               ${renderAvatarInnerHtml(m, m.name)}
             </div>
-            <div class="min-w-0">
+            <div class="min-w-0 flex-1">
               <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.name)}</div>
-              <div class="text-[10px] ${isBlocked ? "text-red-700" : (m.ready !== false ? "text-emerald-600" : "text-amber-600")} font-semibold">
-                ${isBlocked ? "● Bloklangan" : (m.ready !== false ? "● Tayyor" : "● Band")}
-              </div>
+              <div class="text-[11px] ${statusColor} font-semibold truncate">${statusText}</div>
             </div>
           </div>
         `;
@@ -1600,17 +1656,48 @@
       document.getElementById("imgModal").classList.remove("hidden");
     }
 
+    function clearMasterSelectSearch() {
+      const input = document.getElementById("masterSearchInput");
+      if (input) input.value = "";
+      renderMasterSelect();
+    }
+
     function renderMasterSelect() {
       const sel = document.getElementById("masterSelect");
+      const searchInput = document.getElementById("masterSearchInput");
+      const clearBtn = document.getElementById("clearMasterSelectSearch");
       const currentVal = sel.value;
-      sel.innerHTML =
-        `<option value="${ADD_MASTER_OPTION_KEY}">➕ Usta qo‘shish +</option>` +
-        `<option value="">Usta tanlang</option>` +
-        `<option value="${ALL_MASTERS_KEY}">📢 ${ALL_MASTERS_LABEL}</option>` +
-        masters.map(m =>
+
+      const rawQ = (searchInput?.value || "").trim().toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle("hidden", !rawQ);
+
+      const showAllBroadcast = !rawQ || ALL_MASTERS_LABEL.toLowerCase().includes(rawQ) || "hamma".includes(rawQ) || "umumiy".includes(rawQ);
+      const filteredMasters = rawQ
+        ? masters.filter(m =>
+            (m.name || "").toLowerCase().includes(rawQ) ||
+            (m.phone || "").toLowerCase().includes(rawQ) ||
+            (m.spec || "").toLowerCase().includes(rawQ) ||
+            String(m.tgId || "").includes(rawQ)
+          )
+        : masters;
+
+      const options = [`<option value="">Usta tanlang</option>`];
+      if (showAllBroadcast) {
+        options.push(`<option value="${ALL_MASTERS_KEY}">📢 ${ALL_MASTERS_LABEL}</option>`);
+      }
+      filteredMasters.forEach(m => {
+        options.push(
           `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${escapeHtml(m.phone || "TG ID: " + (m.tgId || "-"))}${m.blocked ? " [BLOK]" : ""})</option>`
-        ).join("");
-      sel.value = (currentVal && currentVal !== ADD_MASTER_OPTION_KEY) ? currentVal : "";
+        );
+      });
+      options.push(`<option value="${ADD_MASTER_OPTION_KEY}">➕ Usta qo‘shish +</option>`);
+
+      sel.innerHTML = options.join("");
+      if (currentVal && currentVal !== ADD_MASTER_OPTION_KEY && Array.from(sel.options).some(opt => opt.value === currentVal)) {
+        sel.value = currentVal;
+      } else {
+        sel.value = "";
+      }
     }
 
     function handleMasterSelectChange(sel) {
@@ -1847,12 +1934,16 @@
         notify("Zayavka ID, Mijoz F.I.O, tel raqam, model va adresni to'ldiring!");
         return;
       }
+      if (!selectedMaster) {
+        notify("Iltimos, ustani yoki 'Hamma ustaga yuborish' ni tanlang!");
+        return;
+      }
       if (orders.some(o => o.id === id)) {
         notify(`#${id} raqamli zayavka allaqachon mavjud!`);
         return;
       }
 
-      const isAllMasters = selectedMaster === ALL_MASTERS_KEY || !selectedMaster;
+      const isAllMasters = selectedMaster === ALL_MASTERS_KEY;
       const assignedLabel = isAllMasters ? ALL_MASTERS_LABEL : selectedMaster;
       const nowMs = Date.now();
       const createdStr = new Date(nowMs).toLocaleString("uz-UZ");
@@ -1897,6 +1988,8 @@
       document.getElementById("deviceModel").value = "";
       document.getElementById("clientAddress").value = "";
       document.getElementById("deviceProblem").value = "";
+      document.getElementById("masterSearchInput").value = "";
+      document.getElementById("masterSelect").value = "";
       renderAll();
       notify(isAllMasters ? `Zayavka #${id} hamma ustaga yuborildi!` : `Zayavka #${id} (${selectedMaster}) ga yuborildi!`);
     }
