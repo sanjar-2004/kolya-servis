@@ -51,7 +51,7 @@
     }
   </style>
 </head>
-<body class="bg-[#F2F4F8] text-slate-900 font-sans pb-24">
+<body class="bg-[#F2F4F8] text-slate-900 font-sans pb-28">
 
   <!-- Yuqori Header -->
   <header class="bg-[#1849B8] text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-20 shadow">
@@ -64,237 +64,234 @@
     </button>
   </header>
 
-  <!-- ADMIN PANEL (3 TA BO'LIM) -->
-  <main id="adminView" class="hidden p-4 space-y-3.5 max-w-md mx-auto">
+  <!-- ADMIN PANEL (3 TA BO'LIM — PASTKI PANEL ORQALI BOSHQARILADI) -->
+  <main id="adminView" class="hidden p-4 space-y-4 max-w-md mx-auto">
 
-    <!-- BO'LIM 1: YANGI BUYURTMA YARATISH & USTA TANLASH (BOSHLANISHDA YOPIQ) -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <button
-        type="button"
-        onclick="toggleAdminSection('sec1')"
-        class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left hover:bg-slate-50/80 transition"
-      >
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-7 h-7 rounded-lg bg-[#1849B8] text-white text-xs font-bold flex items-center justify-center shrink-0">1</span>
-          <div class="min-w-0">
-            <div class="text-sm font-bold text-slate-900 truncate">Yangi buyurtma &amp; Usta tanlash</div>
-            <div class="text-[11px] text-slate-500 truncate">Zayavka ochish va ustani biriktirish</div>
-          </div>
-        </div>
-        <span id="sec1Arrow" class="text-slate-500 text-sm font-bold transition-transform">▼</span>
-      </button>
-
-      <div id="sec1Body" class="hidden px-4 pb-4 pt-2 border-t border-slate-100 space-y-3">
+    <!-- BO'LIM 1: YANGI BUYURTMA YARATISH & USTA TANLASH -->
+    <section id="sec1Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+      <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-100">
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Zayavka ID</label>
-          <input id="orderId" type="number" placeholder="Masalan: 119" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+          <h2 class="text-base font-bold text-slate-900">1-bo‘lim: Yangi buyurtma &amp; Usta tanlash</h2>
+          <p class="text-xs text-slate-500">Zayavka ochish va ustani biriktirish</p>
         </div>
-
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Mijoz F.I.O</label>
-          <input id="clientName" type="text" placeholder="Ali Valiyev" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Klent tel raqam</label>
-          <input id="clientPhone" type="tel" placeholder="+998 90 123 45 67" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Klent 2-tel nomer <span class="text-xs font-normal text-slate-400">(ixtiyoriy)</span></label>
-          <input id="clientPhone2" type="tel" placeholder="+998 91 765 43 21" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Model / brend</label>
-          <input id="deviceModel" type="text" placeholder="Samsung muzlatgich" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Adres</label>
-          <input id="clientAddress" type="text" placeholder="Toshkent sh., Chilonzor 6" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
-        </div>
-
-        <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Mahsulot muammosi</label>
-          <input id="deviceProblem" type="text" placeholder="Masalan: Sovutmayapti yoki yoqilmayapti" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
-        </div>
-
-        <!-- USTA TANLASH (LUPA QIDIRUV) -->
-        <div class="space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <label for="masterSearchInput" class="block text-sm font-medium text-slate-700">Usta tanlash (qidiruv)</label>
-            <button type="button" onclick="openAddMasterModal()" class="text-xs font-semibold text-[#1849B8] hover:underline">+ Usta qo‘shish</button>
-          </div>
-
-          <div class="relative">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
-            <input
-              id="masterSearchInput"
-              type="text"
-              onfocus="showMasterSearchDropdown()"
-              oninput="renderMasterSearchDropdown()"
-              placeholder="Usta ismi, tel yoki 'hamma' deb yozing..."
-              class="w-full border border-slate-300 rounded-xl pl-10 pr-8 py-2.5 text-sm bg-white focus:outline-none focus:border-[#1849B8]"
-            />
-            <button id="clearMasterSearchInput" type="button" onclick="clearSelectedMaster()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">✕</button>
-          </div>
-
-          <div id="selectedMasterChip" class="hidden items-center justify-between gap-2 bg-blue-50 border border-blue-200 text-[#1849B8] rounded-xl px-3 py-2 text-xs font-semibold">
-            <span id="selectedMasterChipText"></span>
-            <button type="button" onclick="clearSelectedMaster()" class="text-slate-500 hover:text-red-600 font-bold">✕</button>
-          </div>
-
-          <div id="masterSearchResults" class="hidden border border-slate-200 rounded-xl bg-slate-50 divide-y divide-slate-200 max-h-48 overflow-y-auto"></div>
-        </div>
-
-        <button onclick="createOrder()" class="w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3 rounded-xl shadow transition">
-          Zayavka yuborish
-        </button>
+        <button type="button" onclick="closeAdminSection('sec1')" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg bg-slate-100">Yopish ✕</button>
       </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Zayavka ID</label>
+        <input id="orderId" type="number" placeholder="Masalan: 119" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Mijoz F.I.O</label>
+        <input id="clientName" type="text" placeholder="Ali Valiyev" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Klent tel raqam</label>
+        <input id="clientPhone" type="tel" placeholder="+998 90 123 45 67" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Klent 2-tel nomer <span class="text-xs font-normal text-slate-400">(ixtiyoriy)</span></label>
+        <input id="clientPhone2" type="tel" placeholder="+998 91 765 43 21" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Model / brend</label>
+        <input id="deviceModel" type="text" placeholder="Samsung muzlatgich" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Adres</label>
+        <input id="clientAddress" type="text" placeholder="Toshkent sh., Chilonzor 6" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Mahsulot muammosi</label>
+        <input id="deviceProblem" type="text" placeholder="Masalan: Sovutmayapti yoki yoqilmayapti" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+      </div>
+
+      <!-- USTA TANLASH (LUPA QIDIRUV) -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between gap-2">
+          <label for="masterSearchInput" class="block text-sm font-medium text-slate-700">Usta tanlash (qidiruv)</label>
+          <button type="button" onclick="openAddMasterModal()" class="text-xs font-semibold text-[#1849B8] hover:underline">+ Usta qo‘shish</button>
+        </div>
+
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input
+            id="masterSearchInput"
+            type="text"
+            onfocus="showMasterSearchDropdown()"
+            oninput="renderMasterSearchDropdown()"
+            placeholder="Usta ismi, tel yoki 'hamma' deb yozing..."
+            class="w-full border border-slate-300 rounded-xl pl-10 pr-8 py-2.5 text-sm bg-white focus:outline-none focus:border-[#1849B8]"
+          />
+          <button id="clearMasterSearchInput" type="button" onclick="clearSelectedMaster()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">✕</button>
+        </div>
+
+        <div id="selectedMasterChip" class="hidden items-center justify-between gap-2 bg-blue-50 border border-blue-200 text-[#1849B8] rounded-xl px-3 py-2 text-xs font-semibold">
+          <span id="selectedMasterChipText"></span>
+          <button type="button" onclick="clearSelectedMaster()" class="text-slate-500 hover:text-red-600 font-bold">✕</button>
+        </div>
+
+        <div id="masterSearchResults" class="hidden border border-slate-200 rounded-xl bg-slate-50 divide-y divide-slate-200 max-h-48 overflow-y-auto"></div>
+      </div>
+
+      <button onclick="createOrder()" class="w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3 rounded-xl shadow transition">
+        Zayavka yuborish
+      </button>
     </section>
 
     <!-- BO'LIM 2: BUYURTMALAR QIDIRISH VA PRINTER BO'LIMI -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <button
-        type="button"
-        onclick="toggleAdminSection('sec2')"
-        class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left hover:bg-slate-50/80 transition"
-      >
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-7 h-7 rounded-lg bg-emerald-600 text-white text-xs font-bold flex items-center justify-center shrink-0">2</span>
-          <div class="min-w-0">
-            <div class="text-sm font-bold text-slate-900 truncate">Buyurtmalar qidirish &amp; Printer bo‘limi</div>
-            <div class="text-[11px] text-slate-500 truncate">Qidiruv, filtrlar va chek chop etish</div>
-          </div>
+    <section id="sec2Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-100">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">2-bo‘lim: Buyurtmalar qidirish &amp; Printer</h2>
+          <p class="text-xs text-slate-500">Qidiruv, filtrlar va chek chop etish</p>
         </div>
-        <span id="sec2Arrow" class="text-slate-500 text-sm font-bold transition-transform">▲</span>
-      </button>
+        <button type="button" onclick="closeAdminSection('sec2')" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg bg-slate-100">Yopish ✕</button>
+      </div>
 
-      <div id="sec2Body" class="px-4 pb-4 pt-2 border-t border-slate-100 space-y-4">
-        <!-- Printer bo'limi -->
-        <div id="adminPrinterSection" class="bg-slate-50 rounded-xl p-3.5 space-y-2.5 border border-slate-200">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-slate-900">🖨 Printer bo‘limi</h3>
-            <span class="text-[10px] font-semibold text-[#1849B8] bg-blue-50 px-2 py-0.5 rounded-full">58mm / 80mm / A4</span>
-          </div>
-
-          <div class="space-y-1.5">
-            <div class="relative">
-              <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
-              <input
-                id="adminPrintOrderSearch"
-                type="text"
-                onfocus="showPrintOrderResults()"
-                oninput="renderAdminPrintOrderResults()"
-                placeholder="Chop etish uchun zayavka qidiring..."
-                class="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-8 py-2 text-xs focus:outline-none focus:border-[#1849B8]"
-              />
-              <button id="clearPrintOrderSearch" type="button" onclick="clearPrintOrderSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">✕</button>
-            </div>
-
-            <div id="selectedPrintOrderBadge" class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 truncate">
-              Tanlangan: hali zayavka tanlanmagan
-            </div>
-
-            <div id="adminPrintOrderResults" class="hidden border border-slate-200 rounded-xl bg-white divide-y divide-slate-200 max-h-40 overflow-y-auto"></div>
-          </div>
-
-          <div class="flex gap-2">
-            <select id="adminPrintPaperSize" class="border border-slate-300 rounded-xl px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#1849B8] shrink-0">
-              <option value="58mm">58 mm</option>
-              <option value="80mm">80 mm</option>
-              <option value="A4">A4</option>
-            </select>
-            <button type="button" onclick="printAdminSelectedOrder()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold py-2 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5 text-xs">
-              <span>🖨</span>
-              <span>Chop etish</span>
-            </button>
-          </div>
+      <!-- Printer bo'limi -->
+      <div id="adminPrinterSection" class="bg-slate-50 rounded-xl p-3.5 space-y-2.5 border border-slate-200">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900">🖨 Printer bo‘limi</h3>
+          <span class="text-[10px] font-semibold text-[#1849B8] bg-blue-50 px-2 py-0.5 rounded-full">58mm / 80mm / A4</span>
         </div>
 
-        <!-- Buyurtmalar qidiruv va ro'yxat -->
-        <div class="space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-base font-bold">Buyurtmalar ro‘yxati</h3>
-            <span id="adminCount" class="text-xs text-slate-500 font-medium shrink-0">0 ta</span>
-          </div>
-
+        <div class="space-y-1.5">
           <div class="relative">
-            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
             <input
-              id="adminSearch"
+              id="adminPrintOrderSearch"
               type="text"
-              oninput="renderAdminOrders()"
-              placeholder="Zayavka ID, F.I.O, tel, model yoki muammo..."
-              class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-9 py-2 text-sm focus:outline-none focus:border-[#1849B8] focus:bg-white"
+              onfocus="showPrintOrderResults()"
+              oninput="renderAdminPrintOrderResults()"
+              placeholder="Chop etish uchun zayavka qidiring..."
+              class="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-8 py-2 text-xs focus:outline-none focus:border-[#1849B8]"
             />
-            <button id="clearAdminSearch" onclick="clearSearch('admin')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm">✕</button>
+            <button id="clearPrintOrderSearch" type="button" onclick="clearPrintOrderSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">✕</button>
           </div>
 
-          <div class="flex gap-2 overflow-x-auto pb-1 text-xs font-semibold">
-            <button onclick="setFilter('Barchasi', this)" class="filter-btn bg-[#1849B8] text-white px-3 py-1.5 rounded-full whitespace-nowrap">Barchasi</button>
-            <button onclick="setFilter('Yangi', this)" class="filter-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full whitespace-nowrap">Yangi</button>
-            <button onclick="setFilter('Ishda', this)" class="filter-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full whitespace-nowrap">Ishda</button>
-            <button onclick="setFilter('Zapchas kutish', this)" class="filter-btn bg-slate-100 text-purple-700 px-3 py-1.5 rounded-full whitespace-nowrap">Zapchas kutish</button>
-            <button onclick="setFilter('Klent tel ko‘tarmayapdi', this)" class="filter-btn bg-slate-100 text-orange-700 px-3 py-1.5 rounded-full whitespace-nowrap">Tel ko‘tarmayapdi</button>
-            <button onclick="setFilter('Diagnostika', this)" class="filter-btn bg-slate-100 text-cyan-700 px-3 py-1.5 rounded-full whitespace-nowrap">Diagnostika</button>
-            <button onclick="setFilter('OTMEN', this)" class="filter-btn bg-slate-100 text-rose-700 px-3 py-1.5 rounded-full whitespace-nowrap">OTMEN</button>
-            <button onclick="setFilter('Kechikkan', this)" class="filter-btn bg-slate-100 text-red-700 px-3 py-1.5 rounded-full whitespace-nowrap">Kechikkan</button>
+          <div id="selectedPrintOrderBadge" class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 truncate">
+            Tanlangan: hali zayavka tanlanmagan
           </div>
 
-          <div id="adminOrdersList" class="space-y-2.5"></div>
+          <div id="adminPrintOrderResults" class="hidden border border-slate-200 rounded-xl bg-white divide-y divide-slate-200 max-h-40 overflow-y-auto"></div>
         </div>
 
-        <!-- Ustalar profillari -->
-        <div class="pt-2 border-t border-slate-100 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold">Ustalar profillari</h3>
-            <span id="adminMastersCount" class="text-xs text-slate-500 font-medium shrink-0">0 ta usta</span>
-          </div>
-          <div id="adminMastersDirectory" class="flex gap-2.5 overflow-x-auto pb-1"></div>
+        <div class="flex gap-2">
+          <select id="adminPrintPaperSize" class="border border-slate-300 rounded-xl px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#1849B8] shrink-0">
+            <option value="58mm">58 mm</option>
+            <option value="80mm">80 mm</option>
+            <option value="A4">A4</option>
+          </select>
+          <button type="button" onclick="printAdminSelectedOrder()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold py-2 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5 text-xs">
+            <span>🖨</span>
+            <span>Chop etish</span>
+          </button>
         </div>
+      </div>
+
+      <!-- Buyurtmalar qidiruv va ro'yxat -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-base font-bold">Buyurtmalar ro‘yxati</h3>
+          <span id="adminCount" class="text-xs text-slate-500 font-medium shrink-0">0 ta</span>
+        </div>
+
+        <div class="relative">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+          <input
+            id="adminSearch"
+            type="text"
+            oninput="renderAdminOrders()"
+            placeholder="Zayavka ID, F.I.O, tel, model yoki muammo..."
+            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-9 py-2 text-sm focus:outline-none focus:border-[#1849B8] focus:bg-white"
+          />
+          <button id="clearAdminSearch" onclick="clearSearch('admin')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm">✕</button>
+        </div>
+
+        <div class="flex gap-2 overflow-x-auto pb-1 text-xs font-semibold">
+          <button onclick="setFilter('Barchasi', this)" class="filter-btn bg-[#1849B8] text-white px-3 py-1.5 rounded-full whitespace-nowrap">Barchasi</button>
+          <button onclick="setFilter('Yangi', this)" class="filter-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full whitespace-nowrap">Yangi</button>
+          <button onclick="setFilter('Ishda', this)" class="filter-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full whitespace-nowrap">Ishda</button>
+          <button onclick="setFilter('Zapchas kutish', this)" class="filter-btn bg-slate-100 text-purple-700 px-3 py-1.5 rounded-full whitespace-nowrap">Zapchas kutish</button>
+          <button onclick="setFilter('Klent tel ko‘tarmayapdi', this)" class="filter-btn bg-slate-100 text-orange-700 px-3 py-1.5 rounded-full whitespace-nowrap">Tel ko‘tarmayapdi</button>
+          <button onclick="setFilter('Diagnostika', this)" class="filter-btn bg-slate-100 text-cyan-700 px-3 py-1.5 rounded-full whitespace-nowrap">Diagnostika</button>
+          <button onclick="setFilter('OTMEN', this)" class="filter-btn bg-slate-100 text-rose-700 px-3 py-1.5 rounded-full whitespace-nowrap">OTMEN</button>
+          <button onclick="setFilter('Kechikkan', this)" class="filter-btn bg-slate-100 text-red-700 px-3 py-1.5 rounded-full whitespace-nowrap">Kechikkan</button>
+        </div>
+
+        <div id="adminOrdersList" class="space-y-2.5"></div>
+      </div>
+
+      <!-- Ustalar profillari -->
+      <div class="pt-2 border-t border-slate-100 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">Ustalar profillari</h3>
+          <span id="adminMastersCount" class="text-xs text-slate-500 font-medium shrink-0">0 ta usta</span>
+        </div>
+        <div id="adminMastersDirectory" class="flex gap-2.5 overflow-x-auto pb-1"></div>
       </div>
     </section>
 
     <!-- BO'LIM 3: ADMIN TEKSHIRUVI & ADMIN TASDIQLAGAN ZAYAVKALAR -->
-    <section class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <button
-        type="button"
-        onclick="toggleAdminSection('sec3')"
-        class="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left hover:bg-slate-50/80 transition"
-      >
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="w-7 h-7 rounded-lg bg-amber-500 text-white text-xs font-bold flex items-center justify-center shrink-0">3</span>
-          <div class="min-w-0">
-            <div class="text-sm font-bold text-slate-900 truncate">Admin tekshiruvi &amp; Tasdiqlanganlar</div>
-            <div id="sec3Subtitle" class="text-[11px] text-slate-500 truncate">0 tekshiruvda • 0 tasdiqlangan</div>
-          </div>
+    <section id="sec3Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-4">
+      <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-100">
+        <div>
+          <h2 class="text-base font-bold text-slate-900">3-bo‘lim: Admin tekshiruvi &amp; Tasdiqlanganlar</h2>
+          <p id="sec3Subtitle" class="text-xs text-slate-500">0 tekshiruvda • 0 tasdiqlangan</p>
         </div>
-        <span id="sec3Arrow" class="text-slate-500 text-sm font-bold transition-transform">▲</span>
-      </button>
+        <button type="button" onclick="closeAdminSection('sec3')" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg bg-slate-100">Yopish ✕</button>
+      </div>
 
-      <div id="sec3Body" class="px-4 pb-4 pt-2 border-t border-slate-100 space-y-4">
-        <!-- 3A. Admin tekshiruvini kutayotgan zayavkalar -->
-        <div class="space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-amber-900">⏳ Admin tekshiruvida</h3>
-            <span id="pendingReviewCount" class="text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">0 ta</span>
-          </div>
-          <div id="adminPendingReviewList" class="space-y-2.5"></div>
+      <!-- 3A. Admin tekshiruvini kutayotgan zayavkalar -->
+      <div class="space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-amber-900">⏳ Admin tekshiruvida</h3>
+          <span id="pendingReviewCount" class="text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">0 ta</span>
         </div>
+        <div id="adminPendingReviewList" class="space-y-2.5"></div>
+      </div>
 
-        <!-- 3B. Admin tasdiqlagan (ISH TUGATILDI) zayavkalar -->
-        <div class="pt-3 border-t border-slate-100 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-bold text-emerald-800">✅ Admin tasdiqlagan zayavkalar</h3>
-            <span id="approvedOrdersCount" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">0 ta</span>
-          </div>
-          <div id="adminApprovedOrdersList" class="space-y-2.5"></div>
+      <!-- 3B. Admin tasdiqlagan (ISH TUGATILDI) zayavkalar -->
+      <div class="pt-3 border-t border-slate-100 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-emerald-800">✅ Admin tasdiqlagan zayavkalar</h3>
+          <span id="approvedOrdersCount" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">0 ta</span>
         </div>
+        <div id="adminApprovedOrdersList" class="space-y-2.5"></div>
       </div>
     </section>
+
+    <!-- Hali bo'lim tanlanmagan holatda yengil ko'rsatkich -->
+    <div id="adminEmptyDockHint" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 text-center space-y-1">
+      <div class="text-sm font-bold text-slate-800">Pastki paneldan bo‘limni tanlang</div>
+      <div class="text-xs text-slate-500">1-bo‘lim: Yangi buyurtma • 2-bo‘lim: Qidiruv va Printer • 3-bo‘lim: Tekshiruv</div>
+    </div>
   </main>
+
+  <!-- ADMIN PASTKI 3 TA BO'LIM PANELI (EKRAN TAGIDA TURADI) -->
+  <nav id="adminBottomNav" class="hidden fixed bottom-0 inset-x-0 bg-[#0F766E] text-white rounded-t-3xl px-2 pt-2.5 pb-2.5 flex items-end justify-around gap-1 text-[11px] z-20 shadow-[0_-6px_20px_rgba(15,23,42,0.16)] max-w-md mx-auto">
+    <button id="adm-nav-sec1" type="button" onclick="toggleAdminSection('sec1')" class="flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition opacity-80 hover:opacity-100">
+      <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-xs font-extrabold mb-0.5">1</span>
+      <span class="font-semibold leading-tight text-center truncate w-full">Yangi &amp; Usta</span>
+    </button>
+
+    <button id="adm-nav-sec2" type="button" onclick="toggleAdminSection('sec2')" class="flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition opacity-80 hover:opacity-100">
+      <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-xs font-extrabold mb-0.5">2</span>
+      <span class="font-semibold leading-tight text-center truncate w-full">Qidiruv &amp; Print</span>
+    </button>
+
+    <button id="adm-nav-sec3" type="button" onclick="toggleAdminSection('sec3')" class="flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition opacity-80 hover:opacity-100">
+      <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-xs font-extrabold mb-0.5">3</span>
+      <span class="font-semibold leading-tight text-center truncate w-full">Tekshiruv</span>
+    </button>
+  </nav>
 
   <!-- USTA PANELI -->
   <main id="masterView" class="p-4 space-y-4 max-w-md mx-auto">
@@ -330,10 +327,7 @@
         <button id="clearMasterSearch" onclick="clearSearch('master')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">✕</button>
       </div>
 
-      <!-- Qidiruvda topilgan ustalar -->
       <div id="masterSearchResults" class="hidden space-y-2"></div>
-
-      <!-- Buyurtmalar -->
       <div id="masterOrdersList" class="space-y-3"></div>
     </section>
 
@@ -535,7 +529,7 @@
     </section>
   </main>
 
-  <!-- Pastki Navigatsiya -->
+  <!-- USTA PASTKI NAVIGATSIYASI -->
   <nav id="bottomNav" class="fixed bottom-0 inset-x-0 bg-[#1849B8] text-white flex justify-around py-2.5 text-xs z-20 shadow-lg">
     <button id="nav-orders" onclick="switchMasterTab('orders')" class="flex flex-col items-center font-semibold opacity-100">
       <span>📋</span><span>Buyurtmalar</span>
@@ -644,26 +638,38 @@
     let modalOrderId = null;
     let openedFromRole = null;
 
-    /* Admin 1-bo'lim boshida yopiq; 2- va 3-bo'limlar ochiq */
-    let adminSectionOpen = {
-      sec1: false,
-      sec2: true,
-      sec3: true
-    };
+    /* Pastki paneldagi 3 ta bo'limdan qay biri ochiq ekani (boshida hammasi yopiq) */
+    let activeAdminSection = null;
 
     function toggleAdminSection(key) {
-      adminSectionOpen[key] = !adminSectionOpen[key];
+      activeAdminSection = activeAdminSection === key ? null : key;
       syncAdminSectionsUI();
+    }
+
+    function closeAdminSection(key) {
+      if (activeAdminSection === key) {
+        activeAdminSection = null;
+        syncAdminSectionsUI();
+      }
     }
 
     function syncAdminSectionsUI() {
       ["sec1", "sec2", "sec3"].forEach(key => {
         const body = document.getElementById(`${key}Body`);
-        const arrow = document.getElementById(`${key}Arrow`);
-        const isOpen = Boolean(adminSectionOpen[key]);
-        if (body) body.classList.toggle("hidden", !isOpen);
-        if (arrow) arrow.textContent = isOpen ? "▲" : "▼";
+        const navBtn = document.getElementById(`adm-nav-${key}`);
+        const isActive = activeAdminSection === key;
+        if (body) body.classList.toggle("hidden", !isActive);
+        if (navBtn) {
+          navBtn.className = isActive
+            ? "flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition bg-white/20 text-white shadow-inner"
+            : "flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition opacity-80 hover:opacity-100";
+        }
       });
+
+      const emptyHint = document.getElementById("adminEmptyDockHint");
+      if (emptyHint) {
+        emptyHint.classList.toggle("hidden", Boolean(activeAdminSection));
+      }
     }
 
     let appSettings = JSON.parse(localStorage.getItem("repair_app_settings_v2") || "null") || {
@@ -1381,7 +1387,6 @@
       notify(`Zayavka #${order.id} istoryasiga "${order.status === "Topshirildi" ? "ISH TUGATILDI" : label}" qo‘shildi!`);
     }
 
-    /* Admin 3-bo'limdan zayavkani bevosita tasdiqlash */
     function approveOrderFromAdmin(id, ev) {
       if (ev) ev.stopPropagation();
       if (!isAdminUser) return;
@@ -2359,6 +2364,7 @@
       updateCompleteButtonLabel(order);
 
       document.getElementById("adminView").classList.add("hidden");
+      document.getElementById("adminBottomNav").classList.add("hidden");
       document.getElementById("masterView").classList.remove("hidden");
       document.getElementById("bottomNav").classList.toggle("hidden", openedFromRole === "admin");
 
@@ -2379,6 +2385,7 @@
         document.getElementById("masterView").classList.add("hidden");
         document.getElementById("bottomNav").classList.add("hidden");
         document.getElementById("adminView").classList.remove("hidden");
+        document.getElementById("adminBottomNav").classList.remove("hidden");
         document.getElementById("headerTitle").innerText = "Admin Panel";
         renderAll();
         return;
@@ -2634,7 +2641,6 @@
         container.innerHTML = list.map(o => renderAdminOrderCardHtml(o)).join("");
       }
 
-      /* Bo'lim 3: Admin tekshiruvida va Admin tasdiqlagan zayavkalar */
       const pendingList = orders.filter(o => o.status === "Admin tekshiruvida");
       const approvedList = orders.filter(o => o.status === "Topshirildi");
 
@@ -2653,7 +2659,6 @@
         : `<div class="text-center text-xs text-slate-400 py-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">Hali Admin tasdiqlagan zayavka yo‘q</div>`;
     }
 
-    /* ================= USTA BO'LIMIDA LUPA QIDIRUV (USTA + ZAYAVKA) ================= */
     function openSearchedMasterProfile(masterName) {
       const target = masters.find(m => m.name === masterName);
       if (!target) return;
@@ -2861,6 +2866,7 @@
         currentRole = "master";
         switchBtn.classList.add("hidden");
         document.getElementById("adminView").classList.add("hidden");
+        document.getElementById("adminBottomNav").classList.add("hidden");
         document.getElementById("masterView").classList.remove("hidden");
         document.getElementById("bottomNav").classList.remove("hidden");
         document.getElementById("backBtn").classList.add("hidden");
@@ -2872,6 +2878,7 @@
       switchBtn.classList.remove("hidden");
       const isAdmin = currentRole === "admin";
       document.getElementById("adminView").classList.toggle("hidden", !isAdmin);
+      document.getElementById("adminBottomNav").classList.toggle("hidden", !isAdmin);
       document.getElementById("masterView").classList.toggle("hidden", isAdmin);
       document.getElementById("bottomNav").classList.toggle("hidden", isAdmin);
       document.getElementById("backBtn").classList.add("hidden");
