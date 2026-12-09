@@ -107,22 +107,32 @@
         <input id="deviceProblem" type="text" placeholder="Masalan: Sovutmayapti yoki yoqilmayapti" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
       </div>
 
+      <!-- USTA QIDIRUV (LUPA) — select o'rniga -->
       <div class="space-y-1.5">
-        <label for="masterSearchInput" class="block text-sm font-medium text-slate-700">Usta qidiruv</label>
+        <div class="flex items-center justify-between gap-2">
+          <label for="masterSearchInput" class="block text-sm font-medium text-slate-700">Usta qidiruv</label>
+          <button type="button" onclick="openAddMasterModal()" class="text-xs font-semibold text-[#1849B8] hover:underline">+ Usta qo‘shish</button>
+        </div>
+
         <div class="relative">
           <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
           <input
             id="masterSearchInput"
             type="text"
-            oninput="renderMasterSelect()"
-            placeholder="Usta ismi, tel yoki 'Hamma'..."
-            class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-8 py-2 text-sm focus:outline-none focus:border-[#1849B8] focus:bg-white"
+            onfocus="showMasterSearchDropdown()"
+            oninput="renderMasterSearchDropdown()"
+            placeholder="Usta ismi, tel yoki 'hamma' deb yozing..."
+            class="w-full border border-slate-300 rounded-xl pl-10 pr-8 py-2.5 text-sm bg-white focus:outline-none focus:border-[#1849B8]"
           />
-          <button id="clearMasterSelectSearch" type="button" onclick="clearMasterSelectSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">✕</button>
+          <button id="clearMasterSearchInput" type="button" onclick="clearSelectedMaster()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">✕</button>
         </div>
-        <select id="masterSelect" onchange="handleMasterSelectChange(this)" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-sm focus:outline-none focus:border-[#1849B8]">
-          <option value="">Usta tanlang</option>
-        </select>
+
+        <div id="selectedMasterChip" class="hidden items-center justify-between gap-2 bg-blue-50 border border-blue-200 text-[#1849B8] rounded-xl px-3 py-2 text-xs font-semibold">
+          <span id="selectedMasterChipText"></span>
+          <button type="button" onclick="clearSelectedMaster()" class="text-slate-500 hover:text-red-600 font-bold">✕</button>
+        </div>
+
+        <div id="masterSearchResults" class="hidden border border-slate-200 rounded-xl bg-slate-50 divide-y divide-slate-200 max-h-48 overflow-y-auto"></div>
       </div>
 
       <button onclick="createOrder()" class="w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3 rounded-xl shadow transition">
@@ -130,7 +140,7 @@
       </button>
     </section>
 
-    <!-- FAQAT ADMIN PANELDA KO'RINADIGAN PRINTER BO'LIMI -->
+    <!-- FAQAT ADMIN PANELDA KO'RINADIGAN PRINTER BO'LIMI (select o'rniga lupa) -->
     <section id="adminPrinterSection" class="bg-white rounded-2xl p-4 shadow-sm space-y-3 border border-blue-100">
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-base font-bold text-slate-900 leading-tight">🖨 Printer va ma'lumot chiqarish</h2>
@@ -144,13 +154,19 @@
           <input
             id="adminPrintOrderSearch"
             type="text"
-            oninput="renderAdminPrinterOrderSelect()"
-            placeholder="ID, mijoz ismi, tel yoki model..."
+            onfocus="showPrintOrderResults()"
+            oninput="renderAdminPrintOrderResults()"
+            placeholder="ID, mijoz ismi, tel yoki modelni qidiring..."
             class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-8 py-2 text-sm focus:outline-none focus:border-[#1849B8] focus:bg-white"
           />
           <button id="clearPrintOrderSearch" type="button" onclick="clearPrintOrderSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">✕</button>
         </div>
-        <select id="adminPrintOrderSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#1849B8] truncate"></select>
+
+        <div id="selectedPrintOrderBadge" class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 truncate">
+          Tanlangan: hali zayavka tanlanmagan
+        </div>
+
+        <div id="adminPrintOrderResults" class="hidden border border-slate-200 rounded-xl bg-slate-50 divide-y divide-slate-200 max-h-44 overflow-y-auto"></div>
       </div>
 
       <div>
@@ -241,12 +257,16 @@
           id="masterSearch"
           type="text"
           oninput="renderMasterOrders()"
-          placeholder="Zayavka raqamini qidiring (masalan: 109)..."
+          placeholder="Zayavka raqami yoki usta ismini qidiring..."
           class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-9 py-2.5 text-sm focus:outline-none focus:border-[#1849B8]"
         />
         <button id="clearMasterSearch" onclick="clearSearch('master')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">✕</button>
       </div>
 
+      <!-- Qidiruvda topilgan ustalar -->
+      <div id="masterSearchResults" class="hidden space-y-2"></div>
+
+      <!-- Buyurtmalar -->
       <div id="masterOrdersList" class="space-y-3"></div>
     </section>
 
@@ -478,7 +498,7 @@
     </div>
   </div>
 
-  <!-- Usta qo'shish + Modali -->
+  <!-- Usta qo'shish modali -->
   <div id="addMasterModal" class="hidden fixed inset-0 bg-black/60 z-40 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl w-full max-w-sm p-4 space-y-3 shadow-xl">
       <div class="flex items-center justify-between">
@@ -524,7 +544,6 @@
     const MAX_VIDEO_MB = 50;
     const MAX_VIDEO_BYTES = MAX_VIDEO_MB * 1024 * 1024;
 
-    const ADD_MASTER_OPTION_KEY = "__ADD_MASTER__";
     const ALL_MASTERS_KEY = "__ALL_MASTERS__";
     const ALL_MASTERS_LABEL = "Hamma ustaga yuborish";
     const REMOVED_MASTERS = ["javohir karimov", "sardorbek rustamov"];
@@ -552,6 +571,8 @@
     let currentRole = isAdminUser ? "admin" : "master";
     let currentFilter = "Barchasi";
     let selectedOrderId = null;
+    let selectedPrintOrderId = null;
+    let selectedMasterValue = "";
     let selectedBase64Photos = {};
     let modalOrderId = null;
     let openedFromRole = null;
@@ -750,7 +771,7 @@
         .replace(/'/g, "&#39;");
     }
 
-    function shortText(str, maxLen = 20) {
+    function shortText(str, maxLen = 22) {
       const clean = String(str || "").trim();
       if (!clean) return "";
       return clean.length > maxLen ? `${clean.slice(0, maxLen)}…` : clean;
@@ -760,27 +781,165 @@
       return isAdminUser && currentRole === "admin";
     }
 
-    function clearPrintOrderSearch() {
-      const input = document.getElementById("adminPrintOrderSearch");
-      if (input) input.value = "";
-      renderAdminPrinterOrderSelect();
+    /* ================= LUPA: USTA QIDIRUV (ADMIN BUYURTMA YARATISHDA) ================= */
+    function syncSelectedMasterUI() {
+      const chip = document.getElementById("selectedMasterChip");
+      const chipText = document.getElementById("selectedMasterChipText");
+      const clearBtn = document.getElementById("clearMasterSearchInput");
+      const input = document.getElementById("masterSearchInput");
+      if (!chip || !chipText) return;
+
+      const hasQuery = Boolean((input?.value || "").trim());
+      if (clearBtn) clearBtn.classList.toggle("hidden", !selectedMasterValue && !hasQuery);
+
+      if (!selectedMasterValue) {
+        chip.classList.add("hidden");
+        chip.classList.remove("flex");
+        chipText.textContent = "";
+        return;
+      }
+
+      chip.classList.remove("hidden");
+      chip.classList.add("flex");
+      if (selectedMasterValue === ALL_MASTERS_KEY) {
+        chipText.textContent = `Tanlangan: 📢 ${ALL_MASTERS_LABEL}`;
+      } else {
+        const m = masters.find(item => item.name === selectedMasterValue);
+        chipText.textContent = `Tanlangan usta: ${selectedMasterValue}${m?.phone ? ` (${m.phone})` : ""}`;
+      }
     }
 
-    function renderAdminPrinterOrderSelect() {
-      const sel = document.getElementById("adminPrintOrderSelect");
-      const searchInput = document.getElementById("adminPrintOrderSearch");
+    function showMasterSearchDropdown() {
+      renderMasterSearchDropdown();
+    }
+
+    function selectMasterFromSearch(val, displayLabel) {
+      selectedMasterValue = val;
+      const input = document.getElementById("masterSearchInput");
+      const resultsBox = document.getElementById("masterSearchResults");
+      if (input) input.value = displayLabel || "";
+      if (resultsBox) resultsBox.classList.add("hidden");
+      syncSelectedMasterUI();
+    }
+
+    function clearSelectedMaster() {
+      selectedMasterValue = "";
+      const input = document.getElementById("masterSearchInput");
+      const resultsBox = document.getElementById("masterSearchResults");
+      if (input) input.value = "";
+      if (resultsBox) resultsBox.classList.add("hidden");
+      syncSelectedMasterUI();
+    }
+
+    function renderMasterSearchDropdown() {
+      const input = document.getElementById("masterSearchInput");
+      const resultsBox = document.getElementById("masterSearchResults");
+      if (!input || !resultsBox) return;
+
+      const q = input.value.trim().toLowerCase();
+      syncSelectedMasterUI();
+
+      const matchedMasters = masters.filter(m =>
+        !q ||
+        (m.name || "").toLowerCase().includes(q) ||
+        (m.phone || "").toLowerCase().includes(q) ||
+        (m.spec || "").toLowerCase().includes(q) ||
+        String(m.tgId || "").includes(q)
+      );
+
+      const showBroadcastOption = !q || "hamma".includes(q) || "barcha".includes(q) || "umumiy".includes(q) || ALL_MASTERS_LABEL.toLowerCase().includes(q);
+
+      const items = [];
+      if (showBroadcastOption) {
+        items.push(`
+          <button type="button" onclick="selectMasterFromSearch('${ALL_MASTERS_KEY}', '${escapeHtml(ALL_MASTERS_LABEL)}')" class="w-full px-3 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2 transition">
+            <span class="text-xs font-bold text-[#1849B8]">📢 ${ALL_MASTERS_LABEL}</span>
+            <span class="text-[11px] text-slate-500">Umumiy</span>
+          </button>
+        `);
+      }
+
+      matchedMasters.forEach(m => {
+        const blockedTag = m.blocked ? `<span class="text-[10px] font-bold bg-red-100 text-red-700 px-1.5 py-0.5 rounded">BLOK</span>` : "";
+        items.push(`
+          <button type="button" onclick="selectMasterFromSearch('${escapeHtml(m.name).replace(/'/g, "&#39;")}', '${escapeHtml(m.name).replace(/'/g, "&#39;")}')" class="w-full px-3 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2 transition">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-900 truncate flex items-center gap-1.5">${escapeHtml(m.name)} ${blockedTag}</div>
+              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(m.phone || "")}${m.spec ? ` • ${escapeHtml(m.spec)}` : ""}</div>
+            </div>
+            <span class="text-[11px] font-semibold text-[#1849B8] shrink-0">Tanlash</span>
+          </button>
+        `);
+      });
+
+      if (!items.length) {
+        resultsBox.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400 text-center">Mos usta topilmadi</div>`;
+      } else {
+        resultsBox.innerHTML = items.join("");
+      }
+      resultsBox.classList.remove("hidden");
+    }
+
+    /* ================= LUPA: PRINTER ZAYAVKA QIDIRUV ================= */
+    function syncSelectedPrintOrderUI() {
+      const badge = document.getElementById("selectedPrintOrderBadge");
       const clearBtn = document.getElementById("clearPrintOrderSearch");
+      const input = document.getElementById("adminPrintOrderSearch");
+      if (!badge) return;
+
+      if (!selectedPrintOrderId && orders.length) {
+        selectedPrintOrderId = orders[0].id;
+      }
+
+      const order = orders.find(o => o.id === selectedPrintOrderId);
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !Boolean((input?.value || "").trim()));
+      }
+
+      if (!order) {
+        badge.textContent = "Tanlangan: zayavka mavjud emas";
+        return;
+      }
+
+      badge.textContent = `Chop etish uchun: #${order.id} — ${order.clientName || "Mijoz"} (${shortText(order.model || "", 20)})`;
+    }
+
+    function showPrintOrderResults() {
+      renderAdminPrintOrderResults();
+    }
+
+    function selectPrintOrder(id) {
+      const order = orders.find(o => o.id === Number(id));
+      if (!order) return;
+      selectedPrintOrderId = order.id;
+      const input = document.getElementById("adminPrintOrderSearch");
+      const resultsBox = document.getElementById("adminPrintOrderResults");
+      if (input) input.value = `#${order.id} — ${order.clientName || order.model}`;
+      if (resultsBox) resultsBox.classList.add("hidden");
+      syncSelectedPrintOrderUI();
+    }
+
+    function clearPrintOrderSearch() {
+      const input = document.getElementById("adminPrintOrderSearch");
+      const resultsBox = document.getElementById("adminPrintOrderResults");
+      if (input) input.value = "";
+      if (resultsBox) resultsBox.classList.add("hidden");
+      syncSelectedPrintOrderUI();
+    }
+
+    function renderAdminPrintOrderResults() {
+      const resultsBox = document.getElementById("adminPrintOrderResults");
+      const input = document.getElementById("adminPrintOrderSearch");
       const printerSection = document.getElementById("adminPrinterSection");
-      if (!sel || !printerSection) return;
+      if (!resultsBox || !printerSection) return;
 
       printerSection.classList.toggle("hidden", !canUseAdminPrinter());
       if (!canUseAdminPrinter()) return;
 
-      const rawQ = (searchInput?.value || "").replace("#", "").trim().toLowerCase();
-      if (clearBtn) clearBtn.classList.toggle("hidden", !rawQ);
+      syncSelectedPrintOrderUI();
 
-      const prevVal = sel.value;
-      const filtered = rawQ
+      const rawQ = (input?.value || "").replace("#", "").trim().toLowerCase();
+      const matched = rawQ
         ? orders.filter(o =>
             String(o.id).toLowerCase().includes(rawQ) ||
             (o.clientName || "").toLowerCase().includes(rawQ) ||
@@ -790,26 +949,27 @@
             (o.problem || "").toLowerCase().includes(rawQ) ||
             (o.address || "").toLowerCase().includes(rawQ)
           )
-        : orders;
+        : orders.slice(0, 8);
 
-      if (!filtered.length) {
-        sel.innerHTML = `<option value="">Mos zayavka topilmadi</option>`;
-        return;
+      if (!matched.length) {
+        resultsBox.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400 text-center">Mos zayavka topilmadi</div>`;
+      } else {
+        resultsBox.innerHTML = matched.map(o => {
+          const isPicked = o.id === selectedPrintOrderId;
+          return `
+            <button type="button" onclick="selectPrintOrder(${o.id})" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between gap-2 ${isPicked ? "bg-emerald-50/70" : ""} transition">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 truncate">#${o.id} — ${escapeHtml(o.clientName || "Mijoz")}</div>
+                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(o.model || "")}${o.phone ? ` • ${escapeHtml(o.phone)}` : ""}</div>
+              </div>
+              <span class="text-[11px] font-semibold ${isPicked ? "text-emerald-700" : "text-[#1849B8]"} shrink-0">${isPicked ? "✓ Tanlangan" : "Tanlash"}</span>
+            </button>
+          `;
+        }).join("");
       }
 
-      sel.innerHTML = filtered.map(o => {
-        const clientShort = shortText(o.clientName || "Mijoz", 16);
-        const modelShort = shortText(o.model || "", 18);
-        const label = modelShort ? `#${o.id} — ${clientShort} (${modelShort})` : `#${o.id} — ${clientShort}`;
-        return `<option value="${o.id}">${escapeHtml(label)}</option>`;
-      }).join("");
-
-      if (prevVal && filtered.some(o => String(o.id) === String(prevVal))) {
-        sel.value = prevVal;
-      } else if (selectedOrderId && filtered.some(o => o.id === selectedOrderId)) {
-        sel.value = String(selectedOrderId);
-      } else {
-        sel.value = String(filtered[0].id);
+      if (document.activeElement === input || rawQ) {
+        resultsBox.classList.remove("hidden");
       }
     }
 
@@ -819,8 +979,7 @@
         return;
       }
 
-      const selId = Number(document.getElementById("adminPrintOrderSelect")?.value || 0);
-      const order = orders.find(o => o.id === selId) || orders[0];
+      const order = orders.find(o => o.id === selectedPrintOrderId) || orders[0];
       if (!order) {
         forceAlert("Chop etish uchun zayavka topilmadi!");
         return;
@@ -952,6 +1111,9 @@
       if (!ok) return;
 
       masters.splice(idx, 1);
+      if (selectedMasterValue === target.name) {
+        clearSelectedMaster();
+      }
       if (activeProfileMasterName === target.name) {
         activeProfileMasterName = masters[0].name;
       }
@@ -1129,7 +1291,7 @@
       renderAdminOrders();
       renderMasterOrders();
       renderHistory();
-      renderAdminPrinterOrderSelect();
+      renderAdminPrintOrderResults();
       notify(`Zayavka #${order.id} istoryasiga "${order.status === "Topshirildi" ? "ISH TUGATILDI" : label}" qo‘shildi!`);
     }
 
@@ -1334,6 +1496,7 @@
       m.tg = newTg;
       if (isAdminUser && newTgIdVal > 0) m.tgId = newTgIdVal;
       activeProfileMasterName = newName;
+      if (selectedMasterValue === oldName) selectedMasterValue = newName;
 
       if (oldName !== newName) {
         orders.forEach(o => {
@@ -1656,57 +1819,6 @@
       document.getElementById("imgModal").classList.remove("hidden");
     }
 
-    function clearMasterSelectSearch() {
-      const input = document.getElementById("masterSearchInput");
-      if (input) input.value = "";
-      renderMasterSelect();
-    }
-
-    function renderMasterSelect() {
-      const sel = document.getElementById("masterSelect");
-      const searchInput = document.getElementById("masterSearchInput");
-      const clearBtn = document.getElementById("clearMasterSelectSearch");
-      const currentVal = sel.value;
-
-      const rawQ = (searchInput?.value || "").trim().toLowerCase();
-      if (clearBtn) clearBtn.classList.toggle("hidden", !rawQ);
-
-      const showAllBroadcast = !rawQ || ALL_MASTERS_LABEL.toLowerCase().includes(rawQ) || "hamma".includes(rawQ) || "umumiy".includes(rawQ);
-      const filteredMasters = rawQ
-        ? masters.filter(m =>
-            (m.name || "").toLowerCase().includes(rawQ) ||
-            (m.phone || "").toLowerCase().includes(rawQ) ||
-            (m.spec || "").toLowerCase().includes(rawQ) ||
-            String(m.tgId || "").includes(rawQ)
-          )
-        : masters;
-
-      const options = [`<option value="">Usta tanlang</option>`];
-      if (showAllBroadcast) {
-        options.push(`<option value="${ALL_MASTERS_KEY}">📢 ${ALL_MASTERS_LABEL}</option>`);
-      }
-      filteredMasters.forEach(m => {
-        options.push(
-          `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${escapeHtml(m.phone || "TG ID: " + (m.tgId || "-"))}${m.blocked ? " [BLOK]" : ""})</option>`
-        );
-      });
-      options.push(`<option value="${ADD_MASTER_OPTION_KEY}">➕ Usta qo‘shish +</option>`);
-
-      sel.innerHTML = options.join("");
-      if (currentVal && currentVal !== ADD_MASTER_OPTION_KEY && Array.from(sel.options).some(opt => opt.value === currentVal)) {
-        sel.value = currentVal;
-      } else {
-        sel.value = "";
-      }
-    }
-
-    function handleMasterSelectChange(sel) {
-      if (sel.value === ADD_MASTER_OPTION_KEY) {
-        sel.value = "";
-        openAddMasterModal();
-      }
-    }
-
     function openAddMasterModal() {
       if (!isAdminUser) return;
       document.getElementById("newMasterName").value = "";
@@ -1757,9 +1869,8 @@
       activeProfileMasterName = name;
       saveLocal();
       saveMasterToServer(newMaster);
-      renderMasterSelect();
-      document.getElementById("masterSelect").value = name;
       closeAddMasterModal();
+      selectMasterFromSearch(name, name);
       renderAll();
       notify(`"${name}" uchun profil yaratildi!`);
     }
@@ -1928,14 +2039,24 @@
       const model = document.getElementById("deviceModel").value.trim();
       const address = document.getElementById("clientAddress").value.trim();
       const problem = document.getElementById("deviceProblem").value.trim();
-      const selectedMaster = document.getElementById("masterSelect").value;
+
+      const typedMaster = (document.getElementById("masterSearchInput").value || "").trim();
+      let chosenMaster = selectedMasterValue;
+      if (!chosenMaster && typedMaster) {
+        if (typedMaster.toLowerCase().includes("hamma") || typedMaster.toLowerCase().includes("barcha")) {
+          chosenMaster = ALL_MASTERS_KEY;
+        } else {
+          const exactMatch = masters.find(m => m.name.toLowerCase() === typedMaster.toLowerCase());
+          if (exactMatch) chosenMaster = exactMatch.name;
+        }
+      }
 
       if (!id || !clientName || !phone || !model || !address) {
         notify("Zayavka ID, Mijoz F.I.O, tel raqam, model va adresni to'ldiring!");
         return;
       }
-      if (!selectedMaster) {
-        notify("Iltimos, ustani yoki 'Hamma ustaga yuborish' ni tanlang!");
+      if (!chosenMaster) {
+        notify("Iltimos, lupa qidiruv orqali ustani yoki 'Hamma ustaga yuborish' ni tanlang!");
         return;
       }
       if (orders.some(o => o.id === id)) {
@@ -1943,8 +2064,8 @@
         return;
       }
 
-      const isAllMasters = selectedMaster === ALL_MASTERS_KEY;
-      const assignedLabel = isAllMasters ? ALL_MASTERS_LABEL : selectedMaster;
+      const isAllMasters = chosenMaster === ALL_MASTERS_KEY;
+      const assignedLabel = isAllMasters ? ALL_MASTERS_LABEL : chosenMaster;
       const nowMs = Date.now();
       const createdStr = new Date(nowMs).toLocaleString("uz-UZ");
 
@@ -1964,7 +2085,7 @@
         history: [
           {
             label: "Yangi zayavka yaratildi",
-            note: [problem ? `Muammo: ${problem}` : "", isAllMasters ? "Barcha ustalarga yuborildi" : `Usta: ${selectedMaster}`].filter(Boolean).join(" • "),
+            note: [problem ? `Muammo: ${problem}` : "", isAllMasters ? "Barcha ustalarga yuborildi" : `Usta: ${chosenMaster}`].filter(Boolean).join(" • "),
             by: "Admin",
             time: createdStr
           }
@@ -1978,6 +2099,7 @@
       };
 
       orders.unshift(newOrder);
+      selectedPrintOrderId = id;
       saveLocal();
       pushOrderToServer(newOrder);
 
@@ -1988,10 +2110,9 @@
       document.getElementById("deviceModel").value = "";
       document.getElementById("clientAddress").value = "";
       document.getElementById("deviceProblem").value = "";
-      document.getElementById("masterSearchInput").value = "";
-      document.getElementById("masterSelect").value = "";
+      clearSelectedMaster();
       renderAll();
-      notify(isAllMasters ? `Zayavka #${id} hamma ustaga yuborildi!` : `Zayavka #${id} (${selectedMaster}) ga yuborildi!`);
+      notify(isAllMasters ? `Zayavka #${id} hamma ustaga yuborildi!` : `Zayavka #${id} (${chosenMaster}) ga yuborildi!`);
     }
 
     function acceptOrder(id, ev) {
@@ -2390,10 +2511,66 @@
       }).join("");
     }
 
+    /* ================= USTA BO'LIMIDA LUPA QIDIRUV (USTA + ZAYAVKA) ================= */
+    function openSearchedMasterProfile(masterName) {
+      const target = masters.find(m => m.name === masterName);
+      if (!target) return;
+      if (isAdminUser) {
+        activeProfileMasterName = target.name;
+      }
+      switchMasterTab("profile");
+      renderProfileAndSettings();
+    }
+
     function renderMasterOrders() {
       const q = document.getElementById("masterSearch").value;
-      const hasQuery = Boolean(q.replace("#", "").trim());
+      const cleanQ = q.replace("#", "").trim().toLowerCase();
+      const hasQuery = Boolean(cleanQ);
       document.getElementById("clearMasterSearch").classList.toggle("hidden", !q);
+
+      const mastersBox = document.getElementById("masterSearchResults");
+      if (hasQuery && mastersBox) {
+        const matchedMasters = masters.filter(m =>
+          (m.name || "").toLowerCase().includes(cleanQ) ||
+          (m.phone || "").toLowerCase().includes(cleanQ) ||
+          (m.spec || "").toLowerCase().includes(cleanQ) ||
+          (m.tg || "").toLowerCase().includes(cleanQ)
+        );
+
+        if (matchedMasters.length) {
+          mastersBox.classList.remove("hidden");
+          mastersBox.innerHTML = matchedMasters.map(m => {
+            const isBlocked = Boolean(m.blocked);
+            const statusText = isBlocked ? "Bloklangan" : (m.ready !== false ? "Ishga tayyor" : "Band");
+            const statusCls = isBlocked ? "bg-red-100 text-red-700" : (m.ready !== false ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700");
+            const telHref = cleanTelHref(m.phone);
+            return `
+              <div onclick="openSearchedMasterProfile('${escapeHtml(m.name).replace(/'/g, "&#39;")}')" class="bg-white rounded-2xl p-3.5 shadow-sm border border-blue-200 flex items-center justify-between gap-3 cursor-pointer hover:border-[#1849B8] transition">
+                <div class="flex items-center gap-3 min-w-0">
+                  <div class="w-11 h-11 rounded-full bg-blue-100 text-[#1849B8] text-xs font-bold flex items-center justify-center overflow-hidden border border-slate-200 shrink-0">
+                    ${renderAvatarInnerHtml(m, m.name)}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="text-sm font-bold text-slate-900 truncate">🛠 ${escapeHtml(m.name)}</div>
+                    <div class="text-xs text-slate-500 truncate">${escapeHtml(m.phone || "")}${m.spec ? ` • ${escapeHtml(m.spec)}` : ""}</div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${telHref ? `<a href="tel:${telHref}" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold">📞</a>` : ""}
+                  <span class="text-[11px] font-semibold px-2 py-1 rounded-full ${statusCls}">${statusText}</span>
+                </div>
+              </div>
+            `;
+          }).join("");
+        } else {
+          mastersBox.classList.add("hidden");
+          mastersBox.innerHTML = "";
+        }
+      } else if (mastersBox) {
+        mastersBox.classList.add("hidden");
+        mastersBox.innerHTML = "";
+      }
+
       const currentMasterName = getCurrentProfileMaster().name;
       const blocked = isCurrentMasterBlocked();
       document.getElementById("masterBlockedBanner").classList.toggle("hidden", !blocked);
@@ -2410,7 +2587,7 @@
       const container = document.getElementById("masterOrdersList");
 
       if (!active.length) {
-        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-400">${hasQuery ? "Qidiruv bo‘yicha zayavka topilmadi" : "Sizga biriktirilgan faol buyurtma yo'q"}</div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-400">${hasQuery ? "Mos zayavka topilmadi" : "Sizga biriktirilgan faol buyurtma yo'q"}</div>`;
         return;
       }
 
@@ -2503,8 +2680,8 @@
     }
 
     function renderAll() {
-      renderMasterSelect();
-      renderAdminPrinterOrderSelect();
+      syncSelectedMasterUI();
+      renderAdminPrintOrderResults();
       renderAdminMastersDirectory();
       renderAdminOrders();
       renderMasterOrders();
