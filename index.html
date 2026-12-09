@@ -11,6 +11,43 @@
       display: none;
     }
 
+    .blue-dock-nav {
+      background: linear-gradient(135deg, #123B9A 0%, #1849B8 52%, #2563EB 100%);
+      box-shadow: 0 -8px 24px rgba(24, 73, 184, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .dock-sticker-pill {
+      position: relative;
+      border-radius: 18px;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dock-sticker-pill.is-active {
+      background: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(10, 31, 82, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .sticker-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 3px;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .dock-sticker-pill.is-active .sticker-badge {
+      background: #FFFFFF;
+      color: #1849B8;
+      transform: scale(1.06);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+    }
+
     @media print {
       body {
         background: #ffffff !important;
@@ -51,7 +88,7 @@
     }
   </style>
 </head>
-<body class="bg-[#F2F4F8] text-slate-900 font-sans pb-28">
+<body class="bg-[#EEF3FB] text-slate-900 font-sans pb-28">
 
   <!-- Yuqori Header -->
   <header class="bg-[#1849B8] text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-20 shadow">
@@ -68,13 +105,21 @@
   <main id="adminView" class="hidden p-4 space-y-4 max-w-md mx-auto">
 
     <!-- BO'LIM 1: YANGI BUYURTMA YARATISH & USTA TANLASH -->
-    <section id="sec1Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
-      <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-100">
+    <section id="sec1Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-3">
+      <div class="flex items-center gap-2.5 pb-2 border-b border-blue-50">
+        <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#1849B8] flex items-center justify-center shrink-0">
+          <!-- Stiker 1: Yangi buyurtma & Usta -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="12" y1="18" x2="12" y2="12"/>
+            <line x1="9" y1="15" x2="15" y2="15"/>
+          </svg>
+        </span>
         <div>
-          <h2 class="text-base font-bold text-slate-900">1-bo‘lim: Yangi buyurtma &amp; Usta tanlash</h2>
+          <h2 class="text-base font-bold text-slate-900">Yangi buyurtma &amp; Usta tanlash</h2>
           <p class="text-xs text-slate-500">Zayavka ochish va ustani biriktirish</p>
         </div>
-        <button type="button" onclick="closeAdminSection('sec1')" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg bg-slate-100">Yopish ✕</button>
       </div>
 
       <div>
@@ -146,20 +191,26 @@
     </section>
 
     <!-- BO'LIM 2: BUYURTMALAR QIDIRISH VA PRINTER BO'LIMI -->
-    <section id="sec2Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-100">
+    <section id="sec2Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-4">
+      <div class="flex items-center gap-2.5 pb-2 border-b border-blue-50">
+        <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#1849B8] flex items-center justify-center shrink-0">
+          <!-- Stiker 2: Qidiruv va Printer -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+        </span>
         <div>
-          <h2 class="text-base font-bold text-slate-900">2-bo‘lim: Buyurtmalar qidirish &amp; Printer</h2>
+          <h2 class="text-base font-bold text-slate-900">Buyurtmalar qidirish &amp; Printer</h2>
           <p class="text-xs text-slate-500">Qidiruv, filtrlar va chek chop etish</p>
         </div>
-        <button type="button" onclick="closeAdminSection('sec2')" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg bg-slate-100">Yopish ✕</button>
       </div>
 
       <!-- Printer bo'limi -->
-      <div id="adminPrinterSection" class="bg-slate-50 rounded-xl p-3.5 space-y-2.5 border border-slate-200">
+      <div id="adminPrinterSection" class="bg-blue-50/50 rounded-xl p-3.5 space-y-2.5 border border-blue-200/80">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-sm font-bold text-slate-900">🖨 Printer bo‘limi</h3>
-          <span class="text-[10px] font-semibold text-[#1849B8] bg-blue-50 px-2 py-0.5 rounded-full">58mm / 80mm / A4</span>
+          <span class="text-[10px] font-semibold text-[#1849B8] bg-white border border-blue-200 px-2 py-0.5 rounded-full">58mm / 80mm / A4</span>
         </div>
 
         <div class="space-y-1.5">
@@ -176,7 +227,7 @@
             <button id="clearPrintOrderSearch" type="button" onclick="clearPrintOrderSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">✕</button>
           </div>
 
-          <div id="selectedPrintOrderBadge" class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-1.5 truncate">
+          <div id="selectedPrintOrderBadge" class="text-xs font-semibold text-[#1849B8] bg-white border border-blue-200 rounded-xl px-3 py-1.5 truncate">
             Tanlangan: hali zayavka tanlanmagan
           </div>
 
@@ -189,7 +240,7 @@
             <option value="80mm">80 mm</option>
             <option value="A4">A4</option>
           </select>
-          <button type="button" onclick="printAdminSelectedOrder()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold py-2 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5 text-xs">
+          <button type="button" onclick="printAdminSelectedOrder()" class="flex-1 bg-[#1849B8] hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-2 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5 text-xs">
             <span>🖨</span>
             <span>Chop etish</span>
           </button>
@@ -240,20 +291,26 @@
     </section>
 
     <!-- BO'LIM 3: ADMIN TEKSHIRUVI & ADMIN TASDIQLAGAN ZAYAVKALAR -->
-    <section id="sec3Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-4">
-      <div class="flex items-center justify-between gap-2 pb-1 border-b border-slate-100">
+    <section id="sec3Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-4">
+      <div class="flex items-center gap-2.5 pb-2 border-b border-blue-50">
+        <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#1849B8] flex items-center justify-center shrink-0">
+          <!-- Stiker 3: Tekshiruv & Tasdiq -->
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <polyline points="9 12 11 14 15 10"/>
+          </svg>
+        </span>
         <div>
-          <h2 class="text-base font-bold text-slate-900">3-bo‘lim: Admin tekshiruvi &amp; Tasdiqlanganlar</h2>
+          <h2 class="text-base font-bold text-slate-900">Admin tekshiruvi &amp; Tasdiqlanganlar</h2>
           <p id="sec3Subtitle" class="text-xs text-slate-500">0 tekshiruvda • 0 tasdiqlangan</p>
         </div>
-        <button type="button" onclick="closeAdminSection('sec3')" class="text-xs font-semibold text-slate-500 hover:text-slate-800 px-2 py-1 rounded-lg bg-slate-100">Yopish ✕</button>
       </div>
 
       <!-- 3A. Admin tekshiruvini kutayotgan zayavkalar -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-amber-900">⏳ Admin tekshiruvida</h3>
-          <span id="pendingReviewCount" class="text-xs font-bold bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">0 ta</span>
+          <h3 class="text-sm font-bold text-[#1849B8]">⏳ Admin tekshiruvida</h3>
+          <span id="pendingReviewCount" class="text-xs font-bold bg-blue-100 text-[#1849B8] px-2 py-0.5 rounded-full">0 ta</span>
         </div>
         <div id="adminPendingReviewList" class="space-y-2.5"></div>
       </div>
@@ -261,34 +318,54 @@
       <!-- 3B. Admin tasdiqlagan (ISH TUGATILDI) zayavkalar -->
       <div class="pt-3 border-t border-slate-100 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-emerald-800">✅ Admin tasdiqlagan zayavkalar</h3>
-          <span id="approvedOrdersCount" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">0 ta</span>
+          <h3 class="text-sm font-bold text-[#1849B8]">✅ Admin tasdiqlagan zayavkalar</h3>
+          <span id="approvedOrdersCount" class="text-xs font-bold bg-blue-100 text-[#1849B8] px-2 py-0.5 rounded-full">0 ta</span>
         </div>
         <div id="adminApprovedOrdersList" class="space-y-2.5"></div>
       </div>
     </section>
 
     <!-- Hali bo'lim tanlanmagan holatda yengil ko'rsatkich -->
-    <div id="adminEmptyDockHint" class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 text-center space-y-1">
-      <div class="text-sm font-bold text-slate-800">Pastki paneldan bo‘limni tanlang</div>
-      <div class="text-xs text-slate-500">1-bo‘lim: Yangi buyurtma • 2-bo‘lim: Qidiruv va Printer • 3-bo‘lim: Tekshiruv</div>
+    <div id="adminEmptyDockHint" class="bg-white rounded-2xl p-5 shadow-sm border border-blue-100 text-center space-y-1.5">
+      <div class="text-sm font-bold text-[#1849B8]">Pastki ko‘k paneldan bo‘limni tanlang</div>
+      <div class="text-xs text-slate-500">Yangi &amp; Usta • Qidiruv &amp; Print • Tekshiruv</div>
     </div>
   </main>
 
-  <!-- ADMIN PASTKI 3 TA BO'LIM PANELI (EKRAN TAGIDA TURADI) -->
-  <nav id="adminBottomNav" class="hidden fixed bottom-0 inset-x-0 bg-[#0F766E] text-white rounded-t-3xl px-2 pt-2.5 pb-2.5 flex items-end justify-around gap-1 text-[11px] z-20 shadow-[0_-6px_20px_rgba(15,23,42,0.16)] max-w-md mx-auto">
-    <button id="adm-nav-sec1" type="button" onclick="toggleAdminSection('sec1')" class="flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition opacity-80 hover:opacity-100">
-      <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-xs font-extrabold mb-0.5">1</span>
+  <!-- ADMIN PASTKI 3 TA BO'LIM PANELI (KO'K STIKERLI DOCK) -->
+  <nav id="adminBottomNav" class="hidden fixed bottom-0 inset-x-0 blue-dock-nav text-white rounded-t-3xl px-2.5 pt-2.5 pb-2.5 flex items-center justify-around gap-1.5 text-[11px] z-20 max-w-md mx-auto">
+    <button id="adm-nav-sec1" type="button" onclick="toggleAdminSection('sec1')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-1 opacity-85 hover:opacity-100">
+      <span class="sticker-badge">
+        <!-- Stiker 1: Hujjat + Plus -->
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="12" y1="17" x2="12" y2="11"/>
+          <line x1="9" y1="14" x2="15" y2="14"/>
+        </svg>
+      </span>
       <span class="font-semibold leading-tight text-center truncate w-full">Yangi &amp; Usta</span>
     </button>
 
-    <button id="adm-nav-sec2" type="button" onclick="toggleAdminSection('sec2')" class="flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition opacity-80 hover:opacity-100">
-      <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-xs font-extrabold mb-0.5">2</span>
+    <button id="adm-nav-sec2" type="button" onclick="toggleAdminSection('sec2')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-1 opacity-85 hover:opacity-100">
+      <span class="sticker-badge">
+        <!-- Stiker 2: Lupa qidiruv -->
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="7"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </span>
       <span class="font-semibold leading-tight text-center truncate w-full">Qidiruv &amp; Print</span>
     </button>
 
-    <button id="adm-nav-sec3" type="button" onclick="toggleAdminSection('sec3')" class="flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition opacity-80 hover:opacity-100">
-      <span class="w-7 h-7 rounded-full bg-white/15 flex items-center justify-center text-xs font-extrabold mb-0.5">3</span>
+    <button id="adm-nav-sec3" type="button" onclick="toggleAdminSection('sec3')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-1 opacity-85 hover:opacity-100">
+      <span class="sticker-badge">
+        <!-- Stiker 3: Qalqon + Galochka -->
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <polyline points="9 12 11 14 15 10"/>
+        </svg>
+      </span>
       <span class="font-semibold leading-tight text-center truncate w-full">Tekshiruv</span>
     </button>
   </nav>
@@ -308,7 +385,7 @@
             <div id="activeMasterBannerName" class="text-sm font-bold text-slate-900 truncate">Sanjar Neyatullayev</div>
           </div>
         </div>
-        <span id="activeMasterStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 shrink-0">Ishga tayyor</span>
+        <span id="activeMasterStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#1849B8] shrink-0">Ishga tayyor</span>
       </div>
 
       <div id="masterBlockedBanner" class="hidden bg-red-50 border border-red-300 text-red-800 rounded-2xl p-3.5 text-xs font-semibold">
@@ -444,7 +521,7 @@
               <span id="profileIdBadge" class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-medium shrink-0">Usta #1</span>
             </div>
             <div id="profileSpecText" class="text-xs text-slate-600">Maishiy texnika ustasi</div>
-            <div class="text-[11px] text-emerald-700 font-medium">🌐 Profil rasmi hamma (Admin va barcha ustalar)ga ko‘rinadi</div>
+            <div class="text-[11px] text-[#1849B8] font-medium">🌐 Profil rasmi hamma (Admin va barcha ustalar)ga ko‘rinadi</div>
           </div>
         </div>
 
@@ -488,9 +565,9 @@
       <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
         <div>
           <div class="text-xs text-slate-500">Ish holati</div>
-          <div id="statusLabel" class="font-semibold text-emerald-700">Ishga tayyor</div>
+          <div id="statusLabel" class="font-semibold text-[#1849B8]">Ishga tayyor</div>
         </div>
-        <input id="readyToggle" type="checkbox" checked onchange="toggleReadyStatus()" class="w-5 h-5 accent-emerald-600 cursor-pointer" />
+        <input id="readyToggle" type="checkbox" checked onchange="toggleReadyStatus()" class="w-5 h-5 accent-[#1849B8] cursor-pointer" />
       </div>
 
       <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
@@ -646,13 +723,6 @@
       syncAdminSectionsUI();
     }
 
-    function closeAdminSection(key) {
-      if (activeAdminSection === key) {
-        activeAdminSection = null;
-        syncAdminSectionsUI();
-      }
-    }
-
     function syncAdminSectionsUI() {
       ["sec1", "sec2", "sec3"].forEach(key => {
         const body = document.getElementById(`${key}Body`);
@@ -661,8 +731,8 @@
         if (body) body.classList.toggle("hidden", !isActive);
         if (navBtn) {
           navBtn.className = isActive
-            ? "flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition bg-white/20 text-white shadow-inner"
-            : "flex-1 flex flex-col items-center justify-center py-1.5 px-1 rounded-2xl transition opacity-80 hover:opacity-100";
+            ? "dock-sticker-pill is-active flex-1 flex flex-col items-center justify-center py-1.5 px-1 text-white"
+            : "dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-1 text-white/85 hover:text-white";
         }
       });
 
@@ -1052,12 +1122,12 @@
         resultsBox.innerHTML = matched.map(o => {
           const isPicked = o.id === selectedPrintOrderId;
           return `
-            <button type="button" onclick="selectPrintOrder(${o.id})" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between gap-2 ${isPicked ? "bg-emerald-50/70" : ""} transition">
+            <button type="button" onclick="selectPrintOrder(${o.id})" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between gap-2 ${isPicked ? "bg-blue-50/80" : ""} transition">
               <div class="min-w-0">
                 <div class="text-xs font-bold text-slate-900 truncate">#${o.id} — ${escapeHtml(o.clientName || "Mijoz")}</div>
                 <div class="text-[11px] text-slate-500 truncate">${escapeHtml(o.model || "")}${o.phone ? ` • ${escapeHtml(o.phone)}` : ""}</div>
               </div>
-              <span class="text-[11px] font-semibold ${isPicked ? "text-emerald-700" : "text-[#1849B8]"} shrink-0">${isPicked ? "✓ Tanlangan" : "Tanlash"}</span>
+              <span class="text-[11px] font-semibold text-[#1849B8] shrink-0">${isPicked ? "✓ Tanlangan" : "Tanlash"}</span>
             </button>
           `;
         }).join("");
@@ -1301,7 +1371,7 @@
     }
 
     function getHistoryTagStyle(label) {
-      if (label === "ISH TUGATILDI") return "bg-emerald-600 text-white border-emerald-700";
+      if (label === "ISH TUGATILDI") return "bg-blue-600 text-white border-blue-700";
       if (label === "Ish yopildi") return "bg-neutral-900 text-white border-neutral-950";
       if (label === "ADMIN TEKSHIRUVDA") return "bg-amber-100 text-amber-900 border-amber-300";
       if (label === "Zapchas kutish") return "bg-purple-100 text-purple-800 border-purple-200";
@@ -1375,7 +1445,7 @@
       const closedBox = document.getElementById("detailClosedByInfo");
       if (order.status === "Topshirildi") {
         const closerName = order.closedByMaster || order.masterName || "Admin";
-        closedBox.innerHTML = `<div class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-300 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap"><span class="bg-emerald-600 text-white px-2 py-0.5 rounded font-bold">ISH TUGATILDI</span> <span>Usta:</span> ${renderMiniMasterPill(closerName)} <span>(${nowStr})</span></div>`;
+        closedBox.innerHTML = `<div class="text-xs font-semibold text-[#1849B8] bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap"><span class="bg-[#1849B8] text-white px-2 py-0.5 rounded font-bold">ISH TUGATILDI</span> <span>Usta:</span> ${renderMiniMasterPill(closerName)} <span>(${nowStr})</span></div>`;
         closedBox.classList.remove("hidden");
       } else if (order.status === "OTMEN") {
         closedBox.innerHTML = `<div class="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap">❌ OTMEN qilgan: ${renderMiniMasterPill(actor)} <span>(${nowStr})${isAdminActor ? " • Rasmlar majburiy emas" : ""}</span></div>`;
@@ -1454,7 +1524,7 @@
         const isFinished = h.label === "ISH TUGATILDI";
         const isClosedStep = h.label === "Ish yopildi";
         const rowStyle = isFinished
-          ? "p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 flex items-start justify-between gap-2"
+          ? "p-2.5 rounded-xl bg-blue-50 border border-blue-200 flex items-start justify-between gap-2"
           : (isClosedStep
             ? "p-2.5 rounded-xl bg-neutral-100 border border-neutral-300 flex items-start justify-between gap-2"
             : "p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2");
@@ -1464,7 +1534,7 @@
           <div class="${rowStyle}">
             <div class="space-y-0.5 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-bold px-2 py-0.5 rounded-md border ${getHistoryTagStyle(h.label)}">${isFinished ? "🟢 " : ""}${escapeHtml(h.label)}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md border ${getHistoryTagStyle(h.label)}">${isFinished ? "🔵 " : ""}${escapeHtml(h.label)}</span>
                 <span class="text-[11px] text-slate-500">• ${escapeHtml(h.by || "")}</span>
               </div>
               ${h.note ? `<div class="text-xs text-slate-800 pt-0.5">${escapeHtml(h.note)}</div>` : ""}
@@ -1512,7 +1582,7 @@
       dir.innerHTML = masters.map((m, idx) => {
         const isBlocked = Boolean(m.blocked);
         const statusText = isBlocked ? "● Bloklangan" : (m.ready !== false ? "● Tayyor" : "● Band");
-        const statusColor = isBlocked ? "text-red-700" : (m.ready !== false ? "text-emerald-600" : "text-amber-600");
+        const statusColor = isBlocked ? "text-red-700" : (m.ready !== false ? "text-[#1849B8]" : "text-amber-600");
         return `
           <div onclick="openMasterProfileFromAdmin(${idx})" class="w-[185px] p-2.5 rounded-xl ${isBlocked ? "bg-red-50/70 border-red-300" : "bg-slate-50 border-slate-200"} border hover:border-[#1849B8] flex items-center gap-2.5 cursor-pointer shrink-0 transition">
             <div onclick="openMasterAvatarByIndex(${idx}, event)" class="w-10 h-10 rounded-full bg-blue-100 text-[#1849B8] text-xs font-bold flex items-center justify-center overflow-hidden border border-slate-300 shrink-0">
@@ -1563,7 +1633,7 @@
       if (isAdminUser && blockBtn) {
         if (m.blocked) {
           blockBtn.innerText = `🔓 Blokdan ochish`;
-          blockBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-emerald-600 text-white transition";
+          blockBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-[#1849B8] text-white transition";
         } else {
           blockBtn.innerText = `🚫 Bloklash`;
           blockBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 transition";
@@ -2027,7 +2097,7 @@
               <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2.5">
                 <div class="flex items-center justify-between">
                   <div class="text-sm font-semibold text-slate-900">🎥 ${f.label} <span class="text-[11px] font-medium text-slate-400">• Ixtiyoriy (max ${MAX_VIDEO_MB} MB)</span></div>
-                  <span class="text-emerald-600 font-bold text-lg">✓</span>
+                  <span class="text-[#1849B8] font-bold text-lg">✓</span>
                 </div>
                 <video src="${vidUrl}" controls playsinline class="w-full max-h-56 rounded-xl bg-black"></video>
                 <div class="grid ${locked ? "grid-cols-1" : "grid-cols-3"} gap-1.5 pt-0.5">
@@ -2076,10 +2146,10 @@
                   <img src="${url}" class="w-14 h-14 rounded-xl object-cover border shrink-0" />
                   <div class="min-w-0">
                     <div class="text-sm font-semibold text-slate-900 leading-snug">${f.label} ${badge}</div>
-                    <div class="text-xs text-emerald-700 font-medium mt-0.5">Rasm biriktirilgan • Kattalashtirish</div>
+                    <div class="text-xs text-[#1849B8] font-medium mt-0.5">Rasm biriktirilgan • Kattalashtirish</div>
                   </div>
                 </div>
-                <span class="text-emerald-600 font-bold text-lg shrink-0">✓</span>
+                <span class="text-[#1849B8] font-bold text-lg shrink-0">✓</span>
               </div>
               <div class="grid ${locked ? "grid-cols-1" : "grid-cols-3"} gap-1.5 pt-0.5">
                 <button type="button" onclick="downloadDetailPhotoByKey('${f.key}', '${safeName}', event)" class="py-1.5 px-2 rounded-lg bg-[#1849B8] text-white text-xs font-semibold text-center">Saqlash</button>
@@ -2272,7 +2342,7 @@
       if (closedPerm) {
         btn.innerText = "ISH TUGATILDI";
         btn.disabled = !isAdminActor;
-        btn.className = "w-full bg-emerald-600 text-white font-semibold py-3.5 rounded-xl shadow";
+        btn.className = "w-full bg-[#1849B8] text-white font-semibold py-3.5 rounded-xl shadow";
         return;
       }
 
@@ -2289,7 +2359,7 @@
         btn.className = "w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition";
       } else if (isAdminActor) {
         btn.innerText = "ISH TUGATILDI";
-        btn.className = "w-full bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl shadow transition";
+        btn.className = "w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition";
       } else {
         btn.innerText = "Admin tekshiruviga yuborish";
         btn.className = "w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition";
@@ -2340,7 +2410,7 @@
       const closedBox = document.getElementById("detailClosedByInfo");
       if (order.status === "Topshirildi") {
         const closerName = order.closedByMaster || order.masterName || "Admin";
-        closedBox.innerHTML = `<div class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-300 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap"><span class="bg-emerald-600 text-white px-2 py-0.5 rounded font-bold">ISH TUGATILDI</span> <span>Usta:</span> ${renderMiniMasterPill(closerName)} ${order.closedAt ? `<span>(${order.closedAt})</span>` : ""}</div>`;
+        closedBox.innerHTML = `<div class="text-xs font-semibold text-[#1849B8] bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap"><span class="bg-[#1849B8] text-white px-2 py-0.5 rounded font-bold">ISH TUGATILDI</span> <span>Usta:</span> ${renderMiniMasterPill(closerName)} ${order.closedAt ? `<span>(${order.closedAt})</span>` : ""}</div>`;
         closedBox.classList.remove("hidden");
       } else if (order.status === "Admin tekshiruvida") {
         closedBox.innerHTML = `<div class="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-300 rounded-lg px-2.5 py-1.5">⏳ Admin tekshiruvida — Admin tasdiqlamaguncha yopilmaydi</div>`;
@@ -2548,7 +2618,7 @@
       if (status === "Klent tel ko‘tarmayapdi") return "bg-orange-100 text-orange-800";
       if (status === "Diagnostika") return "bg-cyan-100 text-cyan-800";
       if (status === "OTMEN") return "bg-rose-100 text-rose-800";
-      return "bg-emerald-600 text-white";
+      return "bg-[#1849B8] text-white";
     }
 
     function renderAdminOrderCardHtml(o, opts = {}) {
@@ -2584,13 +2654,13 @@
               </div>
               ${lastHist ? `
                 <div class="text-[11px] text-slate-600 mt-1">
-                  📋 Istorya: <span class="font-bold ${lastHist.label === "ISH TUGATILDI" ? "text-emerald-700" : (lastHist.label === "Ish yopildi" ? "text-neutral-900" : "")}">${escapeHtml(lastHist.label)}</span>${lastHist.note ? ` — ${escapeHtml(lastHist.note)}` : ""} <span class="text-slate-400">(${escapeHtml(lastHist.time)})</span>
+                  📋 Istorya: <span class="font-bold ${lastHist.label === "ISH TUGATILDI" ? "text-[#1849B8]" : (lastHist.label === "Ish yopildi" ? "text-neutral-900" : "")}">${escapeHtml(lastHist.label)}</span>${lastHist.note ? ` — ${escapeHtml(lastHist.note)}` : ""} <span class="text-slate-400">(${escapeHtml(lastHist.time)})</span>
                 </div>
               ` : ""}
               ${o.status === "Topshirildi" ? `
-                <div class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-600 px-2.5 py-0.5 rounded-md mt-1">
+                <div class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#1849B8] px-2.5 py-0.5 rounded-md mt-1">
                   <span>ADMIN TASDIQLAGAN</span>
-                  ${closerName ? `<span class="font-normal text-emerald-100">• ${escapeHtml(closerName)}</span>` : ""}
+                  ${closerName ? `<span class="font-normal text-blue-100">• ${escapeHtml(closerName)}</span>` : ""}
                 </div>
               ` : ""}
               ${o.status === "Admin tekshiruvida" ? `
@@ -2612,7 +2682,7 @@
               🖼 Rasmlar (${photoCount}/6)${hasVideo ? " + 🎥" : ""}
             </button>
             ${opts.showApproveBtn ? `
-              <button type="button" onclick="approveOrderFromAdmin(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+              <button type="button" onclick="approveOrderFromAdmin(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-[#1849B8] hover:bg-blue-700 text-white text-xs font-semibold">
                 ✅ Tasdiqlash
               </button>
             ` : ""}
@@ -2689,7 +2759,7 @@
           mastersBox.innerHTML = matchedMasters.map(m => {
             const isBlocked = Boolean(m.blocked);
             const statusText = isBlocked ? "Bloklangan" : (m.ready !== false ? "Ishga tayyor" : "Band");
-            const statusCls = isBlocked ? "bg-red-100 text-red-700" : (m.ready !== false ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700");
+            const statusCls = isBlocked ? "bg-red-100 text-red-700" : (m.ready !== false ? "bg-blue-50 text-[#1849B8]" : "bg-amber-50 text-amber-700");
             const telHref = cleanTelHref(m.phone);
             return `
               <div onclick="openSearchedMasterProfile('${escapeHtml(m.name).replace(/'/g, "&#39;")}')" class="bg-white rounded-2xl p-3.5 shadow-sm border border-blue-200 flex items-center justify-between gap-3 cursor-pointer hover:border-[#1849B8] transition">
@@ -2810,12 +2880,12 @@
           <div onclick="openOrderDetail(${o.id})" class="bg-white rounded-2xl p-4 shadow-sm space-y-1.5 cursor-pointer hover:border-[#1849B8] border border-transparent">
             <div class="flex justify-between text-xs text-slate-400">
               <span>#${o.id} • ${escapeHtml(o.createdAt)}</span>
-              <span class="${isOtmen ? "text-rose-700 bg-rose-50" : "text-white bg-emerald-600"} px-2 py-0.5 rounded font-bold">${statusText}</span>
+              <span class="${isOtmen ? "text-rose-700 bg-rose-50" : "text-white bg-[#1849B8]"} px-2 py-0.5 rounded font-bold">${statusText}</span>
             </div>
             <div class="font-bold text-slate-900">${escapeHtml(o.model)}</div>
             ${o.problem ? `<div class="text-xs font-medium text-amber-900">⚠️ Muammo: ${escapeHtml(o.problem)}</div>` : ""}
             <div class="text-xs text-slate-600">👤 ${escapeHtml(o.clientName || "")} • 📍 ${escapeHtml(o.address)} • 📞 ${escapeHtml(formatPhonesDisplay(o))}</div>
-            ${closerName ? `<div class="text-xs font-semibold ${isOtmen ? "text-rose-700" : "text-emerald-700"} flex items-center gap-1.5 flex-wrap"><span>${isOtmen ? "❌ OTMEN qilgan:" : "🟢 ISH TUGATILDI:"}</span> ${renderMiniMasterPill(closerName)}</div>` : ""}
+            ${closerName ? `<div class="text-xs font-semibold ${isOtmen ? "text-rose-700" : "text-[#1849B8]"} flex items-center gap-1.5 flex-wrap"><span>${isOtmen ? "❌ OTMEN qilgan:" : "🔵 ISH TUGATILDI:"}</span> ${renderMiniMasterPill(closerName)}</div>` : ""}
             ${o.workDone ? `<div class="text-xs text-slate-700 pt-1">${escapeHtml(o.workDone)}</div>` : ""}
             <div class="flex items-center justify-between pt-1">
               <button type="button" onclick="openOrderPhotosModal(${o.id}, event)" class="text-xs font-semibold text-[#1849B8]">🖼 Rasmlar (${photoCount}/6)${hasVideo ? " + 🎥" : ""}</button>
@@ -2912,11 +2982,11 @@
       }
 
       lbl.innerText = ready ? "Ishga tayyor" : "Band";
-      lbl.className = ready ? "font-semibold text-emerald-700" : "font-semibold text-amber-700";
+      lbl.className = ready ? "font-semibold text-[#1849B8]" : "font-semibold text-amber-700";
       if (bannerBadge) {
         bannerBadge.innerText = ready ? "Ishga tayyor" : "Band";
         bannerBadge.className = ready
-          ? "text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 shrink-0"
+          ? "text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#1849B8] shrink-0"
           : "text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 shrink-0";
       }
     }
