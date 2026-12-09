@@ -6,6 +6,50 @@
   <title>Maishiy Texnika Ta'mirlash — Telegram Mini App</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    #printReceiptArea {
+      display: none;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+
+      body * {
+        visibility: hidden !important;
+      }
+
+      #printReceiptArea,
+      #printReceiptArea * {
+        visibility: visible !important;
+      }
+
+      #printReceiptArea {
+        display: block !important;
+        position: absolute;
+        top: 0;
+        left: 0;
+        color: #000000 !important;
+        background: #ffffff !important;
+        padding: 2mm;
+        font-family: Arial, sans-serif;
+      }
+
+      #printReceiptArea p {
+        margin: 6px 0;
+        font-size: 12px;
+        line-height: 1.35;
+        overflow-wrap: anywhere;
+      }
+
+      @page {
+        margin: 5mm;
+      }
+    }
+  </style>
 </head>
 <body class="bg-[#F2F4F8] text-slate-900 font-sans pb-24">
 
@@ -67,6 +111,33 @@
 
       <button onclick="createOrder()" class="w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3 rounded-xl shadow transition">
         Zayavka yuborish
+      </button>
+    </section>
+
+    <!-- FAQAT ADMIN PANELDA KO'RINADIGAN PRINTER BO'LIMI -->
+    <section id="adminPrinterSection" class="bg-white rounded-2xl p-4 shadow-sm space-y-3 border border-blue-100">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-slate-900">🖨 Printer va ma'lumot chiqarish</h2>
+        <span class="text-[11px] font-medium text-[#1849B8] bg-blue-50 px-2 py-0.5 rounded-full">Admin panel</span>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-slate-600 mb-1">Zayavkani tanlang</label>
+        <select id="adminPrintOrderSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#1849B8]"></select>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-slate-600 mb-1">Printer formatini tanlang</label>
+        <select id="adminPrintPaperSize" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#1849B8]">
+          <option value="58mm">58 mm termoprinter</option>
+          <option value="80mm">80 mm termoprinter</option>
+          <option value="A4">A4 printer</option>
+        </select>
+      </div>
+
+      <button type="button" onclick="printAdminSelectedOrder()" class="w-full bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold py-3 rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+        <span>🖨</span>
+        <span>Zayavka ma'lumotlarini chop etish</span>
       </button>
     </section>
 
@@ -362,6 +433,9 @@
     </button>
   </nav>
 
+  <!-- Chop etish uchun yashirin maydon -->
+  <div id="printReceiptArea"></div>
+
   <!-- Zayavka rasmlari va videosini ko'rish modali -->
   <div id="orderPhotosModal" onclick="closeOrderPhotosModal()" class="hidden fixed inset-0 bg-black/65 z-40 flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
@@ -647,6 +721,100 @@
         .replace(/'/g, "&#39;");
     }
 
+    function canUseAdminPrinter() {
+      return isAdminUser && currentRole === "admin";
+    }
+
+    function renderAdminPrinterOrderSelect() {
+      const sel = document.getElementById("adminPrintOrderSelect");
+      const printerSection = document.getElementById("adminPrinterSection");
+      if (!sel || !printerSection) return;
+
+      printerSection.classList.toggle("hidden", !canUseAdminPrinter());
+      if (!canUseAdminPrinter()) return;
+
+      const prevVal = sel.value;
+      if (!orders.length) {
+        sel.innerHTML = `<option value="">Zayavkalar mavjud emas</option>`;
+        return;
+      }
+
+      sel.innerHTML = orders.map(o =>
+        `<option value="${o.id}">#${o.id} — ${escapeHtml(o.clientName || "Mijoz")} (${escapeHtml(o.model || "")})</option>`
+      ).join("");
+
+      if (prevVal && orders.some(o => String(o.id) === String(prevVal))) {
+        sel.value = prevVal;
+      } else if (selectedOrderId && orders.some(o => o.id === selectedOrderId)) {
+        sel.value = String(selectedOrderId);
+      }
+    }
+
+    function printAdminSelectedOrder() {
+      if (!canUseAdminPrinter()) {
+        forceAlert("Printer faqat Admin panelda ishlaydi!");
+        return;
+      }
+
+      const selId = Number(document.getElementById("adminPrintOrderSelect")?.value || 0);
+      const order = orders.find(o => o.id === selId) || orders[0];
+      if (!order) {
+        forceAlert("Chop etish uchun zayavka topilmadi!");
+        return;
+      }
+
+      const paper = document.getElementById("adminPrintPaperSize")?.value || "80mm";
+      const area = document.getElementById("printReceiptArea");
+      area.style.width = paper === "A4" ? "190mm" : paper;
+
+      const lastHist = Array.isArray(order.history) && order.history.length ? order.history[0] : null;
+      const masterDisplay = (order.isBroadcast || order.masterName === ALL_MASTERS_LABEL)
+        ? ALL_MASTERS_LABEL
+        : (order.masterName || "Biriktirilmagan");
+      const statusDisplay = order.status === "Topshirildi" ? "ISH TUGATILDI" : order.status;
+
+      area.innerHTML = `
+        <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:8px;">
+          <h3 style="margin:0 0 2px;font-size:15px;">MAISHIY TEXNIKA TA'MIRLASH</h3>
+          <div style="font-size:11px;">ZAYAVKA MA'LUMOTLARI (#${escapeHtml(order.id)})</div>
+        </div>
+        <p><b>Holati:</b> ${escapeHtml(statusDisplay)}</p>
+        <p><b>Mijoz F.I.O:</b> ${escapeHtml(order.clientName || "Kiritilmagan")}</p>
+        <p><b>Telefon:</b> ${escapeHtml(formatPhonesDisplay(order) || "Kiritilmagan")}</p>
+        <p><b>Model / brend:</b> ${escapeHtml(order.model || "Kiritilmagan")}</p>
+        <p><b>Adres:</b> ${escapeHtml(order.address || "Kiritilmagan")}</p>
+        <p><b>Usta:</b> ${escapeHtml(masterDisplay)}</p>
+        <p><b>Bajarilgan ish:</b> ${escapeHtml(order.workDone || "Kiritilmagan")}</p>
+        <p><b>Xizmat narxi:</b> ${Number(order.price || 0).toLocaleString()} so'm</p>
+        <p><b>Oxirgi istorya:</b> ${escapeHtml(lastHist ? `${lastHist.label}${lastHist.note ? ` (${lastHist.note})` : ""}` : "Yo'q")}</p>
+        <p><b>Sana:</b> ${escapeHtml(order.createdAt || new Date().toLocaleString("uz-UZ"))}</p>
+        <div style="border-top:1px dashed #000;margin-top:8px;padding-top:8px;">
+          <p><b>Mijoz imzosi:</b> ______________________</p>
+          <p><b>Usta imzosi:</b> _______________________</p>
+        </div>
+      `;
+
+      let dynamicStyle = document.getElementById("dynamicPrintPaperStyle");
+      if (!dynamicStyle) {
+        dynamicStyle = document.createElement("style");
+        dynamicStyle.id = "dynamicPrintPaperStyle";
+        document.head.appendChild(dynamicStyle);
+      }
+
+      if (paper === "A4") {
+        dynamicStyle.textContent = "@page { size: A4 portrait; margin: 10mm; }";
+      } else {
+        dynamicStyle.textContent = `@page { size: ${paper} auto; margin: 3mm; }`;
+      }
+
+      window.print();
+    }
+
+    window.addEventListener("afterprint", function() {
+      const area = document.getElementById("printReceiptArea");
+      if (area) area.innerHTML = "";
+    });
+
     function cleanTelHref(raw) {
       return String(raw || "").replace(/[^+\d]/g, "");
     }
@@ -897,6 +1065,7 @@
       renderAdminOrders();
       renderMasterOrders();
       renderHistory();
+      renderAdminPrinterOrderSelect();
       notify(`Zayavka #${order.id} istoryasiga "${order.status === "Topshirildi" ? "ISH TUGATILDI" : label}" qo‘shildi!`);
     }
 
@@ -2217,6 +2386,7 @@
 
     function renderAll() {
       renderMasterSelect();
+      renderAdminPrinterOrderSelect();
       renderAdminMastersDirectory();
       renderAdminOrders();
       renderMasterOrders();
