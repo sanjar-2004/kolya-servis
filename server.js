@@ -1,3 +1,4 @@
+
 const express = require("express");
 const cors = require("cors");
 
@@ -6,13 +7,36 @@ const app = express();
 app.use(cors());
 app.use(express.json({ limit: "100kb" }));
 
+// ENVIRONMENT
+const PORT = process.env.PORT || 3000;
 const SUPABASE_URL = (process.env.SUPABASE_URL || "").replace(/\/+$/, "");
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
 const CHAT_ID = process.env.TELEGRAM_CHAT_ID;
+const WEBHOOK_SECRET = process.env.TELEGRAM_WEBHOOK_SECRET;
 
-const PORT = process.env.PORT || 3000;
+// HTML xavfsizligi
+function escapeHTML(value) {
+  return String(value ?? "—")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
 
+// Sana
+function formatDate(value) {
+  if (!value) return "—";
+
+  const date = new Date(value);
+
+  if (isNaN(date.getTime())) return String(value);
+
+  return date.toLocaleString("uz-UZ", {
+    timeZone: "Asia/Tashkent"
+  });
+}
+
+// ENV tekshirish
 function checkSupabase(res) {
   if (!SUPABASE_URL || !SUPABASE_KEY) {
     res.status(500).json({
@@ -21,142 +45,16 @@ function checkSupabase(res) {
     });
     return false;
   }
+
   return true;
 }
 
-function getField(data, aliases) {
-  if (!data || typeof data !== "object") return "";
-
-  for (const alias of aliases) {
-    const key = Object.keys(data).find(
-      k => k.toLowerCase().replace(/[\s_-]/g, "") ===
-           alias.toLowerCase().replace(/[\s_-]/g, "")
-    );
-
-    if (key && data[key] !== null && data[key] !== "") {
-      return data[key];
-    }
-  }
-
-  return "";
-}
-
-function escapeHTML(value) {
-  return String(value ?? "—")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
-}
-
-function formatDate(value) {
-  if (!value) return "—";
-
-  const date = new Date(value);
-  if (isNaN(date.getTime())) return String(value);
-
-  return date.toLocaleString("uz-UZ", {
-    timeZone: "Asia/Tashkent",
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit"
-  });
-}
-
-async function sendTelegram(order, savedOrder) {
+// TELEGRAM XABAR YUBORISH
+async function telegramSend(text) {
   if (!BOT_TOKEN || !CHAT_ID) {
     console.error("Telegram sozlamalari topilmadi");
     return false;
   }
-
-  const id = savedOrder?.id || getField(order, ["id"]) || "—";
-
-  const name = getField(order, [
-    "ism", "name", "client_name"
-  ]);
-
-  const tel1 = getField(order, [
-    "tel", "telefon", "phone", "tel1", "phone1"
-  ]);
-
-  const tel2 = getField(order, [
-    "tel2", "phone2", "telefon2", "ikkinchi_tel"
-  ]);
-
-  const model = getField(order, [
-    "mahsulot_madel",
-    "mahsulot_modeli",
-    "maxsulot_madel",
-    "model",
-    "product_model"
-  ]);
-
-  const problem = getField(order, [
-    "muammosi", "muammo", "problem"
-  ]);
-
-  const work = getField(order, [
-    "qilingan_ish", "qilingan_ishlar", "work"
-  ]);
-
-  const orderDate =
-    getField(order, [
-      "buyurtma_sanasi", "buyurtma_sana", "sana", "created_at"
-    ]) || savedOrder?.created_at;
-
-  const closedDate = getField(order, [
-    "yopilgan_sanasi",
-    "yopilgan_sana",
-    "closed_at",
-    "closed_date"
-  ]);
-
-  const history = getField(order, [
-    "istorya", "history", "tarix", "order_history"
-  ]);
-
-  let cancelled = getField(order, [
-    "bekor_bolgani",
-    "bekor_qilingan",
-    "cancelled",
-    "is_cancelled"
-  ]);
-
-  const status = String(
-    getField(order, ["status", "holat"]) || ""
-  ).toLowerCase();
-
-  if (!cancelled) {
-    cancelled = ["bekor", "bekor qilindi", "cancelled", "canceled"]
-      .includes(status) ? "Ha" : "Yo'q";
-  } else if (
-    cancelled === true || cancelled === 1 ||
-    ["true", "1", "ha", "yes"].includes(String(cancelled).toLowerCase())
-  ) {
-    cancelled = "Ha";
-  } else {
-    cancelled = "Yo'q";
-  }
-
-  let message =
-    "🔧 <b>KOLYA SERVIS — BUYURTMA</b>\n\n" +
-    "🆔 <b>ID:</b> " + escapeHTML(id) + "\n" +
-    "👤 <b>Ism:</b> " + escapeHTML(name || "—") + "\n" +
-    "📞 <b>Tel 1:</b> " + escapeHTML(tel1 || "—") + "\n";
-
-  if (tel2) {
-    message += "📞 <b>Tel 2:</b> " + escapeHTML(tel2) + "\n";
-  }
-
-  message +=
-    "🏷 <b>Mahsulot modeli:</b> " + escapeHTML(model || "—") + "\n" +
-    "⚙️ <b>Muammosi:</b> " + escapeHTML(problem || "—") + "\n" +
-    "🛠 <b>Qilingan ish:</b> " + escapeHTML(work || "—") + "\n" +
-    "📅 <b>Buyurtma sanasi:</b> " + escapeHTML(formatDate(orderDate)) + "\n" +
-    "✅ <b>Yopilgan sanasi:</b> " + escapeHTML(formatDate(closedDate)) + "\n" +
-    "📋 <b>Istorya:</b> " + escapeHTML(history || "—") + "\n" +
-    "❌ <b>Bekor bo'lgani:</b> " + escapeHTML(cancelled);
 
   try {
     const response = await fetch(
@@ -168,7 +66,7 @@ async function sendTelegram(order, savedOrder) {
         },
         body: JSON.stringify({
           chat_id: CHAT_ID,
-          text: message,
+          text,
           parse_mode: "HTML"
         })
       }
@@ -176,21 +74,40 @@ async function sendTelegram(order, savedOrder) {
 
     const result = await response.json();
 
-    if (!response.ok || !result.ok) {
+    if (!result.ok) {
       console.error("Telegram xatosi:", result);
       return false;
     }
 
-    console.log("Telegram kanaliga xabar yuborildi!");
     return true;
 
   } catch (error) {
-    console.error("Telegram xatosi:", error.message);
+    console.error("Telegram:", error.message);
     return false;
   }
 }
 
-// Asosiy sahifa
+// BUYURTMA TELEGRAMGA
+async function sendOrderToTelegram(order, savedOrder) {
+  const message = `
+🔧 <b>KOLYA SERVIS — YANGI ZAYAVKA</b>
+
+🆔 <b>ID:</b> ${escapeHTML(order.id || savedOrder?.id)}
+👤 <b>Mijoz:</b> ${escapeHTML(order.clientName)}
+📞 <b>Telefon:</b> ${escapeHTML(order.phone)}
+📞 <b>Qo‘shimcha telefon:</b> ${escapeHTML(order.phone2)}
+🏷 <b>Model:</b> ${escapeHTML(order.model)}
+📍 <b>Manzil:</b> ${escapeHTML(order.address)}
+⚙️ <b>Muammo:</b> ${escapeHTML(order.problem)}
+🛠 <b>Usta:</b> ${escapeHTML(order.masterName)}
+📅 <b>Sana:</b> ${escapeHTML(formatDate(order.createdAtMs || Date.now()))}
+📌 <b>Holat:</b> ${escapeHTML(order.status || "Yangi")}
+`;
+
+  return telegramSend(message);
+}
+
+// SERVER
 app.get("/", (req, res) => {
   res.json({
     success: true,
@@ -198,7 +115,6 @@ app.get("/", (req, res) => {
   });
 });
 
-// Server holati
 app.get("/health", (req, res) => {
   res.json({
     success: true,
@@ -206,7 +122,62 @@ app.get("/health", (req, res) => {
   });
 });
 
-// Buyurtmalarni olish
+// TELEGRAM WEBHOOK
+app.post("/telegram/webhook", async (req, res) => {
+  if (!WEBHOOK_SECRET) {
+    return res.sendStatus(503);
+  }
+
+  const secret = req.get(
+    "X-Telegram-Bot-Api-Secret-Token"
+  );
+
+  if (secret !== WEBHOOK_SECRET) {
+    return res.sendStatus(401);
+  }
+
+  const message = req.body?.message;
+  const from = message?.from;
+  const command = String(message?.text || "").trim();
+
+  if (!from || from.is_bot) {
+    return res.sendStatus(200);
+  }
+
+  if (!/^\/start(?:@\w+)?(?:\s|$)/i.test(command)) {
+    return res.sendStatus(200);
+  }
+
+  const name = [
+    from.first_name,
+    from.last_name
+  ].filter(Boolean).join(" ") || "Noma'lum";
+
+  const username = from.username
+    ? "@" + from.username
+    : "Username mavjud emas";
+
+  const text = `
+👷 <b>KOLYA SERVIS — YANGI USTA</b>
+
+👤 <b>Ism:</b> ${escapeHTML(name)}
+🔗 <b>Username:</b> ${escapeHTML(username)}
+🆔 <b>Telegram ID:</b> <code>${escapeHTML(from.id)}</code>
+📅 <b>Vaqt:</b> ${escapeHTML(formatDate(Date.now()))}
+`;
+
+  const sent = await telegramSend(text);
+
+  if (!sent) {
+    return res.sendStatus(500);
+  }
+
+  console.log("Yangi foydalanuvchi:", from.id);
+
+  res.sendStatus(200);
+});
+
+// BUYURTMALARNI OLISH
 app.get("/api/orders", async (req, res) => {
   if (!checkSupabase(res)) return;
 
@@ -225,6 +196,7 @@ app.get("/api/orders", async (req, res) => {
 
     if (!response.ok) {
       console.error("Supabase:", data);
+
       return res.status(response.status).json({
         success: false,
         message: "Buyurtmalarni olishda xatolik"
@@ -238,6 +210,7 @@ app.get("/api/orders", async (req, res) => {
 
   } catch (error) {
     console.error(error);
+
     res.status(500).json({
       success: false,
       message: "Server xatosi"
@@ -245,7 +218,7 @@ app.get("/api/orders", async (req, res) => {
   }
 });
 
-// Yangi buyurtma qo'shish
+// YANGI BUYURTMA SAQLASH
 app.post("/api/orders", async (req, res) => {
   if (!checkSupabase(res)) return;
 
@@ -256,7 +229,7 @@ app.post("/api/orders", async (req, res) => {
       !order ||
       typeof order !== "object" ||
       Array.isArray(order) ||
-      Object.keys(order).length === 0
+      !Object.keys(order).length
     ) {
       return res.status(400).json({
         success: false,
@@ -284,6 +257,7 @@ app.post("/api/orders", async (req, res) => {
 
     if (!response.ok) {
       console.error("Supabase:", data);
+
       return res.status(response.status).json({
         success: false,
         message: "Buyurtmani saqlashda xatolik"
@@ -291,7 +265,11 @@ app.post("/api/orders", async (req, res) => {
     }
 
     const savedOrder = data[0];
-    const telegramSent = await sendTelegram(order, savedOrder);
+
+    const telegramSent = await sendOrderToTelegram(
+      order,
+      savedOrder
+    );
 
     res.status(201).json({
       success: true,
@@ -302,6 +280,7 @@ app.post("/api/orders", async (req, res) => {
 
   } catch (error) {
     console.error(error);
+
     res.status(500).json({
       success: false,
       message: "Server xatosi"
@@ -309,6 +288,9 @@ app.post("/api/orders", async (req, res) => {
   }
 });
 
+// SERVERNI ISHGA TUSHIRISH
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`Kolya Servis ${PORT} portda ishlayapti`);
+  console.log(
+    `Kolya Servis server ${PORT} portda ishlayapti`
+  );
 });
