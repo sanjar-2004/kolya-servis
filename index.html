@@ -7,7 +7,6 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Rasmdagidek dumaloq tugmali navigatsiya stikerlari */
     .dock-pill-btn {
       display: flex;
       flex-direction: column;
@@ -36,7 +35,6 @@
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.22);
     }
 
-    /* 1, 2, 3 chiroyli stiker nishonlari */
     .num-sticker {
       width: 34px;
       height: 34px;
@@ -97,7 +95,7 @@
   <!-- ADMIN PANEL -->
   <main id="adminView" class="hidden p-4 md:p-6 space-y-6 w-full max-w-md md:max-w-4xl lg:max-w-5xl mx-auto">
 
-    <!-- USTALAR PROFILLARI (BOTGA /START BOSGAN USTALAR SHU YERDA KO'RINADI) -->
+    <!-- USTALAR PROFILLARI -->
     <section class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 space-y-2.5">
       <div class="flex items-center justify-between gap-2 flex-wrap">
         <div>
@@ -114,7 +112,7 @@
       <div id="adminMastersDirectory" class="flex gap-2.5 overflow-x-auto pb-1"></div>
     </section>
 
-    <!-- 1 - 2 - 3 STIKERLI ALOHIDA OYNA TUGMALARI (DUMALOQ TUGMALI) -->
+    <!-- 1 - 2 - 3 STIKERLI ALOHIDA OYNA TUGMALARI -->
     <div class="no-print bg-[#0D8A8A] text-white rounded-3xl px-3 py-3 shadow-md grid grid-cols-3 gap-2">
       <button type="button" onclick="openAdminWindow('section1NewOrder', this)" class="admin-win-btn dock-pill-btn active">
         <span class="dock-sticker-circle">
@@ -147,7 +145,7 @@
       </button>
     </div>
 
-    <!-- 1-OYNA: YANGI ZAYAVKA OCHISH (ALOHIDA OYNA) -->
+    <!-- 1-OYNA: YANGI ZAYAVKA OCHISH -->
     <section id="section1NewOrder" class="admin-window-card bg-white rounded-3xl p-4 md:p-5 shadow-md border-2 border-blue-200/90 space-y-3 scroll-mt-24">
       <div class="flex items-center justify-between gap-2 bg-gradient-to-r from-blue-50 to-teal-50 rounded-2xl p-3 border border-blue-100">
         <div class="flex items-center gap-3">
@@ -161,12 +159,15 @@
       </div>
 
       <div class="no-print bg-blue-50/70 border border-blue-200 rounded-xl p-2.5">
-        <div class="grid grid-cols-2 gap-2 text-xs font-bold">
-          <button type="button" onclick="applyAktTemplate('PRIMER')" class="py-2.5 px-3 rounded-xl bg-[#1849B8] hover:bg-blue-800 text-white shadow-sm active:scale-95 transition">
+        <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+          <button type="button" onclick="applyAktTemplate('PRIMER')" class="py-2.5 px-2 rounded-xl bg-[#1849B8] hover:bg-blue-800 text-white shadow-sm active:scale-95 transition">
             + PRIMER AKT
           </button>
-          <button type="button" onclick="applyAktTemplate('ELITE')" class="py-2.5 px-3 rounded-xl bg-[#0F766E] hover:bg-teal-800 text-white shadow-sm active:scale-95 transition">
-            + ELITE AKT (A4 ½)
+          <button type="button" onclick="applyAktTemplate('ELITE')" class="py-2.5 px-2 rounded-xl bg-[#0F766E] hover:bg-teal-800 text-white shadow-sm active:scale-95 transition">
+            + ELITE AKT
+          </button>
+          <button type="button" onclick="applyAktTemplate('BOTH')" class="py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white shadow-sm active:scale-95 transition">
+            + IKALASI (A4)
           </button>
         </div>
       </div>
@@ -235,7 +236,7 @@
       </button>
     </section>
 
-    <!-- 2-OYNA: ZAYAVKA ID BILAN QIDIRISH VA PRINTER (ALOHIDA OYNA) -->
+    <!-- 2-OYNA: ZAYAVKA ID BILAN QIDIRISH VA PRINTER -->
     <section id="section2SearchPrint" class="admin-window-card no-print bg-white rounded-3xl p-4 md:p-5 shadow-md border-2 border-teal-200/90 space-y-3 scroll-mt-24">
       <div class="flex items-center justify-between gap-2 bg-gradient-to-r from-teal-50 to-blue-50 rounded-2xl p-3 border border-teal-100">
         <div class="flex items-center gap-3">
@@ -270,31 +271,34 @@
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1">Printer formati (A4 yarmi)</label>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">Printer formati</label>
           <select id="printerFormatSelect" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-sm text-slate-800 focus:outline-none focus:border-[#1849B8]">
+            <option value="a4_both">A4 (PREMIER + ELITE)</option>
             <option value="a4_half">A4 yarmi (148 × 210 mm)</option>
             <option value="58mm">58 mm termoprinter</option>
             <option value="80mm">80 mm termoprinter</option>
-            <option value="a4">A4 to‘liq format</option>
           </select>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-2 pt-1">
-        <button type="button" onclick="printSelectedOrderByFormat()" class="w-full bg-[#1849B8] hover:bg-blue-800 active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-sm">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-2 pt-1">
+        <button type="button" onclick="printSelectedOrderByFormat()" class="w-full bg-[#1849B8] hover:bg-blue-800 active:scale-[0.99] text-white font-semibold py-2.5 rounded-xl shadow-sm transition flex items-center justify-center gap-2 text-xs">
           <span>🖨</span>
           <span>Chop etish</span>
         </button>
-        <button type="button" onclick="openSelectedOrderAkt('PRIMER')" class="py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
-          📄 PRIMER AKT (A4 ½)
+        <button type="button" onclick="openSelectedOrderAkt('PRIMER')" class="py-2.5 px-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-sm transition">
+          📄 PRIMER AKT
         </button>
-        <button type="button" onclick="openSelectedOrderAkt('ELITE')" class="py-2.5 px-3 rounded-xl bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition">
-          📄 ELITE AKT (A4 ½)
+        <button type="button" onclick="openSelectedOrderAkt('ELITE')" class="py-2.5 px-2 rounded-xl bg-[#0F766E] hover:bg-teal-800 text-white text-xs font-bold shadow-sm transition">
+          📄 ELITE AKT
+        </button>
+        <button type="button" onclick="openSelectedOrderAkt('BOTH')" class="py-2.5 px-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold shadow-sm transition">
+          📄 IKALASI (A4)
         </button>
       </div>
     </section>
 
-    <!-- 3-OYNA: YOPILGAN ZAYAVKALAR (ALOHIDA OYNA) -->
+    <!-- 3-OYNA: YOPILGAN ZAYAVKALAR -->
     <section id="section3ClosedOrders" class="admin-window-card bg-white rounded-3xl p-4 md:p-5 shadow-md border-2 border-emerald-200/90 space-y-3 scroll-mt-24">
       <div class="flex items-center justify-between gap-2 flex-wrap bg-gradient-to-r from-emerald-50 to-blue-50 rounded-2xl p-3 border border-emerald-100">
         <div class="flex items-center gap-3">
@@ -608,7 +612,7 @@
     </section>
   </main>
 
-  <!-- Pastki Navigatsiya (Rasmdagidek dumaloq tugmali panel) -->
+  <!-- Pastki Navigatsiya -->
   <nav id="bottomNav" class="fixed bottom-0 inset-x-0 bg-[#0D8A8A] text-white py-2 px-2 text-xs z-20 rounded-t-3xl shadow-2xl">
     <div class="max-w-6xl w-full mx-auto flex justify-around items-center">
       <button id="nav-orders" onclick="switchMasterTab('orders')" class="dock-pill-btn active">
@@ -642,7 +646,7 @@
     </div>
   </nav>
 
-  <!-- PRIMER / ELITE AKT BLANKASI MODALI -->
+  <!-- PRIMER / ELITE / IKALASI AKT BLANKASI MODALI -->
   <div id="aktPreviewModal" onclick="closeAktModal()" class="hidden fixed inset-0 bg-black/65 z-50 flex items-center justify-center p-3 md:p-5">
     <div onclick="event.stopPropagation()" class="bg-white rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl">
       <div class="bg-[#1849B8] text-white px-4 py-3 flex items-center justify-between gap-2 flex-wrap">
@@ -652,6 +656,7 @@
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <select id="aktPrintSize" class="text-slate-900 text-xs font-semibold rounded-lg px-2 py-1.5 bg-white">
+            <option value="a4_both">A4 (PREMIER + ELITE)</option>
             <option value="a4_half">A4 yarmi (1/2)</option>
             <option value="80mm">80 mm</option>
             <option value="58mm">58 mm</option>
@@ -779,7 +784,7 @@
     let modalOrderId = null;
     let openedFromRole = null;
     let historyExpanded = false;
-    let currentAktType = "ELITE";
+    let currentAktType = "BOTH";
     let currentAktData = null;
 
     let appSettings = JSON.parse(localStorage.getItem("repair_app_settings_v2") || "null") || {
@@ -1212,7 +1217,7 @@
     }
 
     /* =========================================================================
-       ELITE / PREMIER AKT BLANKASI (ASL KO'RINISH O'ZGARMASDAN + AVTO TO'LDIRISH)
+       AKT KO'RINISHI VA SATRLARI O'ZGARMASDAN SAQLANDI
        ========================================================================= */
     function splitProductTypeAndModel(modelText) {
       const clean = String(modelText || "").trim();
@@ -1271,7 +1276,7 @@
       openAktModal(type, o);
     }
 
-    function buildAktHtml(type, d) {
+    function buildSingleAktHtml(type, d) {
       const aktNo = escapeHtml(d.id || "");
       const dateStr = escapeHtml(d.createdAt || new Date().toLocaleDateString("uz-UZ"));
       const clientName = escapeHtml(d.clientName || "");
@@ -1410,11 +1415,26 @@
       `;
     }
 
+    function buildAktHtml(type, d) {
+      if (type === "BOTH") {
+        return `
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${buildSingleAktHtml("PRIMER", d)}
+            <div style="border-top:1px dashed #64748b;margin:2px 0;"></div>
+            ${buildSingleAktHtml("ELITE", d)}
+          </div>
+        `;
+      }
+      return buildSingleAktHtml(type, d);
+    }
+
     function openAktModal(type, dataObj) {
       currentAktType = type;
       currentAktData = dataObj;
-      document.getElementById("aktModalTitle").innerText = `${type} AKT — #${dataObj.id || ""}`;
+      const labelMap = { BOTH: "PREMIER + ELITE AKT", PRIMER: "PRIMER AKT", ELITE: "ELITE AKT" };
+      document.getElementById("aktModalTitle").innerText = `${labelMap[type] || type} — #${dataObj.id || ""}`;
       document.getElementById("aktModalBody").innerHTML = buildAktHtml(type, dataObj);
+      document.getElementById("aktPrintSize").value = type === "BOTH" ? "a4_both" : "a4_half";
       document.getElementById("aktPreviewModal").classList.remove("hidden");
     }
 
@@ -1424,8 +1444,8 @@
 
     function printAktFromModal() {
       if (!currentAktData) return;
-      const size = document.getElementById("aktPrintSize")?.value || "a4_half";
-      printSheetHtml(buildAktHtml(currentAktType, currentAktData), `${currentAktType} AKT #${currentAktData.id || ""}`, size);
+      const size = document.getElementById("aktPrintSize")?.value || "a4_both";
+      printSheetHtml(buildAktHtml(currentAktType, currentAktData), `AKT #${currentAktData.id || ""}`, size);
     }
 
     function clearPrintOrderFilter() {
@@ -1469,24 +1489,29 @@
     function printSelectedOrderByFormat() {
       if (!isAdminUser || currentRole !== "admin") return;
       const orderId = Number(document.getElementById("printOrderSelect")?.value || 0);
-      const format = document.getElementById("printerFormatSelect")?.value || "a4_half";
+      const format = document.getElementById("printerFormatSelect")?.value || "a4_both";
       const o = orders.find(item => item.id === orderId);
       if (!o) {
         notify("Chop etish uchun zayavkani tanlang!");
         return;
       }
-      const aktType = String(o.model || "").toUpperCase().includes("PREMIER") ? "PRIMER" : "ELITE";
-      printSheetHtml(buildAktHtml(aktType, o), `${aktType} AKT #${o.id}`, format);
+      const aktType = format === "a4_both"
+        ? "BOTH"
+        : (String(o.model || "").toUpperCase().includes("PREMIER") ? "PRIMER" : "ELITE");
+      printSheetHtml(buildAktHtml(aktType, o), `AKT #${o.id}`, format);
     }
 
-    function printSheetHtml(innerHtml, titleText, format = "a4_half") {
+    function printSheetHtml(innerHtml, titleText, format = "a4_both") {
       const existingFrame = document.getElementById("isolatedPrintFrame");
       if (existingFrame) existingFrame.remove();
 
       let pageRule = "@page { size: A4 portrait; margin: 6mm; }";
-      let boxStyle = "width: 100%; max-width: 196mm; max-height: 138mm; margin: 0 auto;";
+      let boxStyle = "width: 100%; max-width: 196mm; margin: 0 auto;";
 
-      if (format === "a4_half") {
+      if (format === "a4_both" || format === "a4") {
+        pageRule = "@page { size: A4 portrait; margin: 5mm; }";
+        boxStyle = "width: 100%; max-width: 198mm; margin: 0 auto;";
+      } else if (format === "a4_half") {
         pageRule = "@page { size: A4 portrait; margin: 6mm; }";
         boxStyle = "width: 100%; max-width: 196mm; max-height: 138mm; margin: 0 auto;";
       } else if (format === "58mm") {
@@ -1495,9 +1520,6 @@
       } else if (format === "80mm") {
         pageRule = "@page { size: 80mm auto; margin: 3mm; }";
         boxStyle = "width: 74mm; margin: 0 auto; font-size: 9px;";
-      } else if (format === "a4") {
-        pageRule = "@page { size: A4 portrait; margin: 10mm; }";
-        boxStyle = "width: 100%; margin: 0 auto;";
       }
 
       const docHtml = `
@@ -1553,8 +1575,7 @@
       if (!isAdminUser || currentRole !== "admin") return;
       const o = orders.find(item => item.id === id);
       if (!o) return;
-      const aktType = String(o.model || "").toUpperCase().includes("PREMIER") ? "PRIMER" : "ELITE";
-      printSheetHtml(buildAktHtml(aktType, o), `${aktType} AKT #${o.id}`, "a4_half");
+      printSheetHtml(buildAktHtml("BOTH", o), `PREMIER + ELITE AKT #${o.id}`, "a4_both");
     }
 
     function printClosedOrders() {
@@ -2607,7 +2628,7 @@
                 🖼 Rasmlar (${photoCount}/6)${hasVideo ? " + 🎥" : ""}
               </button>
               <button type="button" onclick="printOrder(${o.id}, event)" class="px-2.5 py-1.5 rounded-lg bg-[#1849B8] text-white text-xs font-semibold">
-                🖨 Chop etish (A4 ½)
+                🖨 Chop etish (A4)
               </button>
               ${renderCallButtonsHtml(o)}
             </div>
