@@ -18,26 +18,26 @@
 
     .dock-sticker-pill {
       position: relative;
-      border-radius: 18px;
+      border-radius: 16px;
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .dock-sticker-pill.is-active {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       transform: translateY(-2px);
       box-shadow: 0 6px 14px rgba(10, 31, 82, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .sticker-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.22);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
       transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
@@ -60,17 +60,153 @@
       background: linear-gradient(180deg, #F8FAFF 0%, #EEF4FF 100%);
     }
 
-    .akt-blank-sheet {
+    /* To'liq chizilgan AKT blanka stillari */
+    .akt-form-sheet {
       background: #ffffff;
       color: #000000;
-      font-family: Arial, sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       font-size: 11px;
-      line-height: 1.42;
-      white-space: pre-wrap;
-      word-break: break-word;
+      line-height: 1.35;
       padding: 12px 14px;
-      border: 1px solid #cbd5e1;
-      border-radius: 12px;
+      border: 1.5px solid #1e293b;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    .akt-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .akt-brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      line-height: 1.1;
+    }
+
+    .akt-brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: #334155;
+    }
+
+    .akt-doc-no {
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .akt-line-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      margin-bottom: 6px;
+      min-width: 0;
+    }
+
+    .akt-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .akt-val {
+      flex: 1;
+      min-width: 0;
+      border-bottom: 1px solid #000000;
+      padding: 0 4px 1px 4px;
+      font-size: 11px;
+      font-weight: 600;
+      min-height: 15px;
+      word-break: break-word;
+    }
+
+    .akt-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      margin-bottom: 6px;
+    }
+
+    .akt-box-section {
+      border: 1px solid #000000;
+      padding: 6px 8px;
+      margin-bottom: 7px;
+    }
+
+    .akt-box-title {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .akt-box-line {
+      border-bottom: 1px solid #000000;
+      min-height: 15px;
+      padding: 1px 2px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .akt-box-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .akt-checks-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      align-items: center;
+      border-top: 1px solid #000000;
+      border-bottom: 1px solid #000000;
+      padding: 5px 4px;
+      margin: 6px 0;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .akt-chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .akt-sq {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border: 1px solid #000000;
+      text-align: center;
+      line-height: 10px;
+      font-size: 9px;
+      font-weight: 800;
+    }
+
+    .akt-sign-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 14px;
+      margin-top: 8px;
+    }
+
+    .akt-sign-cell {
+      border-bottom: 1px solid #000000;
+      padding-bottom: 2px;
+      font-size: 10px;
+      font-weight: 700;
+      min-height: 18px;
     }
 
     @media print {
@@ -96,23 +232,27 @@
         left: 0;
         color: #000000 !important;
         background: #ffffff !important;
-        padding: 2mm;
-        font-family: Arial, sans-serif;
+        padding: 0;
       }
 
-      #printReceiptArea p {
-        margin: 6px 0;
-        font-size: 12px;
-        line-height: 1.35;
-        overflow-wrap: anywhere;
-      }
-
-      #printReceiptArea .akt-blank-sheet {
-        border: none !important;
+      #printReceiptArea .akt-form-sheet {
+        border: 1.5px solid #000000 !important;
         border-radius: 0 !important;
-        padding: 0 !important;
+        padding: 8px 10px !important;
         font-size: 10px !important;
-        line-height: 1.35 !important;
+      }
+
+      #printReceiptArea .akt-lbl,
+      #printReceiptArea .akt-box-title,
+      #printReceiptArea .akt-sign-cell,
+      #printReceiptArea .akt-checks-row {
+        font-size: 9.5px !important;
+      }
+
+      #printReceiptArea .akt-val,
+      #printReceiptArea .akt-box-line {
+        font-size: 10px !important;
+        min-height: 14px !important;
       }
 
       @page {
@@ -134,10 +274,10 @@
     </button>
   </header>
 
-  <!-- ADMIN PANEL -->
+  <!-- ADMIN PANEL (Tartib: 1. Yangi | 2. Qidiruv | 3. Printer | 4. Tekshiruv) -->
   <main id="adminView" class="hidden p-4 space-y-4 max-w-md mx-auto">
 
-    <!-- BO'LIM 1: YANGI BUYURTMA YARATISH & USTA TANLASH -->
+    <!-- 1. YANGI BUYURTMA YARATISH & USTA TANLASH -->
     <section id="sec1Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-3">
       <div class="flex items-center gap-2.5 pb-2 border-b border-blue-50">
         <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#1849B8] flex items-center justify-center shrink-0">
@@ -149,12 +289,12 @@
           </svg>
         </span>
         <div>
-          <h2 class="text-base font-bold text-slate-900">Yangi buyurtma &amp; Usta tanlash</h2>
+          <h2 class="text-base font-bold text-slate-900">1. Yangi buyurtma &amp; Usta tanlash</h2>
           <p class="text-xs text-slate-500">Zayavka ochish va ustani biriktirish</p>
         </div>
       </div>
 
-      <!-- ZAYAVKA ID USTIGA QO'SHILGAN ELITE AKT, PREMIER AKT VA ID QIDIRIB PECHAT -->
+      <!-- ZAYAVKA ID USTIDA: ELITE AKT, PREMIER AKT VA ID QIDIRIB PECHAT -->
       <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-2.5 space-y-2">
         <div class="grid grid-cols-2 gap-1.5">
           <button type="button" onclick="printAktByKey('ELITE')" class="w-full py-2 px-2.5 rounded-xl bg-[#1849B8] hover:bg-blue-800 active:scale-95 text-white text-xs font-bold shadow-sm transition">
@@ -175,9 +315,9 @@
             class="flex-1 min-w-0 bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#1849B8]"
           />
           <select id="quickIdPrintFormat" class="bg-white border border-slate-300 rounded-xl px-2 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#1849B8] shrink-0">
+            <option value="A4">A4</option>
             <option value="80mm">80mm</option>
             <option value="58mm">58mm</option>
-            <option value="A4">A4</option>
           </select>
           <button type="button" onclick="printOrderByIdSearch()" class="py-1.5 px-3 rounded-xl bg-[#1849B8] hover:bg-blue-800 active:scale-95 text-white text-xs font-bold shrink-0 transition">
             Pechat
@@ -185,13 +325,13 @@
         </div>
 
         <div id="quickIdPrintStatus" class="text-[11px] text-slate-600 px-0.5 truncate">
-          ID kiritsangiz zayavka topiladi va pechat qilinadi
+          ID kiritsangiz zayavka topiladi va AKTga avtomatik yoziladi
         </div>
       </div>
 
       <div>
         <label class="block text-sm font-medium text-slate-700 mb-1">Zayavka ID</label>
-        <input id="orderId" type="number" placeholder="Masalan: 119" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
+        <input id="orderId" type="number" oninput="syncQuickIdFromOrderId()" placeholder="Masalan: 119" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
       </div>
 
       <div>
@@ -256,7 +396,7 @@
       </button>
     </section>
 
-    <!-- BO'LIM 2: BUYURTMALAR QIDIRISH VA PRINTER BO'LIMI -->
+    <!-- 2. BUYURTMALAR QIDIRISH BO'LIMI -->
     <section id="sec2Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-4">
       <div class="flex items-center gap-2.5 pb-2 border-b border-blue-50">
         <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#1849B8] flex items-center justify-center shrink-0">
@@ -266,48 +406,8 @@
           </svg>
         </span>
         <div>
-          <h2 class="text-base font-bold text-slate-900">Buyurtmalar qidirish &amp; Printer</h2>
-          <p class="text-xs text-slate-500">Qidiruv, filtrlar va chek chop etish</p>
-        </div>
-      </div>
-
-      <div id="adminPrinterSection" class="bg-blue-50/50 rounded-xl p-3.5 space-y-2.5 border border-blue-200/80">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-slate-900">🖨 Printer bo‘limi</h3>
-          <span class="text-[10px] font-semibold text-[#1849B8] bg-white border border-blue-200 px-2 py-0.5 rounded-full">58mm / 80mm / A4</span>
-        </div>
-
-        <div class="space-y-1.5">
-          <div class="relative">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
-            <input
-              id="adminPrintOrderSearch"
-              type="text"
-              onfocus="showPrintOrderResults()"
-              oninput="renderAdminPrintOrderResults()"
-              placeholder="Chop etish uchun zayavka qidiring..."
-              class="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-8 py-2 text-xs focus:outline-none focus:border-[#1849B8]"
-            />
-            <button id="clearPrintOrderSearch" type="button" onclick="clearPrintOrderSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">✕</button>
-          </div>
-
-          <div id="selectedPrintOrderBadge" class="text-xs font-semibold text-[#1849B8] bg-white border border-blue-200 rounded-xl px-3 py-1.5 truncate">
-            Tanlangan: hali zayavka tanlanmagan
-          </div>
-
-          <div id="adminPrintOrderResults" class="hidden border border-slate-200 rounded-xl bg-white divide-y divide-slate-200 max-h-40 overflow-y-auto"></div>
-        </div>
-
-        <div class="flex gap-2">
-          <select id="adminPrintPaperSize" class="border border-slate-300 rounded-xl px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#1849B8] shrink-0">
-            <option value="58mm">58 mm</option>
-            <option value="80mm">80 mm</option>
-            <option value="A4">A4</option>
-          </select>
-          <button type="button" onclick="printAdminSelectedOrder()" class="flex-1 bg-[#1849B8] hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-2 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5 text-xs">
-            <span>🖨</span>
-            <span>Chop etish</span>
-          </button>
+          <h2 class="text-base font-bold text-slate-900">2. Buyurtmalar qidirish</h2>
+          <p class="text-xs text-slate-500">Qidiruv, filtrlar va ustalar ro‘yxati</p>
         </div>
       </div>
 
@@ -352,8 +452,74 @@
       </div>
     </section>
 
-    <!-- BO'LIM 3: ADMIN TEKSHIRUVI & ADMIN TASDIQLAGAN ZAYAVKALAR -->
+    <!-- 3. PRINTER BO'LIMI (Tekshruvdan oldin joylashgan) -->
     <section id="sec3Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-4">
+      <div class="flex items-center gap-2.5 pb-2 border-b border-blue-50">
+        <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#1849B8] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+        </span>
+        <div>
+          <h2 class="text-base font-bold text-slate-900">3. Printer bo‘limi</h2>
+          <p class="text-xs text-slate-500">ELITE AKT, PREMIER AKT va zayavka chop etish</p>
+        </div>
+      </div>
+
+      <div id="adminPrinterSection" class="bg-blue-50/50 rounded-xl p-3.5 space-y-3 border border-blue-200/80">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-slate-900">🖨 AKT va Zayavka printeri</h3>
+          <span class="text-[10px] font-semibold text-[#1849B8] bg-white border border-blue-200 px-2 py-0.5 rounded-full">A4 / 80mm / 58mm</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" onclick="printAktByKey('ELITE')" class="py-2.5 px-3 rounded-xl bg-[#1849B8] hover:bg-blue-800 active:scale-95 text-white text-xs font-bold shadow transition">
+            🖨 ELITE AKT pechat
+          </button>
+          <button type="button" onclick="printAktByKey('PREMIER')" class="py-2.5 px-3 rounded-xl bg-white hover:bg-blue-50 active:scale-95 text-[#1849B8] border border-blue-300 text-xs font-bold shadow transition">
+            🖨 PREMIER AKT pechat
+          </button>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
+            <input
+              id="adminPrintOrderSearch"
+              type="text"
+              onfocus="showPrintOrderResults()"
+              oninput="renderAdminPrintOrderResults()"
+              placeholder="ID yoki mijoz bo‘yicha zayavka tanlang..."
+              class="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-8 py-2 text-xs focus:outline-none focus:border-[#1849B8]"
+            />
+            <button id="clearPrintOrderSearch" type="button" onclick="clearPrintOrderSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">✕</button>
+          </div>
+
+          <div id="selectedPrintOrderBadge" class="text-xs font-semibold text-[#1849B8] bg-white border border-blue-200 rounded-xl px-3 py-1.5 truncate">
+            Tanlangan: hali zayavka tanlanmagan
+          </div>
+
+          <div id="adminPrintOrderResults" class="hidden border border-slate-200 rounded-xl bg-white divide-y divide-slate-200 max-h-40 overflow-y-auto"></div>
+        </div>
+
+        <div class="flex gap-2">
+          <select id="adminPrintPaperSize" class="border border-slate-300 rounded-xl px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#1849B8] shrink-0">
+            <option value="A4">A4</option>
+            <option value="80mm">80 mm</option>
+            <option value="58mm">58 mm</option>
+          </select>
+          <button type="button" onclick="printAdminSelectedOrder()" class="flex-1 bg-[#1849B8] hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-2 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5 text-xs">
+            <span>🖨</span>
+            <span>Zayavkani chop etish</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ADMIN TEKSHIRUVI & ADMIN TASDIQLAGAN ZAYAVKALAR -->
+    <section id="sec4Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-4">
       <div class="flex items-center gap-2.5 pb-2 border-b border-blue-50">
         <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#1849B8] flex items-center justify-center shrink-0">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -362,8 +528,8 @@
           </svg>
         </span>
         <div>
-          <h2 class="text-base font-bold text-slate-900">Admin tekshiruvi &amp; Tasdiqlanganlar</h2>
-          <p id="sec3Subtitle" class="text-xs text-slate-500">0 tekshiruvda • 0 tasdiqlangan</p>
+          <h2 class="text-base font-bold text-slate-900">4. Tekshiruv &amp; Tasdiqlanganlar</h2>
+          <p id="sec4Subtitle" class="text-xs text-slate-500">0 tekshiruvda • 0 tasdiqlangan</p>
         </div>
       </div>
 
@@ -386,42 +552,53 @@
 
     <div id="adminEmptyDockHint" class="bg-white rounded-2xl p-5 shadow-sm border border-blue-100 text-center space-y-1.5">
       <div class="text-sm font-bold text-[#1849B8]">Pastki ko‘k paneldan bo‘limni tanlang</div>
-      <div class="text-xs text-slate-500">Yangi &amp; Usta • Qidiruv &amp; Print • Tekshiruv</div>
+      <div class="text-xs text-slate-500">1. Yangi • 2. Qidiruv • 3. Printer • 4. Tekshiruv</div>
     </div>
   </main>
 
-  <!-- ADMIN PASTKI 3 TA BO'LIM PANELI -->
-  <nav id="adminBottomNav" class="hidden fixed bottom-0 inset-x-0 blue-dock-nav text-white rounded-t-3xl px-2.5 pt-2.5 pb-2.5 flex items-center justify-around gap-1.5 text-[11px] z-20 max-w-md mx-auto">
-    <button id="adm-nav-sec1" type="button" onclick="toggleAdminSection('sec1')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-1 opacity-85 hover:opacity-100">
+  <!-- ADMIN PASTKI 4 TA BO'LIM PANELI (1. Yangi | 2. Qidiruv | 3. Printer | 4. Tekshiruv) -->
+  <nav id="adminBottomNav" class="hidden fixed bottom-0 inset-x-0 blue-dock-nav text-white rounded-t-3xl px-2 pt-2.5 pb-2.5 flex items-center justify-around gap-1 text-[10px] z-20 max-w-md mx-auto">
+    <button id="adm-nav-sec1" type="button" onclick="toggleAdminSection('sec1')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 opacity-85 hover:opacity-100">
       <span class="sticker-badge">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
           <polyline points="14 2 14 8 20 8"/>
           <line x1="12" y1="17" x2="12" y2="11"/>
           <line x1="9" y1="14" x2="15" y2="14"/>
         </svg>
       </span>
-      <span class="font-semibold leading-tight text-center truncate w-full">Yangi &amp; Usta</span>
+      <span class="font-semibold leading-tight text-center truncate w-full">1. Yangi</span>
     </button>
 
-    <button id="adm-nav-sec2" type="button" onclick="toggleAdminSection('sec2')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-1 opacity-85 hover:opacity-100">
+    <button id="adm-nav-sec2" type="button" onclick="toggleAdminSection('sec2')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 opacity-85 hover:opacity-100">
       <span class="sticker-badge">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="11" cy="11" r="7"/>
           <line x1="21" y1="21" x2="16.65" y2="16.65"/>
         </svg>
       </span>
-      <span class="font-semibold leading-tight text-center truncate w-full">Qidiruv &amp; Print</span>
+      <span class="font-semibold leading-tight text-center truncate w-full">2. Qidiruv</span>
     </button>
 
-    <button id="adm-nav-sec3" type="button" onclick="toggleAdminSection('sec3')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-1 opacity-85 hover:opacity-100">
+    <button id="adm-nav-sec3" type="button" onclick="toggleAdminSection('sec3')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 opacity-85 hover:opacity-100">
       <span class="sticker-badge">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+      </span>
+      <span class="font-semibold leading-tight text-center truncate w-full">3. Printer</span>
+    </button>
+
+    <button id="adm-nav-sec4" type="button" onclick="toggleAdminSection('sec4')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 opacity-85 hover:opacity-100">
+      <span class="sticker-badge">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           <polyline points="9 12 11 14 15 10"/>
         </svg>
       </span>
-      <span class="font-semibold leading-tight text-center truncate w-full">Tekshiruv</span>
+      <span class="font-semibold leading-tight text-center truncate w-full">4. Tekshiruv</span>
     </button>
   </nav>
 
@@ -466,7 +643,6 @@
     <!-- 2. BUYURTMA TAFSILOTI -->
     <section id="masterDetailTab" class="hidden space-y-4">
 
-      <!-- Zayavka ma'lumotlari kartochkasi -->
       <div class="master-card-blue rounded-2xl p-4 space-y-1.5">
         <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
           <div class="flex items-center gap-2 flex-wrap">
@@ -483,7 +659,6 @@
         <div id="detailClosedByInfo" class="hidden mt-1.5"></div>
       </div>
 
-      <!-- QANDAY RASM QO'YISH KERAK + ISTORYA TANLANG + 6 TA TO'RTBURCHAK KATAGI -->
       <div class="master-card-blue rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2 pb-1 border-b border-blue-50">
           <div class="flex items-center gap-2.5">
@@ -536,7 +711,6 @@
         <div id="sixBoxMediaGrid" class="grid grid-cols-2 gap-2.5"></div>
       </div>
 
-      <!-- Ish natijasi va narx -->
       <div class="master-card-blue rounded-2xl p-4 space-y-3">
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1">Nima ish bajarildi?</label>
@@ -553,7 +727,6 @@
         </button>
       </div>
 
-      <!-- ZAYAVKA TARIXI -->
       <div class="master-card-blue rounded-2xl overflow-hidden">
         <button
           type="button"
@@ -827,53 +1000,6 @@
     const ALL_MASTERS_LABEL = "Hamma ustaga yuborish";
     const REMOVED_MASTERS = ["javohir karimov", "sardorbek rustamov"];
 
-    // 2 ta AKT blankasi — matn o'zgarmasdan saqlangan
-    const AKT_TEMPLATES = {
-      PREMIER: `PREMIER
-SERVIS MARKAZI
-
-АКТ № ______
-ID заявка: ______________________________
-Дата приёма: ______________________________\tДата выдачи: _________________________________
-ФИО клиента: _____________________________\tДата продаж: _________________________________
-Номер телефона: ___________________________\tТип гарантия: ________________________________
-Адрес клиента: ____________________________\tС/Н: ________________________________________
-Модель продукт: __________________________\tВыполненный ремонт: _________________________
-Проблема: ________________________________\tВид ремонта: ________________________________
-Примечание:  _____________________________________________________________________________
-Стоимость услуги:____________________________
-Стоимость запчасти: __________________________
-Адрес КМ:  __________________________________
-Подпись клиента: ______________
-Исполнитель ФИО: ________________________\t\t\tПодпись: __________`,
-
-      ELITE: `ELITE  ТЕЛ: 55 704 05 55
-АКТ №
-САНА
-АРИЗАЧИ Ф, И, О
-ЯШАШ МАНЗИЛИ
-ЧАҚИРУВ САБАБИ:
--й
-БАРТАРАФ ҚИЛИНГАН КАМЧИЛИК :
-АЛМАШТИРИЛГАН ЭҲТИЁТ ҚИСМ :
-МАҲСУЛОТ ТУРИ
-МОДЕЛ
-ИШЛАБ ЧИҚАРИЛГАН САНАСИ
--йил
-СОТИЛГАН САНАСИ
--й
-МИЖОЗ ТОМОНДАН ИЗОҲ:
-ТРАНСПОРТ КМ
-КАФОЛАТ ИЧИДА
-ХИЗМАТ
-КАФОЛАТСИЗ
-МИЖОЗДАН ОЛИНГАН ТЎЛОВ ҲАҚИДА МАЪЛУМОТ
-УСТА Ф,И,О,
-МУРОЖАТЧИ Ф, И,О,
-ТЕЛЕФОН РАҚАМ
-ИМЗО`
-    };
-
     function applyPaperSize(paper) {
       const area = document.getElementById("printReceiptArea");
       area.style.width = paper === "A4" ? "190mm" : paper;
@@ -886,10 +1012,277 @@ ID заявка: ______________________________
       }
 
       if (paper === "A4") {
-        dynamicStyle.textContent = "@page { size: A4 portrait; margin: 10mm; }";
+        dynamicStyle.textContent = "@page { size: A4 portrait; margin: 8mm; }";
       } else {
         dynamicStyle.textContent = `@page { size: ${paper} auto; margin: 3mm; }`;
       }
+    }
+
+    function getActiveOrderForAkt() {
+      const quickVal = (document.getElementById("quickIdPrintInput")?.value || "").replace("#", "").trim();
+      if (quickVal) {
+        const matched = findOrderByIdQuery(quickVal);
+        if (matched) return matched;
+      }
+
+      const formIdVal = (document.getElementById("orderId")?.value || "").replace("#", "").trim();
+      if (formIdVal) {
+        const matchedForm = findOrderByIdQuery(formIdVal);
+        if (matchedForm) return matchedForm;
+      }
+
+      return null;
+    }
+
+    function buildFilledEliteAktHtml(order) {
+      const o = order || {};
+      const actNo = o.id ? String(o.id) : "";
+      const dateStr = o.createdAt || "";
+      const client = o.clientName || "";
+      const address = o.address || "";
+      const problem = o.problem || "";
+      const workDone = o.workDone || "";
+      const model = o.model || "";
+      const priceStr = Number(o.price || 0) > 0 ? `${Number(o.price).toLocaleString()} so'm` : "";
+      const masterName = (o.isBroadcast || o.masterName === ALL_MASTERS_LABEL) ? "" : (o.masterName || "");
+      const phoneStr = formatPhonesDisplay(o);
+
+      return `
+        <div class="akt-form-sheet">
+          <div class="akt-header-row">
+            <div>
+              <div class="akt-brand-title">ELITE</div>
+              <div class="akt-brand-sub">SERVIS MARKAZI</div>
+            </div>
+            <div class="akt-doc-no">ТЕЛ: 55 704 05 55</div>
+          </div>
+
+          <div class="akt-grid-2">
+            <div class="akt-line-field">
+              <span class="akt-lbl">АКТ №</span>
+              <span class="akt-val">${escapeHtml(actNo)}</span>
+            </div>
+            <div class="akt-line-field">
+              <span class="akt-lbl">САНА</span>
+              <span class="akt-val">${escapeHtml(dateStr)}</span>
+            </div>
+          </div>
+
+          <div class="akt-line-field">
+            <span class="akt-lbl">АРИЗАЧИ Ф, И, О</span>
+            <span class="akt-val">${escapeHtml(client)}</span>
+          </div>
+
+          <div class="akt-line-field">
+            <span class="akt-lbl">ЯШАШ МАНЗИЛИ</span>
+            <span class="akt-val">${escapeHtml(address)}</span>
+          </div>
+
+          <div class="akt-line-field">
+            <span class="akt-lbl">ЧАҚИРУВ САБАБИ:</span>
+            <span class="akt-val">${escapeHtml(problem)}</span>
+          </div>
+
+          <div class="akt-box-section">
+            <div class="akt-box-title">БАРТАРАФ ҚИЛИНГАН КАМЧИЛИК:</div>
+            <div class="akt-box-line">${escapeHtml(workDone)}</div>
+            <div class="akt-box-line"></div>
+          </div>
+
+          <div class="akt-box-section">
+            <div class="akt-box-title">АЛМАШТИРИЛГАН ЭҲТИЁТ ҚИСМ:</div>
+            <div class="akt-box-line"></div>
+            <div class="akt-box-line"></div>
+          </div>
+
+          <div class="akt-grid-2">
+            <div class="akt-line-field">
+              <span class="akt-lbl">МАҲСУЛОТ ТУРИ</span>
+              <span class="akt-val"></span>
+            </div>
+            <div class="akt-line-field">
+              <span class="akt-lbl">МОДЕЛ</span>
+              <span class="akt-val">${escapeHtml(model)}</span>
+            </div>
+          </div>
+
+          <div class="akt-grid-2">
+            <div class="akt-line-field">
+              <span class="akt-lbl">ИШЛАБ ЧИҚАРИЛГАН САНАСИ</span>
+              <span class="akt-val"></span>
+            </div>
+            <div class="akt-line-field">
+              <span class="akt-lbl">СОТИЛГАН САНАСИ</span>
+              <span class="akt-val"></span>
+            </div>
+          </div>
+
+          <div class="akt-line-field">
+            <span class="akt-lbl">МИЖОЗ ТОМОНДАН ИЗОҲ:</span>
+            <span class="akt-val"></span>
+          </div>
+
+          <div class="akt-grid-2">
+            <div class="akt-line-field">
+              <span class="akt-lbl">ТРАНСПОРТ КМ</span>
+              <span class="akt-val"></span>
+            </div>
+            <div class="akt-line-field">
+              <span class="akt-lbl">ХИЗМАТ</span>
+              <span class="akt-val">${escapeHtml(priceStr)}</span>
+            </div>
+          </div>
+
+          <div class="akt-checks-row">
+            <span class="akt-chk"><span class="akt-sq"></span> КАФОЛАТ ИЧИДА</span>
+            <span class="akt-chk"><span class="akt-sq"></span> КАФОЛАТСИЗ</span>
+          </div>
+
+          <div class="akt-line-field">
+            <span class="akt-lbl">МИЖОЗДАН ОЛИНГАН ТЎЛОВ ҲАҚИДА МАЪЛУМОТ</span>
+            <span class="akt-val">${escapeHtml(priceStr)}</span>
+          </div>
+
+          <div class="akt-sign-grid">
+            <div class="akt-sign-cell">УСТА Ф,И,О: ${escapeHtml(masterName)}</div>
+            <div class="akt-sign-cell">ИМЗО:</div>
+            <div class="akt-sign-cell">МУРОЖАТЧИ Ф, И,О: ${escapeHtml(client)}</div>
+            <div class="akt-sign-cell">ИМЗО:</div>
+          </div>
+
+          <div class="akt-line-field" style="margin-top:6px;margin-bottom:0;">
+            <span class="akt-lbl">ТЕЛЕФОН РАҚАМ</span>
+            <span class="akt-val">${escapeHtml(phoneStr)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildFilledPremierAktHtml(order) {
+      const o = order || {};
+      const actNo = o.id ? String(o.id) : "";
+      const idStr = o.id ? `#${o.id}` : "";
+      const recvDate = o.createdAt || "";
+      const outDate = o.closedAt || "";
+      const client = o.clientName || "";
+      const phoneStr = formatPhonesDisplay(o);
+      const address = o.address || "";
+      const model = o.model || "";
+      const problem = o.problem || "";
+      const workDone = o.workDone || "";
+      const serviceCost = Number(o.price || 0) > 0 ? `${Number(o.price).toLocaleString()} so'm` : "";
+      const masterName = (o.isBroadcast || o.masterName === ALL_MASTERS_LABEL) ? "" : (o.masterName || "");
+
+      return `
+        <div class="akt-form-sheet">
+          <div class="akt-header-row">
+            <div>
+              <div class="akt-brand-title">PREMIER</div>
+              <div class="akt-brand-sub">SERVIS MARKAZI</div>
+            </div>
+            <div class="akt-doc-no">АКТ № ${escapeHtml(actNo)}</div>
+          </div>
+
+          <div class="akt-grid-2">
+            <div class="akt-line-field">
+              <span class="akt-lbl">ID ЗАЯВКА:</span>
+              <span class="akt-val">${escapeHtml(idStr)}</span>
+            </div>
+            <div class="akt-line-field">
+              <span class="akt-lbl">ТИП ГАРАНТИЯ:</span>
+              <span class="akt-val"></span>
+            </div>
+          </div>
+
+          <div class="akt-grid-2">
+            <div class="akt-line-field">
+              <span class="akt-lbl">ДАТА ПРИЁМА:</span>
+              <span class="akt-val">${escapeHtml(recvDate)}</span>
+            </div>
+            <div class="akt-line-field">
+              <span class="akt-lbl">ДАТА ВЫДАЧИ:</span>
+              <span class="akt-val">${escapeHtml(outDate)}</span>
+            </div>
+          </div>
+
+          <div class="akt-grid-2">
+            <div class="akt-line-field">
+              <span class="akt-lbl">ФИО КЛИЕНТА:</span>
+              <span class="akt-val">${escapeHtml(client)}</span>
+            </div>
+            <div class="akt-line-field">
+              <span class="akt-lbl">ДАТА ПРОДАЖ:</span>
+              <span class="akt-val"></span>
+            </div>
+          </div>
+
+          <div class="akt-grid-2">
+            <div class="akt-line-field">
+              <span class="akt-lbl">НОМЕР ТЕЛЕФОНА:</span>
+              <span class="akt-val">${escapeHtml(phoneStr)}</span>
+            </div>
+            <div class="akt-line-field">
+              <span class="akt-lbl">С/Н:</span>
+              <span class="akt-val"></span>
+            </div>
+          </div>
+
+          <div class="akt-grid-2">
+            <div class="akt-line-field">
+              <span class="akt-lbl">АДРЕС КЛИЕНТА:</span>
+              <span class="akt-val">${escapeHtml(address)}</span>
+            </div>
+            <div class="akt-line-field">
+              <span class="akt-lbl">ВИД РЕМОНТА:</span>
+              <span class="akt-val"></span>
+            </div>
+          </div>
+
+          <div class="akt-grid-2">
+            <div class="akt-line-field">
+              <span class="akt-lbl">МОДЕЛЬ ПРОДУКТ:</span>
+              <span class="akt-val">${escapeHtml(model)}</span>
+            </div>
+            <div class="akt-line-field">
+              <span class="akt-lbl">СТОИМОСТЬ УСЛУГИ:</span>
+              <span class="akt-val">${escapeHtml(serviceCost)}</span>
+            </div>
+          </div>
+
+          <div class="akt-box-section">
+            <div class="akt-box-title">ПРОБЛЕМА:</div>
+            <div class="akt-box-line">${escapeHtml(problem)}</div>
+          </div>
+
+          <div class="akt-box-section">
+            <div class="akt-box-title">ВЫПОЛНЕННЫЙ РЕМОНТ:</div>
+            <div class="akt-box-line">${escapeHtml(workDone)}</div>
+          </div>
+
+          <div class="akt-grid-2">
+            <div class="akt-line-field">
+              <span class="akt-lbl">СТОИМОСТЬ ЗАПЧАСТИ:</span>
+              <span class="akt-val"></span>
+            </div>
+            <div class="akt-line-field">
+              <span class="akt-lbl">АДРЕС КМ:</span>
+              <span class="akt-val"></span>
+            </div>
+          </div>
+
+          <div class="akt-line-field">
+            <span class="akt-lbl">ПРИМЕЧАНИЕ:</span>
+            <span class="akt-val"></span>
+          </div>
+
+          <div class="akt-sign-grid">
+            <div class="akt-sign-cell">ИСПОЛНИТЕЛЬ ФИО: ${escapeHtml(masterName)}</div>
+            <div class="akt-sign-cell">ПОДПИСЬ:</div>
+            <div class="akt-sign-cell">ПОДПИСЬ КЛИЕНТА: ${escapeHtml(client)}</div>
+            <div class="akt-sign-cell">ДАТА: ${escapeHtml(outDate || recvDate)}</div>
+          </div>
+        </div>
+      `;
     }
 
     function printAktByKey(key) {
@@ -897,12 +1290,18 @@ ID заявка: ______________________________
         forceAlert("Printer faqat Admin panelda ishlaydi!");
         return;
       }
-      const template = AKT_TEMPLATES[key];
-      if (!template) return;
 
-      const paper = document.getElementById("quickIdPrintFormat")?.value || "A4";
+      const targetOrder = getActiveOrderForAkt();
+      const paper = document.getElementById("quickIdPrintFormat")?.value
+        || document.getElementById("adminPrintPaperSize")?.value
+        || "A4";
       applyPaperSize(paper);
-      document.getElementById("printReceiptArea").innerHTML = `<div class="akt-blank-sheet">${escapeHtml(template)}</div>`;
+
+      const html = key === "ELITE"
+        ? buildFilledEliteAktHtml(targetOrder)
+        : buildFilledPremierAktHtml(targetOrder);
+
+      document.getElementById("printReceiptArea").innerHTML = html;
       window.print();
     }
 
@@ -916,6 +1315,15 @@ ID заявка: ______________________________
       );
     }
 
+    function syncQuickIdFromOrderId() {
+      const orderIdVal = (document.getElementById("orderId")?.value || "").trim();
+      const quickInput = document.getElementById("quickIdPrintInput");
+      if (quickInput && orderIdVal) {
+        quickInput.value = orderIdVal;
+        syncQuickIdPrintMatch();
+      }
+    }
+
     function syncQuickIdPrintMatch() {
       const statusEl = document.getElementById("quickIdPrintStatus");
       const rawVal = document.getElementById("quickIdPrintInput")?.value || "";
@@ -923,7 +1331,7 @@ ID заявка: ______________________________
 
       const clean = rawVal.replace("#", "").trim();
       if (!clean) {
-        statusEl.textContent = "ID kiritsangiz zayavka topiladi va pechat qilinadi";
+        statusEl.textContent = "ID kiritsangiz zayavka topiladi va AKTga avtomatik yoziladi";
         statusEl.className = "text-[11px] text-slate-600 px-0.5 truncate";
         return;
       }
@@ -935,8 +1343,8 @@ ID заявка: ______________________________
         statusEl.textContent = `Topildi: #${found.id} — ${found.clientName || "Mijoz"} (${found.model || ""})`;
         statusEl.className = "text-[11px] font-semibold text-[#1849B8] px-0.5 truncate";
       } else {
-        statusEl.textContent = `ID "${clean}" bo‘yicha zayavka topilmadi`;
-        statusEl.className = "text-[11px] font-semibold text-rose-700 px-0.5 truncate";
+        statusEl.textContent = `ID "${clean}" bo‘yicha zayavka topilmadi (bo‘sh AKT chiqadi)`;
+        statusEl.className = "text-[11px] font-semibold text-amber-700 px-0.5 truncate";
       }
     }
 
@@ -957,37 +1365,9 @@ ID заявка: ______________________________
       syncSelectedPrintOrderUI();
       syncQuickIdPrintMatch();
 
-      const paper = document.getElementById("quickIdPrintFormat")?.value || "80mm";
+      const paper = document.getElementById("quickIdPrintFormat")?.value || "A4";
       applyPaperSize(paper);
-
-      const lastHist = Array.isArray(order.history) && order.history.length ? order.history[0] : null;
-      const masterDisplay = (order.isBroadcast || order.masterName === ALL_MASTERS_LABEL)
-        ? ALL_MASTERS_LABEL
-        : (order.masterName || "Biriktirilmagan");
-      const statusDisplay = order.status === "Topshirildi" ? "ISH TUGATILDI" : order.status;
-
-      document.getElementById("printReceiptArea").innerHTML = `
-        <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:8px;">
-          <h3 style="margin:0 0 2px;font-size:15px;">MAISHIY TEXNIKA TA'MIRLASH</h3>
-          <div style="font-size:11px;">ZAYAVKA MA'LUMOTLARI (#${escapeHtml(order.id)})</div>
-        </div>
-        <p><b>Holati:</b> ${escapeHtml(statusDisplay)}</p>
-        <p><b>Mijoz F.I.O:</b> ${escapeHtml(order.clientName || "Kiritilmagan")}</p>
-        <p><b>Telefon:</b> ${escapeHtml(formatPhonesDisplay(order) || "Kiritilmagan")}</p>
-        <p><b>Model / brend:</b> ${escapeHtml(order.model || "Kiritilmagan")}</p>
-        <p><b>Adres:</b> ${escapeHtml(order.address || "Kiritilmagan")}</p>
-        <p><b>Mahsulot muammosi:</b> ${escapeHtml(order.problem || "Kiritilmagan")}</p>
-        <p><b>Usta:</b> ${escapeHtml(masterDisplay)}</p>
-        <p><b>Bajarilgan ish:</b> ${escapeHtml(order.workDone || "Kiritilmagan")}</p>
-        <p><b>Xizmat narxi:</b> ${Number(order.price || 0).toLocaleString()} so'm</p>
-        <p><b>Oxirgi istorya:</b> ${escapeHtml(lastHist ? `${lastHist.label}${lastHist.note ? ` (${lastHist.note})` : ""}` : "Yo'q")}</p>
-        <p><b>Sana:</b> ${escapeHtml(order.createdAt || new Date().toLocaleString("uz-UZ"))}</p>
-        <div style="border-top:1px dashed #000;margin-top:8px;padding-top:8px;">
-          <p><b>Mijoz imzosi:</b> ______________________</p>
-          <p><b>Usta imzosi:</b> _______________________</p>
-        </div>
-      `;
-
+      document.getElementById("printReceiptArea").innerHTML = buildFilledPremierAktHtml(order);
       window.print();
     }
 
@@ -1054,6 +1434,7 @@ ID заявка: ______________________________
     let modalOrderId = null;
     let openedFromRole = null;
 
+    // 1. Yangi | 2. Qidiruv | 3. Printer | 4. Tekshiruv
     let activeAdminSection = null;
 
     function toggleAdminSection(key) {
@@ -1062,15 +1443,15 @@ ID заявка: ______________________________
     }
 
     function syncAdminSectionsUI() {
-      ["sec1", "sec2", "sec3"].forEach(key => {
+      ["sec1", "sec2", "sec3", "sec4"].forEach(key => {
         const body = document.getElementById(`${key}Body`);
         const navBtn = document.getElementById(`adm-nav-${key}`);
         const isActive = activeAdminSection === key;
         if (body) body.classList.toggle("hidden", !isActive);
         if (navBtn) {
           navBtn.className = isActive
-            ? "dock-sticker-pill is-active flex-1 flex flex-col items-center justify-center py-1.5 px-1 text-white"
-            : "dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-1 text-white/85 hover:text-white";
+            ? "dock-sticker-pill is-active flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 text-white"
+            : "dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-0.5 text-white/85 hover:text-white";
         }
       });
 
@@ -1414,10 +1795,13 @@ ID заявка: ______________________________
       if (!order) return;
       selectedPrintOrderId = order.id;
       const input = document.getElementById("adminPrintOrderSearch");
+      const quickInput = document.getElementById("quickIdPrintInput");
       const resultsBox = document.getElementById("adminPrintOrderResults");
       if (input) input.value = `#${order.id} — ${order.clientName || order.model}`;
+      if (quickInput) quickInput.value = String(order.id);
       if (resultsBox) resultsBox.classList.add("hidden");
       syncSelectedPrintOrderUI();
+      syncQuickIdPrintMatch();
     }
 
     function clearPrintOrderSearch() {
@@ -1486,37 +1870,9 @@ ID заявка: ______________________________
         return;
       }
 
-      const paper = document.getElementById("adminPrintPaperSize")?.value || "80mm";
+      const paper = document.getElementById("adminPrintPaperSize")?.value || "A4";
       applyPaperSize(paper);
-
-      const lastHist = Array.isArray(order.history) && order.history.length ? order.history[0] : null;
-      const masterDisplay = (order.isBroadcast || order.masterName === ALL_MASTERS_LABEL)
-        ? ALL_MASTERS_LABEL
-        : (order.masterName || "Biriktirilmagan");
-      const statusDisplay = order.status === "Topshirildi" ? "ISH TUGATILDI" : order.status;
-
-      document.getElementById("printReceiptArea").innerHTML = `
-        <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:8px;">
-          <h3 style="margin:0 0 2px;font-size:15px;">MAISHIY TEXNIKA TA'MIRLASH</h3>
-          <div style="font-size:11px;">ZAYAVKA MA'LUMOTLARI (#${escapeHtml(order.id)})</div>
-        </div>
-        <p><b>Holati:</b> ${escapeHtml(statusDisplay)}</p>
-        <p><b>Mijoz F.I.O:</b> ${escapeHtml(order.clientName || "Kiritilmagan")}</p>
-        <p><b>Telefon:</b> ${escapeHtml(formatPhonesDisplay(order) || "Kiritilmagan")}</p>
-        <p><b>Model / brend:</b> ${escapeHtml(order.model || "Kiritilmagan")}</p>
-        <p><b>Adres:</b> ${escapeHtml(order.address || "Kiritilmagan")}</p>
-        <p><b>Mahsulot muammosi:</b> ${escapeHtml(order.problem || "Kiritilmagan")}</p>
-        <p><b>Usta:</b> ${escapeHtml(masterDisplay)}</p>
-        <p><b>Bajarilgan ish:</b> ${escapeHtml(order.workDone || "Kiritilmagan")}</p>
-        <p><b>Xizmat narxi:</b> ${Number(order.price || 0).toLocaleString()} so'm</p>
-        <p><b>Oxirgi istorya:</b> ${escapeHtml(lastHist ? `${lastHist.label}${lastHist.note ? ` (${lastHist.note})` : ""}` : "Yo'q")}</p>
-        <p><b>Sana:</b> ${escapeHtml(order.createdAt || new Date().toLocaleString("uz-UZ"))}</p>
-        <div style="border-top:1px dashed #000;margin-top:8px;padding-top:8px;">
-          <p><b>Mijoz imzosi:</b> ______________________</p>
-          <p><b>Usta imzosi:</b> _______________________</p>
-        </div>
-      `;
-
+      document.getElementById("printReceiptArea").innerHTML = buildFilledPremierAktHtml(order);
       window.print();
     }
 
@@ -3040,7 +3396,7 @@ ID заявка: ______________________________
 
       document.getElementById("pendingReviewCount").innerText = `${pendingList.length} ta`;
       document.getElementById("approvedOrdersCount").innerText = `${approvedList.length} ta`;
-      document.getElementById("sec3Subtitle").innerText = `${pendingList.length} tekshiruvda • ${approvedList.length} tasdiqlangan`;
+      document.getElementById("sec4Subtitle").innerText = `${pendingList.length} tekshiruvda • ${approvedList.length} tasdiqlangan`;
 
       const pendingBox = document.getElementById("adminPendingReviewList");
       pendingBox.innerHTML = pendingList.length
