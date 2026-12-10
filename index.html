@@ -7,129 +7,68 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    #printReceiptArea {
-      display: none;
-    }
-
-    .blue-dock-nav {
-      background: linear-gradient(135deg, #123B9A 0%, #1849B8 52%, #2563EB 100%);
-      box-shadow: 0 -8px 24px rgba(24, 73, 184, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    }
-
-    .dock-sticker-pill {
-      position: relative;
-      border-radius: 18px;
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .dock-sticker-pill.is-active {
-      background: rgba(255, 255, 255, 0.2);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(10, 31, 82, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
-    }
-
-    .sticker-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 3px;
-      transition: transform 0.2s ease, background-color 0.2s ease;
-    }
-
-    .dock-sticker-pill.is-active .sticker-badge {
-      background: #FFFFFF;
-      color: #1849B8;
-      transform: scale(1.06);
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
-    }
-
-    .master-card-blue {
-      background: #FFFFFF;
-      border: 1px solid #DCE6F7;
-      box-shadow: 0 4px 16px rgba(24, 73, 184, 0.06);
-    }
-
-    .rect-media-box {
-      border-radius: 14px;
-      border: 1.5px dashed #93B4F5;
-      background: linear-gradient(180deg, #F8FAFF 0%, #EEF4FF 100%);
-    }
-
     @media print {
       body {
         background: #ffffff !important;
+        color: #000000 !important;
         padding: 0 !important;
         margin: 0 !important;
       }
-
-      body * {
-        visibility: hidden !important;
+      header,
+      nav,
+      .no-print,
+      #addMasterModal,
+      #orderPhotosModal,
+      #imgModal {
+        display: none !important;
       }
-
-      #printReceiptArea,
-      #printReceiptArea * {
-        visibility: visible !important;
+      main {
+        max-width: 100% !important;
+        padding: 8px !important;
       }
-
-      #printReceiptArea {
-        display: block !important;
-        position: absolute;
-        top: 0;
-        left: 0;
-        color: #000000 !important;
-        background: #ffffff !important;
-        padding: 2mm;
-        font-family: Arial, sans-serif;
-      }
-
-      #printReceiptArea p {
-        margin: 6px 0;
-        font-size: 12px;
-        line-height: 1.35;
-        overflow-wrap: anywhere;
-      }
-
-      @page {
-        margin: 5mm;
+      section,
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
       }
     }
   </style>
 </head>
-<body class="bg-[#EEF3FB] text-slate-900 font-sans pb-28">
+<body class="bg-[#F2F4F8] text-slate-900 font-sans pb-24">
 
   <!-- Yuqori Header -->
   <header class="bg-[#1849B8] text-white px-4 py-3.5 flex items-center justify-between sticky top-0 z-20 shadow">
-    <div class="flex items-center gap-2 min-w-0">
-      <button id="backBtn" onclick="goBackToList()" class="hidden text-lg font-bold px-2 py-0.5 rounded hover:bg-white/15 shrink-0">←</button>
-      <span id="headerTitle" class="text-lg font-semibold truncate">Admin Panel</span>
+    <div class="flex items-center gap-2">
+      <button id="backBtn" onclick="goBackToList()" class="hidden text-lg font-bold px-2 py-0.5 rounded hover:bg-white/15">←</button>
+      <span id="headerTitle" class="text-lg font-semibold">Admin Panel</span>
     </div>
-    <button id="roleSwitchBtn" onclick="toggleRole()" class="hidden bg-white text-[#1849B8] text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition shrink-0">
+    <button id="roleSwitchBtn" onclick="toggleRole()" class="hidden bg-white text-[#1849B8] text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition">
       Usta oynasi ⇄
     </button>
   </header>
 
   <!-- ADMIN PANEL -->
   <main id="adminView" class="hidden p-4 space-y-4 max-w-md mx-auto">
+    <section class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xl font-bold">Yangi buyurtma yaratish</h2>
+        <span class="text-xs bg-blue-50 text-[#1849B8] font-medium px-2.5 py-1 rounded-full">Dispatcher</span>
+      </div>
 
-    <!-- BO'LIM 1: YANGI BUYURTMA YARATISH & USTA TANLASH -->
-    <section id="sec1Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-3">
-      <div class="flex items-center gap-2.5 pb-2 border-b border-blue-50">
-        <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#1849B8] flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-            <polyline points="14 2 14 8 20 8"/>
-            <line x1="12" y1="18" x2="12" y2="12"/>
-            <line x1="9" y1="15" x2="15" y2="15"/>
-          </svg>
-        </span>
-        <div>
-          <h2 class="text-base font-bold text-slate-900">Yangi buyurtma &amp; Usta tanlash</h2>
-          <p class="text-xs text-slate-500">Zayavka ochish va ustani biriktirish</p>
+      <!-- PRIMER tezkor namuna tugmalari -->
+      <div class="no-print bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1.5">
+        <div class="text-[11px] font-semibold text-slate-600">⚡ PRIMER — Tezkor namuna zayavka qo‘shish:</div>
+        <div class="grid grid-cols-3 gap-1.5 text-xs font-semibold">
+          <button type="button" onclick="createSampleOrder('Printer')" class="py-2 px-2 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 active:scale-95 transition">
+            + Printer primer
+          </button>
+          <button type="button" onclick="createSampleOrder('Shub')" class="py-2 px-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 active:scale-95 transition">
+            + Shub primer
+          </button>
+          <button type="button" onclick="createSampleOrder('Elite')" class="py-2 px-2 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 active:scale-95 transition">
+            + Elite primer
+          </button>
         </div>
       </div>
 
@@ -164,35 +103,10 @@
       </div>
 
       <div>
-        <label class="block text-sm font-medium text-slate-700 mb-1">Mahsulot muammosi</label>
-        <input id="deviceProblem" type="text" placeholder="Masalan: Sovutmayapti yoki yoqilmayapti" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#1849B8]" />
-      </div>
-
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between gap-2">
-          <label for="masterSearchInput" class="block text-sm font-medium text-slate-700">Usta tanlash (qidiruv)</label>
-          <button type="button" onclick="openAddMasterModal()" class="text-xs font-semibold text-[#1849B8] hover:underline">+ Usta qo‘shish</button>
-        </div>
-
-        <div class="relative">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
-          <input
-            id="masterSearchInput"
-            type="text"
-            onfocus="showMasterSearchDropdown()"
-            oninput="renderMasterSearchDropdown()"
-            placeholder="Usta ismi, tel yoki 'hamma' deb yozing..."
-            class="w-full border border-slate-300 rounded-xl pl-10 pr-8 py-2.5 text-sm bg-white focus:outline-none focus:border-[#1849B8]"
-          />
-          <button id="clearMasterSearchInput" type="button" onclick="clearSelectedMaster()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs">✕</button>
-        </div>
-
-        <div id="selectedMasterChip" class="hidden items-center justify-between gap-2 bg-blue-50 border border-blue-200 text-[#1849B8] rounded-xl px-3 py-2 text-xs font-semibold">
-          <span id="selectedMasterChipText"></span>
-          <button type="button" onclick="clearSelectedMaster()" class="text-slate-500 hover:text-red-600 font-bold">✕</button>
-        </div>
-
-        <div id="masterSearchResults" class="hidden border border-slate-200 rounded-xl bg-slate-50 divide-y divide-slate-200 max-h-48 overflow-y-auto"></div>
+        <label class="block text-sm font-medium text-slate-700 mb-1">Usta tanlang</label>
+        <select id="masterSelect" onchange="handleMasterSelectChange(this)" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white text-sm focus:outline-none focus:border-[#1849B8]">
+          <option value="">Usta tanlang</option>
+        </select>
       </div>
 
       <button onclick="createOrder()" class="w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3 rounded-xl shadow transition">
@@ -200,183 +114,67 @@
       </button>
     </section>
 
-    <!-- BO'LIM 2: BUYURTMALAR QIDIRISH VA PRINTER BO'LIMI -->
-    <section id="sec2Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-4">
-      <div class="flex items-center gap-2.5 pb-2 border-b border-blue-50">
-        <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#1849B8] flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="7"/>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-          </svg>
-        </span>
-        <div>
-          <h2 class="text-base font-bold text-slate-900">Buyurtmalar qidirish &amp; Printer</h2>
-          <p class="text-xs text-slate-500">Qidiruv, filtrlar va chek chop etish</p>
-        </div>
+    <!-- USTALAR PROFILLARI -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm space-y-2.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold">Ustalar profillari</h2>
+        <span id="adminMastersCount" class="text-xs text-slate-500 font-medium">0 ta usta</span>
       </div>
+      <div id="adminMastersDirectory" class="flex gap-2.5 overflow-x-auto pb-1"></div>
+    </section>
 
-      <div id="adminPrinterSection" class="bg-blue-50/50 rounded-xl p-3.5 space-y-2.5 border border-blue-200/80">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-slate-900">🖨 Printer bo‘limi</h3>
-          <span class="text-[10px] font-semibold text-[#1849B8] bg-white border border-blue-200 px-2 py-0.5 rounded-full">58mm / 80mm / A4</span>
-        </div>
-
-        <div class="space-y-1.5">
-          <div class="relative">
-            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
-            <input
-              id="adminPrintOrderSearch"
-              type="text"
-              onfocus="showPrintOrderResults()"
-              oninput="renderAdminPrintOrderResults()"
-              placeholder="Chop etish uchun zayavka qidiring..."
-              class="w-full bg-white border border-slate-300 rounded-xl pl-9 pr-8 py-2 text-xs focus:outline-none focus:border-[#1849B8]"
-            />
-            <button id="clearPrintOrderSearch" type="button" onclick="clearPrintOrderSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">✕</button>
-          </div>
-
-          <div id="selectedPrintOrderBadge" class="text-xs font-semibold text-[#1849B8] bg-white border border-blue-200 rounded-xl px-3 py-1.5 truncate">
-            Tanlangan: hali zayavka tanlanmagan
-          </div>
-
-          <div id="adminPrintOrderResults" class="hidden border border-slate-200 rounded-xl bg-white divide-y divide-slate-200 max-h-40 overflow-y-auto"></div>
-        </div>
-
-        <div class="flex gap-2">
-          <select id="adminPrintPaperSize" class="border border-slate-300 rounded-xl px-2.5 py-2 text-xs bg-white focus:outline-none focus:border-[#1849B8] shrink-0">
-            <option value="58mm">58 mm</option>
-            <option value="80mm">80 mm</option>
-            <option value="A4">A4</option>
-          </select>
-          <button type="button" onclick="printAdminSelectedOrder()" class="flex-1 bg-[#1849B8] hover:bg-blue-700 active:bg-blue-800 text-white font-semibold py-2 px-3 rounded-xl shadow transition flex items-center justify-center gap-1.5 text-xs">
-            <span>🖨</span>
-            <span>Chop etish</span>
+    <!-- BUYURTMALAR RO'YXATI -->
+    <section class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="text-lg font-bold">Buyurtmalar ro‘yxati</h2>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="printFilteredOrders()" class="no-print px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+            🖨 Chop etish
           </button>
+          <span id="adminCount" class="text-xs text-slate-500 font-medium">0 ta</span>
         </div>
       </div>
 
-      <div class="space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-base font-bold">Buyurtmalar ro‘yxati</h3>
-          <span id="adminCount" class="text-xs text-slate-500 font-medium shrink-0">0 ta</span>
-        </div>
-
-        <div class="relative">
-          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
-          <input
-            id="adminSearch"
-            type="text"
-            oninput="renderAdminOrders()"
-            placeholder="Zayavka ID, F.I.O, tel, model yoki muammo..."
-            class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-9 py-2 text-sm focus:outline-none focus:border-[#1849B8] focus:bg-white"
-          />
-          <button id="clearAdminSearch" onclick="clearSearch('admin')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm">✕</button>
-        </div>
-
-        <div class="flex gap-2 overflow-x-auto pb-1 text-xs font-semibold">
-          <button onclick="setFilter('Barchasi', this)" class="filter-btn bg-[#1849B8] text-white px-3 py-1.5 rounded-full whitespace-nowrap">Barchasi</button>
-          <button onclick="setFilter('Yangi', this)" class="filter-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full whitespace-nowrap">Yangi</button>
-          <button onclick="setFilter('Ishda', this)" class="filter-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full whitespace-nowrap">Ishda</button>
-          <button onclick="setFilter('Zapchas kutish', this)" class="filter-btn bg-slate-100 text-purple-700 px-3 py-1.5 rounded-full whitespace-nowrap">Zapchas kutish</button>
-          <button onclick="setFilter('Klent tel ko‘tarmayapdi', this)" class="filter-btn bg-slate-100 text-orange-700 px-3 py-1.5 rounded-full whitespace-nowrap">Tel ko‘tarmayapdi</button>
-          <button onclick="setFilter('Diagnostika', this)" class="filter-btn bg-slate-100 text-cyan-700 px-3 py-1.5 rounded-full whitespace-nowrap">Diagnostika</button>
-          <button onclick="setFilter('OTMEN', this)" class="filter-btn bg-slate-100 text-rose-700 px-3 py-1.5 rounded-full whitespace-nowrap">OTMEN</button>
-          <button onclick="setFilter('Kechikkan', this)" class="filter-btn bg-slate-100 text-red-700 px-3 py-1.5 rounded-full whitespace-nowrap">Kechikkan</button>
-        </div>
-
-        <div id="adminOrdersList" class="space-y-2.5"></div>
+      <div class="relative no-print">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+        <input
+          id="adminSearch"
+          type="text"
+          oninput="renderAdminOrders()"
+          placeholder="Zayavka ID, F.I.O, tel yoki model..."
+          class="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-9 py-2 text-sm focus:outline-none focus:border-[#1849B8] focus:bg-white"
+        />
+        <button id="clearAdminSearch" onclick="clearSearch('admin')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-sm">✕</button>
       </div>
 
-      <div class="pt-2 border-t border-slate-100 space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold">Ustalar profillari</h3>
-          <span id="adminMastersCount" class="text-xs text-slate-500 font-medium shrink-0">0 ta usta</span>
-        </div>
-        <div id="adminMastersDirectory" class="flex gap-2.5 overflow-x-auto pb-1"></div>
+      <div class="flex gap-2 overflow-x-auto pb-1 text-xs font-semibold no-print">
+        <button onclick="setFilter('Barchasi', this)" class="filter-btn bg-[#1849B8] text-white px-3 py-1.5 rounded-full whitespace-nowrap">Barchasi</button>
+        <button onclick="setFilter('Yangi', this)" class="filter-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full whitespace-nowrap">Yangi</button>
+        <button onclick="setFilter('Ishda', this)" class="filter-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full whitespace-nowrap">Ishda</button>
+        <button onclick="setFilter('Admin tekshiruvida', this)" class="filter-btn bg-slate-100 text-amber-800 px-3 py-1.5 rounded-full whitespace-nowrap">Admin tekshiruvida</button>
+        <button onclick="setFilter('Zapchas kutish', this)" class="filter-btn bg-slate-100 text-purple-700 px-3 py-1.5 rounded-full whitespace-nowrap">Zapchas kutish</button>
+        <button onclick="setFilter('Klent tel ko‘tarmayapdi', this)" class="filter-btn bg-slate-100 text-orange-700 px-3 py-1.5 rounded-full whitespace-nowrap">Tel ko‘tarmayapdi</button>
+        <button onclick="setFilter('Diagnostika', this)" class="filter-btn bg-slate-100 text-cyan-700 px-3 py-1.5 rounded-full whitespace-nowrap">Diagnostika</button>
+        <button onclick="setFilter('OTMEN', this)" class="filter-btn bg-slate-100 text-rose-700 px-3 py-1.5 rounded-full whitespace-nowrap">OTMEN</button>
+        <button onclick="setFilter('Kechikkan', this)" class="filter-btn bg-slate-100 text-red-700 px-3 py-1.5 rounded-full whitespace-nowrap">Kechikkan</button>
+        <button onclick="setFilter('Printer', this)" class="filter-btn bg-slate-100 text-indigo-800 px-3 py-1.5 rounded-full whitespace-nowrap">🖨 Printer</button>
+        <button onclick="setFilter('Shub', this)" class="filter-btn bg-slate-100 text-sky-800 px-3 py-1.5 rounded-full whitespace-nowrap">❄️ Shub</button>
+        <button onclick="setFilter('Elite', this)" class="filter-btn bg-slate-100 text-amber-900 px-3 py-1.5 rounded-full whitespace-nowrap">⭐ Elite</button>
+        <button onclick="setFilter('Topshirildi', this)" class="filter-btn bg-slate-100 text-emerald-700 px-3 py-1.5 rounded-full whitespace-nowrap">ISH TUGATILDI</button>
       </div>
+
+      <div id="adminOrdersList" class="space-y-2.5"></div>
     </section>
-
-    <!-- BO'LIM 3: ADMIN TEKSHIRUVI & ADMIN TASDIQLAGAN ZAYAVKALAR -->
-    <section id="sec3Body" class="hidden bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-4">
-      <div class="flex items-center gap-2.5 pb-2 border-b border-blue-50">
-        <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#1849B8] flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            <polyline points="9 12 11 14 15 10"/>
-          </svg>
-        </span>
-        <div>
-          <h2 class="text-base font-bold text-slate-900">Admin tekshiruvi &amp; Tasdiqlanganlar</h2>
-          <p id="sec3Subtitle" class="text-xs text-slate-500">0 tekshiruvda • 0 tasdiqlangan</p>
-        </div>
-      </div>
-
-      <div class="space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-[#1849B8]">⏳ Admin tekshiruvida</h3>
-          <span id="pendingReviewCount" class="text-xs font-bold bg-blue-100 text-[#1849B8] px-2 py-0.5 rounded-full">0 ta</span>
-        </div>
-        <div id="adminPendingReviewList" class="space-y-2.5"></div>
-      </div>
-
-      <div class="pt-3 border-t border-slate-100 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-[#1849B8]">✅ Admin tasdiqlagan zayavkalar</h3>
-          <span id="approvedOrdersCount" class="text-xs font-bold bg-blue-100 text-[#1849B8] px-2 py-0.5 rounded-full">0 ta</span>
-        </div>
-        <div id="adminApprovedOrdersList" class="space-y-2.5"></div>
-      </div>
-    </section>
-
-    <div id="adminEmptyDockHint" class="bg-white rounded-2xl p-5 shadow-sm border border-blue-100 text-center space-y-1.5">
-      <div class="text-sm font-bold text-[#1849B8]">Pastki ko‘k paneldan bo‘limni tanlang</div>
-      <div class="text-xs text-slate-500">Yangi &amp; Usta • Qidiruv &amp; Print • Tekshiruv</div>
-    </div>
   </main>
-
-  <!-- ADMIN PASTKI 3 TA BO'LIM PANELI -->
-  <nav id="adminBottomNav" class="hidden fixed bottom-0 inset-x-0 blue-dock-nav text-white rounded-t-3xl px-2.5 pt-2.5 pb-2.5 flex items-center justify-around gap-1.5 text-[11px] z-20 max-w-md mx-auto">
-    <button id="adm-nav-sec1" type="button" onclick="toggleAdminSection('sec1')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-1 opacity-85 hover:opacity-100">
-      <span class="sticker-badge">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-          <polyline points="14 2 14 8 20 8"/>
-          <line x1="12" y1="17" x2="12" y2="11"/>
-          <line x1="9" y1="14" x2="15" y2="14"/>
-        </svg>
-      </span>
-      <span class="font-semibold leading-tight text-center truncate w-full">Yangi &amp; Usta</span>
-    </button>
-
-    <button id="adm-nav-sec2" type="button" onclick="toggleAdminSection('sec2')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-1 opacity-85 hover:opacity-100">
-      <span class="sticker-badge">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="7"/>
-          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
-        </svg>
-      </span>
-      <span class="font-semibold leading-tight text-center truncate w-full">Qidiruv &amp; Print</span>
-    </button>
-
-    <button id="adm-nav-sec3" type="button" onclick="toggleAdminSection('sec3')" class="dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-1 opacity-85 hover:opacity-100">
-      <span class="sticker-badge">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          <polyline points="9 12 11 14 15 10"/>
-        </svg>
-      </span>
-      <span class="font-semibold leading-tight text-center truncate w-full">Tekshiruv</span>
-    </button>
-  </nav>
 
   <!-- USTA PANELI -->
   <main id="masterView" class="p-4 space-y-4 max-w-md mx-auto">
 
     <!-- 1. USTA BUYURTMALAR RO'YXATI -->
     <section id="masterOrdersTab" class="space-y-3">
-      <div class="master-card-blue rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+      <div class="bg-white rounded-2xl px-4 py-3 shadow-sm border border-slate-200 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3 min-w-0">
-          <div id="activeMasterBannerAvatar" onclick="switchMasterTab('profile')" class="w-11 h-11 rounded-full bg-blue-100 text-[#1849B8] font-bold flex items-center justify-center overflow-hidden border border-blue-200 shrink-0 cursor-pointer">
+          <div id="activeMasterBannerAvatar" onclick="switchMasterTab('profile')" class="w-11 h-11 rounded-full bg-blue-100 text-[#1849B8] font-bold flex items-center justify-center overflow-hidden border border-slate-200 shrink-0 cursor-pointer">
             SN
           </div>
           <div class="min-w-0">
@@ -384,106 +182,87 @@
             <div id="activeMasterBannerName" class="text-sm font-bold text-slate-900 truncate">Sanjar Neyatullayev</div>
           </div>
         </div>
-        <span id="activeMasterStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#1849B8] border border-blue-200 shrink-0">Ishga tayyor</span>
+        <span id="activeMasterStatusBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 shrink-0">Ishga tayyor</span>
       </div>
 
       <div id="masterBlockedBanner" class="hidden bg-red-50 border border-red-300 text-red-800 rounded-2xl p-3.5 text-xs font-semibold">
         🚫 Sizning usta profilingiz Admin tomonidan bloklangan. Yangi buyurtma qabul qilish va yopish vaqtincha cheklangan.
       </div>
 
-      <div class="relative">
-        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#1849B8]">🔍</span>
+      <div class="relative no-print">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
         <input
           id="masterSearch"
           type="text"
           oninput="renderMasterOrders()"
-          placeholder="Zayavka raqami yoki usta ismini qidiring..."
-          class="w-full master-card-blue rounded-xl pl-10 pr-9 py-2.5 text-sm focus:outline-none focus:border-[#1849B8]"
+          placeholder="Zayavka raqamini qidiring (masalan: 109)..."
+          class="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-9 py-2.5 text-sm focus:outline-none focus:border-[#1849B8]"
         />
         <button id="clearMasterSearch" onclick="clearSearch('master')" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">✕</button>
       </div>
 
-      <div id="masterSearchResults" class="hidden space-y-2"></div>
       <div id="masterOrdersList" class="space-y-3"></div>
     </section>
 
     <!-- 2. BUYURTMA TAFSILOTI -->
     <section id="masterDetailTab" class="hidden space-y-4">
-
-      <!-- Zayavka ma'lumotlari kartochkasi -->
-      <div class="master-card-blue rounded-2xl p-4 space-y-1.5">
-        <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
-          <div class="flex items-center gap-2 flex-wrap">
-            <span id="detailTitleId" class="text-lg font-bold text-slate-900">Buyurtma #109</span>
-            <span id="detailStatusBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-blue-100 text-[#1849B8]">Ishda</span>
-          </div>
-        </div>
-        <p id="detailClientText" class="text-sm font-semibold text-slate-900"></p>
-        <p id="detailModelText" class="text-slate-800 font-medium"></p>
-        <p id="detailProblemText" class="text-xs font-semibold text-[#1849B8] bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5 hidden"></p>
-        <p id="detailMetaText" class="text-xs text-slate-500 mt-1"></p>
-        <div id="detailCallButtons" class="flex items-center gap-2 pt-1 flex-wrap"></div>
-        <div id="detailMasterInfo" class="pt-1"></div>
-        <div id="detailClosedByInfo" class="hidden mt-1.5"></div>
-      </div>
-
-      <!-- QANDAY RASM QO'YISH KERAK + ISTORYA TANLANG + 6 TA TO'RTBURCHAK KATAGI -->
-      <div class="master-card-blue rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2 pb-1 border-b border-blue-50">
-          <div class="flex items-center gap-2.5">
-            <span class="w-9 h-9 rounded-xl bg-[#1849B8] text-white flex items-center justify-center shadow-sm shrink-0">
-              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                <circle cx="12" cy="13" r="4"/>
-              </svg>
-            </span>
-            <div>
-              <h3 class="text-sm font-bold text-slate-900">Qanday rasm qo‘yish kerak</h3>
-              <p class="text-[11px] text-slate-500">1–5 rasm va 6-katakda ixtiyoriy video</p>
-            </div>
-          </div>
-          <span class="text-[11px] font-semibold bg-blue-50 text-[#1849B8] border border-blue-200 px-2 py-0.5 rounded-full">6 katak</span>
+      <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3 border border-slate-200">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-slate-900">📋 Zayavka istoryasi</h3>
+          <span id="historyBadgeCount" class="text-xs text-slate-400">0 ta yozuv</span>
         </div>
 
-        <!-- Rasm qo'yadigan joy ustida: Istorya tanlang -->
-        <div id="historyActionControls" class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-3 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-[#1849B8]">📌 Istorya tanlang</span>
-            <span class="text-[10px] text-slate-500">Holatni bosib belgilang</span>
-          </div>
-
+        <div id="historyActionControls" class="space-y-2 no-print">
           <input
             id="historyNoteInput"
             type="text"
             placeholder="Ixtiyoriy izoh (masalan: termostat zakaz qilindi)..."
-            class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#1849B8]"
+            class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs focus:outline-none focus:border-[#1849B8]"
           />
 
-          <div class="grid grid-cols-2 gap-1.5 text-xs font-semibold">
-            <button type="button" onclick="addOrderHistory('Zapchas kutish')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-blue-100 text-[#1849B8] border border-blue-200 text-left flex items-center gap-1.5 active:scale-95 transition">
+          <div class="grid grid-cols-2 gap-2 text-xs font-semibold">
+            <button type="button" onclick="addOrderHistory('Zapchas kutish')" class="py-2.5 px-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-800 border border-purple-200 text-left flex items-center gap-1.5 active:scale-95 transition">
               <span>1.</span><span>📦 Zapchas kutish</span>
             </button>
-            <button type="button" onclick="addOrderHistory('Klent tel ko‘tarmayapdi')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-blue-100 text-[#1849B8] border border-blue-200 text-left flex items-center gap-1.5 active:scale-95 transition">
+            <button type="button" onclick="addOrderHistory('Klent tel ko‘tarmayapdi')" class="py-2.5 px-2.5 rounded-xl bg-orange-50 hover:bg-orange-100 text-orange-800 border border-orange-200 text-left flex items-center gap-1.5 active:scale-95 transition">
               <span>2.</span><span>📵 Klent tel ko‘tarmayapdi</span>
             </button>
-            <button type="button" onclick="addOrderHistory('OTMEN')" class="py-2 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-left flex items-center gap-1.5 active:scale-95 transition">
+            <button type="button" onclick="addOrderHistory('OTMEN')" class="py-2.5 px-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-800 border border-rose-200 text-left flex items-center gap-1.5 active:scale-95 transition">
               <span>3.</span><span>❌ OTMEN</span>
             </button>
-            <button type="button" onclick="addOrderHistory('Diagnostika')" class="py-2 px-2.5 rounded-xl bg-white hover:bg-blue-100 text-[#1849B8] border border-blue-200 text-left flex items-center gap-1.5 active:scale-95 transition">
+            <button type="button" onclick="addOrderHistory('Diagnostika')" class="py-2.5 px-2.5 rounded-xl bg-cyan-50 hover:bg-cyan-100 text-cyan-800 border border-cyan-200 text-left flex items-center gap-1.5 active:scale-95 transition">
               <span>4.</span><span>🔍 Diagnostika</span>
             </button>
-            <button type="button" onclick="addOrderHistory('Ish yopildi')" class="col-span-2 py-2 px-3 rounded-xl bg-[#1849B8] hover:bg-blue-800 text-white border border-[#123B9A] text-center flex items-center justify-center gap-1.5 active:scale-95 transition shadow-sm">
+            <button type="button" onclick="addOrderHistory('Ish yopildi')" class="col-span-2 py-2.5 px-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white border border-neutral-950 text-center flex items-center justify-center gap-1.5 active:scale-95 transition">
               <span>5.</span><span>🔒 Ish yopildi</span>
             </button>
           </div>
         </div>
 
-        <!-- 6 ta to'rtburchak katak: 1-5 rasm, 6-ixtiyoriy video -->
-        <div id="sixBoxMediaGrid" class="grid grid-cols-2 gap-2.5"></div>
+        <div id="orderHistoryTimeline" class="space-y-2 pt-1 max-h-52 overflow-y-auto"></div>
       </div>
 
-      <!-- Ish natijasi va narx -->
-      <div class="master-card-blue rounded-2xl p-4 space-y-3">
+      <div class="bg-white rounded-2xl p-4 shadow-sm space-y-1.5">
+        <div class="flex items-center justify-between gap-2 mb-1 flex-wrap">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="detailTitleId" class="text-lg font-bold">Buyurtma #109</span>
+            <span id="detailStatusBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-800">Ishda</span>
+          </div>
+          <button type="button" onclick="printOrder(selectedOrderId)" class="no-print px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold">
+            🖨 Chop etish
+          </button>
+        </div>
+        <p id="detailClientText" class="text-sm font-semibold text-slate-900"></p>
+        <p id="detailModelText" class="text-slate-800 font-medium"></p>
+        <p id="detailMetaText" class="text-xs text-slate-500 mt-1"></p>
+        <div id="detailCallButtons" class="flex items-center gap-2 pt-1 flex-wrap no-print"></div>
+        <div id="detailMasterInfo" class="pt-1"></div>
+        <div id="detailClosedByInfo" class="hidden mt-1.5"></div>
+      </div>
+
+      <div class="space-y-2.5 no-print" id="photosInputsContainer"></div>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
         <div>
           <label class="block text-sm font-medium text-slate-700 mb-1">Nima ish bajarildi?</label>
           <textarea id="workDoneInput" rows="3" placeholder="Termostat almashtirildi va sovutish tekshirildi" class="w-full border border-slate-300 rounded-xl p-3 text-sm focus:outline-none focus:border-[#1849B8]"></textarea>
@@ -494,56 +273,18 @@
           <input id="servicePriceInput" type="number" value="0" placeholder="0" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 font-bold focus:outline-none focus:border-[#1849B8]" />
         </div>
 
-        <button id="completeOrderBtn" onclick="completeOrder()" class="w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition">
+        <button id="completeOrderBtn" onclick="completeOrder()" class="no-print w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition">
           Tekshiruvga yuborish
         </button>
-      </div>
-
-      <!-- ZAYAVKA TARIXI (PASTDA, BOSGANDA OCHILIB-YOPILADI) -->
-      <div class="master-card-blue rounded-2xl overflow-hidden">
-        <button
-          type="button"
-          onclick="toggleHistoryDrawer()"
-          class="w-full p-4 flex items-center justify-between gap-2 text-left hover:bg-blue-50/50 transition"
-        >
-          <div class="flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-lg bg-[#1849B8] text-white flex items-center justify-center shadow-sm shrink-0">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <polyline points="12 7 12 12 15 15"/>
-              </svg>
-            </span>
-            <div>
-              <h3 class="text-sm font-bold text-slate-900">Zayavka tarixi</h3>
-              <p class="text-[11px] text-slate-500">Tarixni ko‘rish / yashirish uchun bosing</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <span id="historyBadgeCount" class="text-xs font-semibold text-[#1849B8] bg-blue-50 px-2 py-0.5 rounded-full">0 ta yozuv</span>
-            <span id="historyToggleArrow" class="text-xs font-bold text-[#1849B8] bg-blue-50 w-7 h-7 rounded-lg flex items-center justify-center">⌄</span>
-          </div>
-        </button>
-
-        <div id="historyCollapsibleBody" class="hidden px-4 pb-4 pt-1 border-t border-blue-50 space-y-2">
-          <div id="orderHistoryTimeline" class="space-y-2 max-h-60 overflow-y-auto"></div>
-        </div>
       </div>
     </section>
 
     <!-- 3. TARIX -->
     <section id="masterHistoryTab" class="hidden space-y-3">
-      <div class="master-card-blue rounded-2xl p-4 flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-xl bg-blue-50 border border-blue-200 text-[#1849B8] flex items-center justify-center">
-            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/>
-              <polyline points="12 7 12 12 15 15"/>
-            </svg>
-          </span>
-          <div>
-            <div class="text-xs text-slate-500">Yakunlangan buyurtmalar</div>
-            <div id="historyCount" class="text-xl font-bold text-slate-900">0 ta</div>
-          </div>
+      <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div>
+          <div class="text-xs text-slate-500">Yakunlangan buyurtmalar</div>
+          <div id="historyCount" class="text-xl font-bold text-slate-900">0 ta</div>
         </div>
         <div class="text-right">
           <div class="text-xs text-slate-500">Jami daromad</div>
@@ -555,12 +296,12 @@
 
     <!-- 4. USTA PROFILI + SOZLAMALAR -->
     <section id="masterProfileTab" class="hidden space-y-3">
-      <div id="adminMasterProfileSwitcher" class="hidden master-card-blue rounded-2xl p-3.5 space-y-1.5 border-blue-200">
+      <div id="adminMasterProfileSwitcher" class="hidden bg-white rounded-2xl p-3.5 shadow-sm space-y-1.5 border border-blue-200">
         <label class="block text-xs font-semibold text-[#1849B8]">Admin: Usta profilini ko‘rish / tahrirlash:</label>
         <select id="profileMasterSelect" onchange="selectMasterProfile(this.value)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm bg-white focus:outline-none focus:border-[#1849B8]"></select>
       </div>
 
-      <div class="master-card-blue rounded-2xl p-4 space-y-3">
+      <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
         <div class="flex items-center gap-3.5">
           <div class="relative shrink-0">
             <div id="profileAvatarContainer" onclick="viewCurrentMasterAvatar()" class="w-20 h-20 rounded-full bg-blue-100 text-[#1849B8] text-2xl font-bold flex items-center justify-center overflow-hidden border-2 border-[#1849B8]/30 shadow-sm cursor-pointer">
@@ -575,15 +316,15 @@
           <div class="min-w-0 flex-1 space-y-0.5">
             <div class="flex items-center justify-between gap-2">
               <div id="profileNameText" class="text-lg font-bold truncate">Sanjar Neyatullayev</div>
-              <span id="profileIdBadge" class="text-[11px] bg-blue-50 text-[#1849B8] border border-blue-200 px-2 py-0.5 rounded-md font-semibold shrink-0">Usta #1</span>
+              <span id="profileIdBadge" class="text-[11px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded-md font-medium shrink-0">Usta #1</span>
             </div>
             <div id="profileSpecText" class="text-xs text-slate-600">Maishiy texnika ustasi</div>
-            <div class="text-[11px] text-[#1849B8] font-medium">🌐 Profil rasmi hamma (Admin va barcha ustalar)ga ko‘rinadi</div>
+            <div class="text-[11px] text-emerald-700 font-medium">🌐 Profil rasmi hamma (Admin va barcha ustalar)ga ko‘rinadi</div>
           </div>
         </div>
 
         <div class="flex gap-2">
-          <label class="flex-1 py-2 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1849B8] border border-blue-200 text-xs font-semibold text-center cursor-pointer transition">
+          <label class="flex-1 py-2 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-[#1849B8] text-xs font-semibold text-center cursor-pointer transition">
             🖼 Profil rasmini qo‘yish / almashtirish
             <input type="file" accept="image/*" class="hidden" onchange="onMasterAvatarUpload(event)" />
           </label>
@@ -607,7 +348,7 @@
         </div>
       </div>
 
-      <div class="master-card-blue rounded-2xl p-4 space-y-2">
+      <div class="bg-white rounded-2xl p-4 shadow-sm space-y-2">
         <div class="font-bold text-sm text-slate-700">Shaxsiy statistika</div>
         <div class="flex justify-between text-sm">
           <span class="text-slate-500">Jami yakunlangan:</span>
@@ -619,25 +360,17 @@
         </div>
       </div>
 
-      <div class="master-card-blue rounded-2xl p-4 flex items-center justify-between">
+      <div class="bg-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
         <div>
           <div class="text-xs text-slate-500">Ish holati</div>
-          <div id="statusLabel" class="font-semibold text-[#1849B8]">Ishga tayyor</div>
+          <div id="statusLabel" class="font-semibold text-emerald-700">Ishga tayyor</div>
         </div>
-        <input id="readyToggle" type="checkbox" checked onchange="toggleReadyStatus()" class="w-5 h-5 accent-[#1849B8] cursor-pointer" />
+        <input id="readyToggle" type="checkbox" checked onchange="toggleReadyStatus()" class="w-5 h-5 accent-emerald-600 cursor-pointer" />
       </div>
 
-      <div class="master-card-blue rounded-2xl p-4 space-y-3">
+      <div class="bg-white rounded-2xl p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <span class="w-8 h-8 rounded-lg bg-blue-50 border border-blue-200 text-[#1849B8] flex items-center justify-center">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-              </svg>
-            </span>
-            <h3 class="font-bold text-base text-slate-900">Sozlamalar</h3>
-          </div>
+          <h3 class="font-bold text-base text-slate-900">⚙️ Sozlamalar</h3>
           <span class="text-xs text-slate-400">Shaxsiy profil sozlamalari</span>
         </div>
 
@@ -671,43 +404,18 @@
     </section>
   </main>
 
-  <!-- USTA PASTKI NAVIGATSIYASI -->
-  <nav id="bottomNav" class="fixed bottom-0 inset-x-0 blue-dock-nav text-white rounded-t-3xl px-2.5 pt-2 pb-2 flex justify-around items-center gap-1.5 text-xs z-20 max-w-md mx-auto">
-    <button id="nav-orders" onclick="switchMasterTab('orders')" class="dock-sticker-pill is-active flex-1 flex flex-col items-center py-1 px-1">
-      <span class="sticker-badge">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/>
-          <rect x="9" y="3" width="6" height="4" rx="1"/>
-          <line x1="9" y1="12" x2="15" y2="12"/>
-          <line x1="9" y1="16" x2="13" y2="16"/>
-        </svg>
-      </span>
-      <span class="font-semibold leading-tight">Buyurtmalar</span>
+  <!-- Pastki Navigatsiya -->
+  <nav id="bottomNav" class="fixed bottom-0 inset-x-0 bg-[#1849B8] text-white flex justify-around py-2.5 text-xs z-20 shadow-lg">
+    <button id="nav-orders" onclick="switchMasterTab('orders')" class="flex flex-col items-center font-semibold opacity-100">
+      <span>📋</span><span>Buyurtmalar</span>
     </button>
-
-    <button id="nav-history" onclick="switchMasterTab('history')" class="dock-sticker-pill flex-1 flex flex-col items-center py-1 px-1 opacity-85 hover:opacity-100">
-      <span class="sticker-badge">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9"/>
-          <polyline points="12 7 12 12 15 15"/>
-        </svg>
-      </span>
-      <span class="font-semibold leading-tight">Tarix</span>
+    <button id="nav-history" onclick="switchMasterTab('history')" class="flex flex-col items-center opacity-75">
+      <span>🕒</span><span>Tarix</span>
     </button>
-
-    <button id="nav-profile" onclick="switchMasterTab('profile')" class="dock-sticker-pill flex-1 flex flex-col items-center py-1 px-1 opacity-85 hover:opacity-100">
-      <span class="sticker-badge">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 21a8 8 0 0 0-16 0"/>
-          <circle cx="12" cy="8" r="4"/>
-        </svg>
-      </span>
-      <span class="font-semibold leading-tight">Profil</span>
+    <button id="nav-profile" onclick="switchMasterTab('profile')" class="flex flex-col items-center opacity-75">
+      <span>👤</span><span>Profil</span>
     </button>
   </nav>
-
-  <!-- Chop etish uchun yashirin maydon -->
-  <div id="printReceiptArea"></div>
 
   <!-- Zayavka rasmlari va videosini ko'rish modali -->
   <div id="orderPhotosModal" onclick="closeOrderPhotosModal()" class="hidden fixed inset-0 bg-black/65 z-40 flex items-center justify-center p-4">
@@ -723,7 +431,7 @@
     </div>
   </div>
 
-  <!-- Usta qo'shish modali -->
+  <!-- Usta qo'shish + Modali -->
   <div id="addMasterModal" class="hidden fixed inset-0 bg-black/60 z-40 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl w-full max-w-sm p-4 space-y-3 shadow-xl">
       <div class="flex items-center justify-between">
@@ -769,54 +477,20 @@
     const MAX_VIDEO_MB = 50;
     const MAX_VIDEO_BYTES = MAX_VIDEO_MB * 1024 * 1024;
 
+    const ADD_MASTER_OPTION_KEY = "__ADD_MASTER__";
     const ALL_MASTERS_KEY = "__ALL_MASTERS__";
     const ALL_MASTERS_LABEL = "Hamma ustaga yuborish";
     const REMOVED_MASTERS = ["javohir karimov", "sardorbek rustamov"];
 
-    /* 6 ta to'rtburchak katak: 1-5 rasm, 6-katakda ixtiyoriy video */
-    const MEDIA_SLOTS = [
-      { key: "front", slotLabel: "1-rasm", title: "Mahsulot oldi", required: true },
-      { key: "warranty", slotLabel: "2-rasm", title: "Garantiya talon", required: true },
-      { key: "problem", slotLabel: "3-rasm", title: "Muammo", required: true },
-      { key: "after", slotLabel: "4-rasm", title: "Ishlagandan keyin", required: true },
-      { key: "serial", slotLabel: "5-rasm", title: "S/N rasm", required: true },
-      { key: "video", slotLabel: "6-video", title: "Ixtiyoriy video", required: false, isVideo: true }
+    const PHOTO_FIELDS = [
+      { key: "front", label: "Mahsulot oldi rasm", required: true },
+      { key: "warranty", label: "Garantiya talon rasm", required: true },
+      { key: "problem", label: "Mahsulot muammosi rasm", required: true },
+      { key: "after", label: "Ishlagandan keyingi rasm", required: true },
+      { key: "serial", label: "S/N rasm", required: true },
+      { key: "location", label: "Lokatsiya rasm", required: false },
+      { key: "video", label: "Ixtiyoriy video", required: false, isVideo: true }
     ];
-
-    let isHistoryDrawerOpen = false;
-
-    function toggleHistoryDrawer() {
-      isHistoryDrawerOpen = !isHistoryDrawerOpen;
-      syncHistoryDrawerUI();
-    }
-
-    function syncHistoryDrawerUI() {
-      const body = document.getElementById("historyCollapsibleBody");
-      const arrow = document.getElementById("historyToggleArrow");
-      if (body) body.classList.toggle("hidden", !isHistoryDrawerOpen);
-      if (arrow) arrow.textContent = isHistoryDrawerOpen ? "⌃" : "⌄";
-    }
-
-    function getStickerIcon(kind) {
-      if (kind === "video") {
-        return `
-          <span class="w-9 h-9 rounded-xl bg-[#1849B8] text-white flex items-center justify-center shadow-sm shrink-0">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="23 7 16 12 23 17 23 7"/>
-              <rect x="1" y="5" width="15" height="14" rx="2"/>
-            </svg>
-          </span>
-        `;
-      }
-      return `
-        <span class="w-9 h-9 rounded-xl bg-[#1849B8] text-white flex items-center justify-center shadow-sm shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-            <circle cx="12" cy="13" r="3.5"/>
-          </svg>
-        </span>
-      `;
-    }
 
     const tg = window.Telegram?.WebApp;
     if (tg) {
@@ -831,37 +505,9 @@
     let currentRole = isAdminUser ? "admin" : "master";
     let currentFilter = "Barchasi";
     let selectedOrderId = null;
-    let selectedPrintOrderId = null;
-    let selectedMasterValue = "";
     let selectedBase64Photos = {};
     let modalOrderId = null;
     let openedFromRole = null;
-
-    let activeAdminSection = null;
-
-    function toggleAdminSection(key) {
-      activeAdminSection = activeAdminSection === key ? null : key;
-      syncAdminSectionsUI();
-    }
-
-    function syncAdminSectionsUI() {
-      ["sec1", "sec2", "sec3"].forEach(key => {
-        const body = document.getElementById(`${key}Body`);
-        const navBtn = document.getElementById(`adm-nav-${key}`);
-        const isActive = activeAdminSection === key;
-        if (body) body.classList.toggle("hidden", !isActive);
-        if (navBtn) {
-          navBtn.className = isActive
-            ? "dock-sticker-pill is-active flex-1 flex flex-col items-center justify-center py-1.5 px-1 text-white"
-            : "dock-sticker-pill flex-1 flex flex-col items-center justify-center py-1.5 px-1 text-white/85 hover:text-white";
-        }
-      });
-
-      const emptyHint = document.getElementById("adminEmptyDockHint");
-      if (emptyHint) {
-        emptyHint.classList.toggle("hidden", Boolean(activeAdminSection));
-      }
-    }
 
     let appSettings = JSON.parse(localStorage.getItem("repair_app_settings_v2") || "null") || {
       delayHours: 2,
@@ -923,7 +569,6 @@
         phone2: "",
         model: "Ckifhfj",
         address: "Ckifhfj",
-        problem: "",
         masterName: "Sanjar Neyatullayev",
         isBroadcast: false,
         closedByMaster: "Admin",
@@ -1057,271 +702,6 @@
         .replace(/'/g, "&#39;");
     }
 
-    function shortText(str, maxLen = 22) {
-      const clean = String(str || "").trim();
-      if (!clean) return "";
-      return clean.length > maxLen ? `${clean.slice(0, maxLen)}…` : clean;
-    }
-
-    function canUseAdminPrinter() {
-      return isAdminUser && currentRole === "admin";
-    }
-
-    function syncSelectedMasterUI() {
-      const chip = document.getElementById("selectedMasterChip");
-      const chipText = document.getElementById("selectedMasterChipText");
-      const clearBtn = document.getElementById("clearMasterSearchInput");
-      const input = document.getElementById("masterSearchInput");
-      if (!chip || !chipText) return;
-
-      const hasQuery = Boolean((input?.value || "").trim());
-      if (clearBtn) clearBtn.classList.toggle("hidden", !selectedMasterValue && !hasQuery);
-
-      if (!selectedMasterValue) {
-        chip.classList.add("hidden");
-        chip.classList.remove("flex");
-        chipText.textContent = "";
-        return;
-      }
-
-      chip.classList.remove("hidden");
-      chip.classList.add("flex");
-      if (selectedMasterValue === ALL_MASTERS_KEY) {
-        chipText.textContent = `Tanlangan: 📢 ${ALL_MASTERS_LABEL}`;
-      } else {
-        const m = masters.find(item => item.name === selectedMasterValue);
-        chipText.textContent = `Tanlangan usta: ${selectedMasterValue}${m?.phone ? ` (${m.phone})` : ""}`;
-      }
-    }
-
-    function showMasterSearchDropdown() {
-      renderMasterSearchDropdown();
-    }
-
-    function selectMasterFromSearch(val, displayLabel) {
-      selectedMasterValue = val;
-      const input = document.getElementById("masterSearchInput");
-      const resultsBox = document.getElementById("masterSearchResults");
-      if (input) input.value = displayLabel || "";
-      if (resultsBox) resultsBox.classList.add("hidden");
-      syncSelectedMasterUI();
-    }
-
-    function clearSelectedMaster() {
-      selectedMasterValue = "";
-      const input = document.getElementById("masterSearchInput");
-      const resultsBox = document.getElementById("masterSearchResults");
-      if (input) input.value = "";
-      if (resultsBox) resultsBox.classList.add("hidden");
-      syncSelectedMasterUI();
-    }
-
-    function renderMasterSearchDropdown() {
-      const input = document.getElementById("masterSearchInput");
-      const resultsBox = document.getElementById("masterSearchResults");
-      if (!input || !resultsBox) return;
-
-      const q = input.value.trim().toLowerCase();
-      syncSelectedMasterUI();
-
-      const matchedMasters = masters.filter(m =>
-        !q ||
-        (m.name || "").toLowerCase().includes(q) ||
-        (m.phone || "").toLowerCase().includes(q) ||
-        (m.spec || "").toLowerCase().includes(q) ||
-        String(m.tgId || "").includes(q)
-      );
-
-      const showBroadcastOption = !q || "hamma".includes(q) || "barcha".includes(q) || "umumiy".includes(q) || ALL_MASTERS_LABEL.toLowerCase().includes(q);
-
-      const items = [];
-      if (showBroadcastOption) {
-        items.push(`
-          <button type="button" onclick="selectMasterFromSearch('${ALL_MASTERS_KEY}', '${escapeHtml(ALL_MASTERS_LABEL)}')" class="w-full px-3 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2 transition">
-            <span class="text-xs font-bold text-[#1849B8]">📢 ${ALL_MASTERS_LABEL}</span>
-            <span class="text-[11px] text-slate-500">Umumiy</span>
-          </button>
-        `);
-      }
-
-      matchedMasters.forEach(m => {
-        const blockedTag = m.blocked ? `<span class="text-[10px] font-bold bg-red-100 text-red-700 px-1.5 py-0.5 rounded">BLOK</span>` : "";
-        items.push(`
-          <button type="button" onclick="selectMasterFromSearch('${escapeHtml(m.name).replace(/'/g, "&#39;")}', '${escapeHtml(m.name).replace(/'/g, "&#39;")}')" class="w-full px-3 py-2.5 text-left hover:bg-blue-50 flex items-center justify-between gap-2 transition">
-            <div class="min-w-0">
-              <div class="text-xs font-bold text-slate-900 truncate flex items-center gap-1.5">${escapeHtml(m.name)} ${blockedTag}</div>
-              <div class="text-[11px] text-slate-500 truncate">${escapeHtml(m.phone || "")}${m.spec ? ` • ${escapeHtml(m.spec)}` : ""}</div>
-            </div>
-            <span class="text-[11px] font-semibold text-[#1849B8] shrink-0">Tanlash</span>
-          </button>
-        `);
-      });
-
-      if (!items.length) {
-        resultsBox.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400 text-center">Mos usta topilmadi</div>`;
-      } else {
-        resultsBox.innerHTML = items.join("");
-      }
-      resultsBox.classList.remove("hidden");
-    }
-
-    function syncSelectedPrintOrderUI() {
-      const badge = document.getElementById("selectedPrintOrderBadge");
-      const clearBtn = document.getElementById("clearPrintOrderSearch");
-      const input = document.getElementById("adminPrintOrderSearch");
-      if (!badge) return;
-
-      if (!selectedPrintOrderId && orders.length) {
-        selectedPrintOrderId = orders[0].id;
-      }
-
-      const order = orders.find(o => o.id === selectedPrintOrderId);
-      if (clearBtn) {
-        clearBtn.classList.toggle("hidden", !Boolean((input?.value || "").trim()));
-      }
-
-      if (!order) {
-        badge.textContent = "Tanlangan: zayavka mavjud emas";
-        return;
-      }
-
-      badge.textContent = `Chop etish uchun: #${order.id} — ${order.clientName || "Mijoz"} (${shortText(order.model || "", 18)})`;
-    }
-
-    function showPrintOrderResults() {
-      renderAdminPrintOrderResults();
-    }
-
-    function selectPrintOrder(id) {
-      const order = orders.find(o => o.id === Number(id));
-      if (!order) return;
-      selectedPrintOrderId = order.id;
-      const input = document.getElementById("adminPrintOrderSearch");
-      const resultsBox = document.getElementById("adminPrintOrderResults");
-      if (input) input.value = `#${order.id} — ${order.clientName || order.model}`;
-      if (resultsBox) resultsBox.classList.add("hidden");
-      syncSelectedPrintOrderUI();
-    }
-
-    function clearPrintOrderSearch() {
-      const input = document.getElementById("adminPrintOrderSearch");
-      const resultsBox = document.getElementById("adminPrintOrderResults");
-      if (input) input.value = "";
-      if (resultsBox) resultsBox.classList.add("hidden");
-      syncSelectedPrintOrderUI();
-    }
-
-    function renderAdminPrintOrderResults() {
-      const resultsBox = document.getElementById("adminPrintOrderResults");
-      const input = document.getElementById("adminPrintOrderSearch");
-      const printerSection = document.getElementById("adminPrinterSection");
-      if (!resultsBox || !printerSection) return;
-
-      printerSection.classList.toggle("hidden", !canUseAdminPrinter());
-      if (!canUseAdminPrinter()) return;
-
-      syncSelectedPrintOrderUI();
-
-      const rawQ = (input?.value || "").replace("#", "").trim().toLowerCase();
-      const matched = rawQ
-        ? orders.filter(o =>
-            String(o.id).toLowerCase().includes(rawQ) ||
-            (o.clientName || "").toLowerCase().includes(rawQ) ||
-            (o.phone || "").toLowerCase().includes(rawQ) ||
-            (o.phone2 || "").toLowerCase().includes(rawQ) ||
-            (o.model || "").toLowerCase().includes(rawQ) ||
-            (o.problem || "").toLowerCase().includes(rawQ) ||
-            (o.address || "").toLowerCase().includes(rawQ)
-          )
-        : orders.slice(0, 8);
-
-      if (!matched.length) {
-        resultsBox.innerHTML = `<div class="px-3 py-2.5 text-xs text-slate-400 text-center">Mos zayavka topilmadi</div>`;
-      } else {
-        resultsBox.innerHTML = matched.map(o => {
-          const isPicked = o.id === selectedPrintOrderId;
-          return `
-            <button type="button" onclick="selectPrintOrder(${o.id})" class="w-full px-3 py-2 text-left hover:bg-blue-50 flex items-center justify-between gap-2 ${isPicked ? "bg-blue-50/80" : ""} transition">
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-slate-900 truncate">#${o.id} — ${escapeHtml(o.clientName || "Mijoz")}</div>
-                <div class="text-[11px] text-slate-500 truncate">${escapeHtml(o.model || "")}${o.phone ? ` • ${escapeHtml(o.phone)}` : ""}</div>
-              </div>
-              <span class="text-[11px] font-semibold text-[#1849B8] shrink-0">${isPicked ? "✓ Tanlangan" : "Tanlash"}</span>
-            </button>
-          `;
-        }).join("");
-      }
-
-      if (document.activeElement === input || rawQ) {
-        resultsBox.classList.remove("hidden");
-      }
-    }
-
-    function printAdminSelectedOrder() {
-      if (!canUseAdminPrinter()) {
-        forceAlert("Printer faqat Admin panelda ishlaydi!");
-        return;
-      }
-
-      const order = orders.find(o => o.id === selectedPrintOrderId) || orders[0];
-      if (!order) {
-        forceAlert("Chop etish uchun zayavka topilmadi!");
-        return;
-      }
-
-      const paper = document.getElementById("adminPrintPaperSize")?.value || "80mm";
-      const area = document.getElementById("printReceiptArea");
-      area.style.width = paper === "A4" ? "190mm" : paper;
-
-      const lastHist = Array.isArray(order.history) && order.history.length ? order.history[0] : null;
-      const masterDisplay = (order.isBroadcast || order.masterName === ALL_MASTERS_LABEL)
-        ? ALL_MASTERS_LABEL
-        : (order.masterName || "Biriktirilmagan");
-      const statusDisplay = order.status === "Topshirildi" ? "ISH TUGATILDI" : order.status;
-
-      area.innerHTML = `
-        <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:8px;">
-          <h3 style="margin:0 0 2px;font-size:15px;">MAISHIY TEXNIKA TA'MIRLASH</h3>
-          <div style="font-size:11px;">ZAYAVKA MA'LUMOTLARI (#${escapeHtml(order.id)})</div>
-        </div>
-        <p><b>Holati:</b> ${escapeHtml(statusDisplay)}</p>
-        <p><b>Mijoz F.I.O:</b> ${escapeHtml(order.clientName || "Kiritilmagan")}</p>
-        <p><b>Telefon:</b> ${escapeHtml(formatPhonesDisplay(order) || "Kiritilmagan")}</p>
-        <p><b>Model / brend:</b> ${escapeHtml(order.model || "Kiritilmagan")}</p>
-        <p><b>Adres:</b> ${escapeHtml(order.address || "Kiritilmagan")}</p>
-        <p><b>Mahsulot muammosi:</b> ${escapeHtml(order.problem || "Kiritilmagan")}</p>
-        <p><b>Usta:</b> ${escapeHtml(masterDisplay)}</p>
-        <p><b>Bajarilgan ish:</b> ${escapeHtml(order.workDone || "Kiritilmagan")}</p>
-        <p><b>Xizmat narxi:</b> ${Number(order.price || 0).toLocaleString()} so'm</p>
-        <p><b>Oxirgi istorya:</b> ${escapeHtml(lastHist ? `${lastHist.label}${lastHist.note ? ` (${lastHist.note})` : ""}` : "Yo'q")}</p>
-        <p><b>Sana:</b> ${escapeHtml(order.createdAt || new Date().toLocaleString("uz-UZ"))}</p>
-        <div style="border-top:1px dashed #000;margin-top:8px;padding-top:8px;">
-          <p><b>Mijoz imzosi:</b> ______________________</p>
-          <p><b>Usta imzosi:</b> _______________________</p>
-        </div>
-      `;
-
-      let dynamicStyle = document.getElementById("dynamicPrintPaperStyle");
-      if (!dynamicStyle) {
-        dynamicStyle = document.createElement("style");
-        dynamicStyle.id = "dynamicPrintPaperStyle";
-        document.head.appendChild(dynamicStyle);
-      }
-
-      if (paper === "A4") {
-        dynamicStyle.textContent = "@page { size: A4 portrait; margin: 10mm; }";
-      } else {
-        dynamicStyle.textContent = `@page { size: ${paper} auto; margin: 3mm; }`;
-      }
-
-      window.print();
-    }
-
-    window.addEventListener("afterprint", function() {
-      const area = document.getElementById("printReceiptArea");
-      if (area) area.innerHTML = "";
-    });
-
     function cleanTelHref(raw) {
       return String(raw || "").replace(/[^+\d]/g, "");
     }
@@ -1338,7 +718,7 @@
       const t2 = cleanTelHref(order.phone2);
       const btns = [];
       if (t1) {
-        btns.push(`<a href="tel:${t1}" onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg bg-white border border-blue-200 hover:border-[#1849B8] text-[#1849B8] text-xs font-semibold inline-flex items-center gap-1 ${extraClass}">📞 Qo‘ng‘iroq</a>`);
+        btns.push(`<a href="tel:${t1}" onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-[#1849B8] text-slate-800 text-xs font-semibold inline-flex items-center gap-1 ${extraClass}">📞 Qo‘ng‘iroq</a>`);
       }
       if (t2) {
         btns.push(`<a href="tel:${t2}" onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 hover:border-[#1849B8] text-[#1849B8] text-xs font-semibold inline-flex items-center gap-1 ${extraClass}">📞 2-tel</a>`);
@@ -1395,9 +775,6 @@
       if (!ok) return;
 
       masters.splice(idx, 1);
-      if (selectedMasterValue === target.name) {
-        clearSelectedMaster();
-      }
       if (activeProfileMasterName === target.name) {
         activeProfileMasterName = masters[0].name;
       }
@@ -1489,14 +866,183 @@
       return isAdminUser && currentRole === "admin" && order && order.status === "OTMEN";
     }
 
+    function isPrinterOrder(order) {
+      const hay = `${order.model || ""} ${order.deviceType || ""} ${order.workDone || ""}`.toLowerCase();
+      return hay.includes("printer") || hay.includes("print");
+    }
+
+    function isShubOrder(order) {
+      const hay = `${order.model || ""} ${order.deviceType || ""} ${order.workDone || ""} ${order.address || ""}`.toLowerCase();
+      return hay.includes("shub");
+    }
+
+    function isEliteOrder(order) {
+      const hay = `${order.model || ""} ${order.deviceType || ""} ${order.workDone || ""} ${order.address || ""}`.toLowerCase();
+      return hay.includes("elite");
+    }
+
+    function createSampleOrder(category) {
+      if (!isAdminUser) return;
+      const maxId = orders.reduce((acc, o) => Math.max(acc, Number(o.id) || 0), 100);
+      const nextId = maxId + 1;
+      const nowMs = Date.now();
+      const createdStr = new Date(nowMs).toLocaleString("uz-UZ");
+      const assignedMaster = masters[0]?.name || "Sanjar Neyatullayev";
+
+      const presets = {
+        Printer: {
+          clientName: "Jasur Karimov",
+          phone: "+998 90 311 22 33",
+          phone2: "",
+          model: "HP LaserJet Printer (PRIMER)",
+          address: "Toshkent sh., Yunusobod 4"
+        },
+        Shub: {
+          clientName: "Dilshod Alimov",
+          phone: "+998 91 455 66 77",
+          phone2: "",
+          model: "Samsung muzlatgich — Shub (PRIMER)",
+          address: "Toshkent sh., Sergeli 7"
+        },
+        Elite: {
+          clientName: "Aziza Tursunova",
+          phone: "+998 93 588 99 00",
+          phone2: "+998 99 111 22 33",
+          model: "Artel Elite kir yuvish mashinasi (PRIMER)",
+          address: "Toshkent sh., Mirzo Ulug‘bek 12"
+        }
+      };
+
+      const p = presets[category] || presets.Printer;
+      const sampleOrder = {
+        id: nextId,
+        clientName: p.clientName,
+        phone: p.phone,
+        phone2: p.phone2,
+        model: p.model,
+        address: p.address,
+        masterName: assignedMaster,
+        isBroadcast: false,
+        closedByMaster: "",
+        closedAt: "",
+        status: "Yangi",
+        history: [
+          {
+            label: "PRIMER zayavka yaratildi",
+            note: `${category} namunasi`,
+            by: "Admin",
+            time: createdStr
+          }
+        ],
+        workDone: "",
+        price: 0,
+        photos: {},
+        video: "",
+        createdAtMs: nowMs,
+        createdAt: createdStr
+      };
+
+      orders.unshift(sampleOrder);
+      saveLocal();
+      pushOrderToServer(sampleOrder);
+      renderAll();
+      notify(`${category} PRIMER (#${nextId}) qo‘shildi!`);
+    }
+
+    function openPrintWindow(htmlContent, titleText) {
+      const win = window.open("", "_blank", "width=720,height=900");
+      if (!win) {
+        window.print();
+        return;
+      }
+      win.document.write(`
+        <!DOCTYPE html>
+        <html lang="uz">
+        <head>
+          <meta charset="UTF-8" />
+          <title>${escapeHtml(titleText)}</title>
+          <style>
+            body { font-family: Arial, sans-serif; padding: 20px; color: #0f172a; }
+            h1 { font-size: 18px; margin: 0 0 12px; }
+            .card { border: 1px solid #cbd5e1; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+            .row { margin: 4px 0; font-size: 13px; }
+            .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; background: #e2e8f0; font-weight: bold; font-size: 11px; }
+            @media print { .no-print { display: none; } }
+          </style>
+        </head>
+        <body>
+          <div class="no-print" style="margin-bottom:12px;">
+            <button onclick="window.print()" style="padding:8px 14px;background:#1849B8;color:#fff;border:none;border-radius:8px;cursor:pointer;font-weight:bold;">🖨 Chop etish / PDF</button>
+          </div>
+          ${htmlContent}
+        </body>
+        </html>
+      `);
+      win.document.close();
+      win.focus();
+      setTimeout(() => {
+        try { win.print(); } catch (e) {}
+      }, 250);
+    }
+
+    function printOrder(id, ev) {
+      if (ev) ev.stopPropagation();
+      const o = orders.find(item => item.id === id);
+      if (!o) return;
+      const histHtml = Array.isArray(o.history) && o.history.length
+        ? `<div class="row"><strong>Istorya:</strong> ${o.history.map(h => `${escapeHtml(h.label)} (${escapeHtml(h.time || "")})`).join(" | ")}</div>`
+        : "";
+      const cardHtml = `
+        <h1>Zayavka #${escapeHtml(o.id)} — Chek / Ma'lumotnoma</h1>
+        <div class="card">
+          <div class="row"><strong>Holat:</strong> <span class="badge">${escapeHtml(o.status === "Topshirildi" ? "ISH TUGATILDI" : o.status)}</span></div>
+          <div class="row"><strong>Mijoz:</strong> ${escapeHtml(o.clientName || "")}</div>
+          <div class="row"><strong>Telefon:</strong> ${escapeHtml(formatPhonesDisplay(o))}</div>
+          <div class="row"><strong>Model / brend:</strong> ${escapeHtml(o.model || "")}</div>
+          <div class="row"><strong>Manzil:</strong> ${escapeHtml(o.address || "")}</div>
+          <div class="row"><strong>Usta:</strong> ${escapeHtml(o.masterName || "")}</div>
+          <div class="row"><strong>Bajarilgan ish:</strong> ${escapeHtml(o.workDone || "-")}</div>
+          <div class="row"><strong>Xizmat narxi:</strong> ${Number(o.price || 0).toLocaleString()} so'm</div>
+          ${histHtml}
+        </div>
+      `;
+      openPrintWindow(cardHtml, `Zayavka #${o.id}`);
+    }
+
+    function printFilteredOrders() {
+      const q = document.getElementById("adminSearch")?.value || "";
+      let list = orders.filter(o => {
+        if (currentFilter === "Barchasi") return true;
+        if (currentFilter === "Kechikkan") return isDelayed(o);
+        if (currentFilter === "Printer") return isPrinterOrder(o);
+        if (currentFilter === "Shub") return isShubOrder(o);
+        if (currentFilter === "Elite") return isEliteOrder(o);
+        return o.status === currentFilter;
+      });
+      list = filterByQuery(list, q);
+      if (!list.length) {
+        notify("Chop etish uchun buyurtmalar topilmadi!");
+        return;
+      }
+      const itemsHtml = list.map(o => `
+        <div class="card">
+          <div class="row"><strong>#${escapeHtml(o.id)}</strong> — ${escapeHtml(o.model || "")} <span class="badge">${escapeHtml(o.status)}</span></div>
+          <div class="row"><strong>Mijoz:</strong> ${escapeHtml(o.clientName || "")} | <strong>Tel:</strong> ${escapeHtml(formatPhonesDisplay(o))}</div>
+          <div class="row"><strong>Manzil:</strong> ${escapeHtml(o.address || "")} | <strong>Usta:</strong> ${escapeHtml(o.masterName || "")}</div>
+          <div class="row"><strong>Narx:</strong> ${Number(o.price || 0).toLocaleString()} so'm</div>
+        </div>
+      `).join("");
+      openPrintWindow(`<h1>Buyurtmalar ro‘yxati (${currentFilter}) — ${list.length} ta</h1>${itemsHtml}`, `Buyurtmalar — ${currentFilter}`);
+    }
+
     function getHistoryTagStyle(label) {
-      if (label === "ISH TUGATILDI") return "bg-blue-600 text-white border-blue-700";
-      if (label === "Ish yopildi") return "bg-[#1849B8] text-white border-[#123B9A]";
-      if (label === "ADMIN TEKSHIRUVDA") return "bg-blue-100 text-[#1849B8] border-blue-300";
-      if (label === "Zapchas kutish") return "bg-blue-50 text-[#1849B8] border-blue-200";
-      if (label === "Klent tel ko‘tarmayapdi") return "bg-blue-50 text-[#1849B8] border-blue-200";
+      if (label === "ISH TUGATILDI") return "bg-emerald-600 text-white border-emerald-700";
+      if (label === "Ish yopildi") return "bg-neutral-900 text-white border-neutral-950";
+      if (label === "ADMIN TEKSHIRUVDA") return "bg-amber-100 text-amber-900 border-amber-300";
+      if (label === "Zapchas kutish") return "bg-purple-100 text-purple-800 border-purple-200";
+      if (label === "Klent tel ko‘tarmayapdi") return "bg-orange-100 text-orange-800 border-orange-200";
       if (label === "OTMEN") return "bg-rose-100 text-rose-800 border-rose-200";
-      if (label === "Diagnostika") return "bg-blue-50 text-[#1849B8] border-blue-200";
+      if (label === "Diagnostika") return "bg-cyan-100 text-cyan-800 border-cyan-200";
       return "bg-slate-100 text-slate-700 border-slate-200";
     }
 
@@ -1551,7 +1097,7 @@
       document.getElementById("historyNoteInput").value = "";
       saveLocal();
       updateOrderOnServer(order);
-      buildSixBoxMediaGrid();
+      buildPhotoInputs();
       renderOrderHistoryTimeline(order);
 
       const delayed = isDelayed(order);
@@ -1564,7 +1110,7 @@
       const closedBox = document.getElementById("detailClosedByInfo");
       if (order.status === "Topshirildi") {
         const closerName = order.closedByMaster || order.masterName || "Admin";
-        closedBox.innerHTML = `<div class="text-xs font-semibold text-[#1849B8] bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap"><span class="bg-[#1849B8] text-white px-2 py-0.5 rounded font-bold">ISH TUGATILDI</span> <span>Usta:</span> ${renderMiniMasterPill(closerName)} <span>(${nowStr})</span></div>`;
+        closedBox.innerHTML = `<div class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-300 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap"><span class="bg-emerald-600 text-white px-2 py-0.5 rounded font-bold">ISH TUGATILDI</span> <span>Usta:</span> ${renderMiniMasterPill(closerName)} <span>(${nowStr})</span></div>`;
         closedBox.classList.remove("hidden");
       } else if (order.status === "OTMEN") {
         closedBox.innerHTML = `<div class="text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap">❌ OTMEN qilgan: ${renderMiniMasterPill(actor)} <span>(${nowStr})${isAdminActor ? " • Rasmlar majburiy emas" : ""}</span></div>`;
@@ -1572,43 +1118,10 @@
       }
 
       updateCompleteButtonLabel(order);
-      renderAll();
+      renderAdminOrders();
+      renderMasterOrders();
+      renderHistory();
       notify(`Zayavka #${order.id} istoryasiga "${order.status === "Topshirildi" ? "ISH TUGATILDI" : label}" qo‘shildi!`);
-    }
-
-    function approveOrderFromAdmin(id, ev) {
-      if (ev) ev.stopPropagation();
-      if (!isAdminUser) return;
-      const order = orders.find(o => o.id === id);
-      if (!order) return;
-
-      const closerName = (order.masterName && !order.isBroadcast && order.masterName !== ALL_MASTERS_LABEL)
-        ? order.masterName
-        : (order.closedByMaster || "Admin");
-      const nowStr = new Date().toLocaleString("uz-UZ");
-
-      order.status = "Topshirildi";
-      order.isBroadcast = false;
-      order.masterName = closerName;
-      order.closedByMaster = order.closedByMaster || closerName;
-      order.closedAt = nowStr;
-      if (!order.workDone) {
-        order.workDone = "Admin tomonidan tasdiqlandi";
-      }
-      if (!Array.isArray(order.history)) order.history = [];
-      if (!order.history.some(h => h.label === "ISH TUGATILDI")) {
-        order.history.unshift({
-          label: "ISH TUGATILDI",
-          note: `${order.workDone} (${Number(order.price || 0).toLocaleString()} so'm)`,
-          by: "Admin",
-          time: nowStr
-        });
-      }
-
-      saveLocal();
-      updateOrderOnServer(order);
-      renderAll();
-      forceAlert(`Buyurtma #${order.id} Admin tomonidan tasdiqlandi!`);
     }
 
     function deleteHistoryEntry(index, ev) {
@@ -1643,9 +1156,9 @@
         const isFinished = h.label === "ISH TUGATILDI";
         const isClosedStep = h.label === "Ish yopildi";
         const rowStyle = isFinished
-          ? "p-2.5 rounded-xl bg-blue-50 border border-blue-200 flex items-start justify-between gap-2"
+          ? "p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 flex items-start justify-between gap-2"
           : (isClosedStep
-            ? "p-2.5 rounded-xl bg-blue-50/60 border border-blue-200 flex items-start justify-between gap-2"
+            ? "p-2.5 rounded-xl bg-neutral-100 border border-neutral-300 flex items-start justify-between gap-2"
             : "p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start justify-between gap-2");
         const canDelete = isAdminUser || (!closedPerm && !blocked);
 
@@ -1653,7 +1166,7 @@
           <div class="${rowStyle}">
             <div class="space-y-0.5 min-w-0">
               <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-bold px-2 py-0.5 rounded-md border ${getHistoryTagStyle(h.label)}">${isFinished ? "🔵 " : ""}${escapeHtml(h.label)}</span>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md border ${getHistoryTagStyle(h.label)}">${isFinished ? "🟢 " : ""}${escapeHtml(h.label)}</span>
                 <span class="text-[11px] text-slate-500">• ${escapeHtml(h.by || "")}</span>
               </div>
               ${h.note ? `<div class="text-xs text-slate-800 pt-0.5">${escapeHtml(h.note)}</div>` : ""}
@@ -1700,16 +1213,16 @@
       countLbl.innerText = `${masters.length} ta usta`;
       dir.innerHTML = masters.map((m, idx) => {
         const isBlocked = Boolean(m.blocked);
-        const statusText = isBlocked ? "● Bloklangan" : (m.ready !== false ? "● Tayyor" : "● Band");
-        const statusColor = isBlocked ? "text-red-700" : (m.ready !== false ? "text-[#1849B8]" : "text-amber-600");
         return `
-          <div onclick="openMasterProfileFromAdmin(${idx})" class="w-[185px] p-2.5 rounded-xl ${isBlocked ? "bg-red-50/70 border-red-300" : "bg-slate-50 border-slate-200"} border hover:border-[#1849B8] flex items-center gap-2.5 cursor-pointer shrink-0 transition">
+          <div onclick="openMasterProfileFromAdmin(${idx})" class="min-w-[165px] p-2.5 rounded-xl ${isBlocked ? "bg-red-50/70 border-red-300" : "bg-slate-50 border-slate-200"} border hover:border-[#1849B8] flex items-center gap-2.5 cursor-pointer shrink-0 transition">
             <div onclick="openMasterAvatarByIndex(${idx}, event)" class="w-10 h-10 rounded-full bg-blue-100 text-[#1849B8] text-xs font-bold flex items-center justify-center overflow-hidden border border-slate-300 shrink-0">
               ${renderAvatarInnerHtml(m, m.name)}
             </div>
-            <div class="min-w-0 flex-1">
+            <div class="min-w-0">
               <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(m.name)}</div>
-              <div class="text-[11px] ${statusColor} font-semibold truncate">${statusText}</div>
+              <div class="text-[10px] ${isBlocked ? "text-red-700" : (m.ready !== false ? "text-emerald-600" : "text-amber-600")} font-semibold">
+                ${isBlocked ? "● Bloklangan" : (m.ready !== false ? "● Tayyor" : "● Band")}
+              </div>
             </div>
           </div>
         `;
@@ -1752,7 +1265,7 @@
       if (isAdminUser && blockBtn) {
         if (m.blocked) {
           blockBtn.innerText = `🔓 Blokdan ochish`;
-          blockBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-[#1849B8] text-white transition";
+          blockBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-emerald-600 text-white transition";
         } else {
           blockBtn.innerText = `🚫 Bloklash`;
           blockBtn.className = "py-2.5 px-3 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 transition";
@@ -1812,7 +1325,6 @@
       m.tg = newTg;
       if (isAdminUser && newTgIdVal > 0) m.tgId = newTgIdVal;
       activeProfileMasterName = newName;
-      if (selectedMasterValue === oldName) selectedMasterValue = newName;
 
       if (oldName !== newName) {
         orders.forEach(o => {
@@ -1897,9 +1409,10 @@
             return;
           }
           updateOrderOnServer(order);
-          renderAll();
+          renderAdminOrders();
+          renderHistory();
         }
-        buildSixBoxMediaGrid();
+        buildPhotoInputs();
         notify(`Video (${(file.size / (1024 * 1024)).toFixed(1)} MB) biriktirildi!`);
       };
       reader.readAsDataURL(file);
@@ -1917,9 +1430,10 @@
         delete order.video;
         saveLocal();
         updateOrderOnServer(order);
-        renderAll();
+        renderAdminOrders();
+        renderHistory();
       }
-      buildSixBoxMediaGrid();
+      buildPhotoInputs();
       notify("Video o'chirildi!");
     }
 
@@ -1945,7 +1459,7 @@
           order.video = ev.target.result;
           if (selectedOrderId === orderId) {
             selectedBase64Photos.video = ev.target.result;
-            buildSixBoxMediaGrid();
+            buildPhotoInputs();
           }
           const ok = saveLocal(`Video (${(file.size / (1024 * 1024)).toFixed(1)} MB) brauzer xotirasiga sig'madi.`);
           if (!ok) {
@@ -1953,7 +1467,7 @@
             if (selectedOrderId === orderId) {
               if (prevVideo) selectedBase64Photos.video = prevVideo;
               else delete selectedBase64Photos.video;
-              buildSixBoxMediaGrid();
+              buildPhotoInputs();
             }
             return;
           }
@@ -1971,7 +1485,7 @@
       order.photos[photoKey] = base64;
       if (selectedOrderId === orderId) {
         selectedBase64Photos[photoKey] = base64;
-        buildSixBoxMediaGrid();
+        buildPhotoInputs();
       }
       saveLocal();
       updateOrderOnServer(order);
@@ -1992,13 +1506,13 @@
         delete order.video;
         if (selectedOrderId === orderId) {
           delete selectedBase64Photos.video;
-          buildSixBoxMediaGrid();
+          buildPhotoInputs();
         }
       } else if (order.photos) {
         delete order.photos[photoKey];
         if (selectedOrderId === orderId) {
           delete selectedBase64Photos[photoKey];
-          buildSixBoxMediaGrid();
+          buildPhotoInputs();
         }
       }
       saveLocal();
@@ -2036,14 +1550,14 @@
       const canEdit = isAdminUser && currentRole === "admin" && !locked;
       const exempt = isAdminOtmenExempt(order);
 
-      const itemsHtml = MEDIA_SLOTS.map(f => {
+      const itemsHtml = PHOTO_FIELDS.map(f => {
         if (f.isVideo) {
           const vidUrl = order.video;
           const safeVidName = `zayavka_${order.id}_video.mp4`;
           if (!vidUrl && !canEdit) return "";
           return `
             <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
-              <div class="text-sm font-semibold text-slate-900">🎥 ${f.slotLabel}: ${f.title} <span class="text-[11px] font-normal text-slate-400">(ixtiyoriy, max ${MAX_VIDEO_MB} MB)</span></div>
+              <div class="text-sm font-semibold text-slate-900">🎥 ${f.label} <span class="text-[11px] font-normal text-slate-400">(ixtiyoriy, max ${MAX_VIDEO_MB} MB)</span></div>
               ${vidUrl ? `
                 <video src="${vidUrl}" controls playsinline class="w-full max-h-52 rounded-lg bg-black"></video>
                 <div class="grid ${canEdit ? "grid-cols-3" : "grid-cols-1"} gap-1.5">
@@ -2078,10 +1592,10 @@
         return `
           <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
             ${url ? `
-              <div onclick="openModalPhotoByKey(${order.id}, '${f.key}', '${escapeHtml(`${f.slotLabel}: ${f.title}`)}', event)" class="flex items-center gap-3 cursor-pointer">
-                <img src="${url}" alt="${escapeHtml(`${f.slotLabel}: ${f.title}`)}" class="w-16 h-16 rounded-lg object-cover border shrink-0" />
+              <div onclick="openModalPhotoByKey(${order.id}, '${f.key}', '${escapeHtml(f.label)}', event)" class="flex items-center gap-3 cursor-pointer">
+                <img src="${url}" alt="${escapeHtml(f.label)}" class="w-16 h-16 rounded-lg object-cover border shrink-0" />
                 <div class="min-w-0 flex-1">
-                  <div class="text-sm font-semibold text-slate-900 leading-snug">${f.slotLabel}: ${f.title}${tag}</div>
+                  <div class="text-sm font-semibold text-slate-900 leading-snug">${f.label}${tag}</div>
                   <div class="text-xs text-[#1849B8] font-medium mt-0.5">Kattalashtirish uchun bosing</div>
                 </div>
               </div>
@@ -2100,7 +1614,7 @@
                 <div class="flex items-center gap-3 flex-1 min-w-0">
                   <div class="w-14 h-14 rounded-lg bg-white border border-dashed border-slate-300 flex items-center justify-center text-xl shrink-0">📷</div>
                   <div class="min-w-0">
-                    <div class="text-sm font-semibold text-slate-900 leading-snug">${f.slotLabel}: ${f.title}${tag}</div>
+                    <div class="text-sm font-semibold text-slate-900 leading-snug">${f.label}${tag}</div>
                     <div class="text-xs text-slate-400 mt-0.5">Rasm yuklanmagan</div>
                   </div>
                 </div>
@@ -2131,6 +1645,26 @@
       document.getElementById("modalPhoto").src = url;
       document.getElementById("modalPhotoCaption").innerText = caption || "";
       document.getElementById("imgModal").classList.remove("hidden");
+    }
+
+    function renderMasterSelect() {
+      const sel = document.getElementById("masterSelect");
+      const currentVal = sel.value;
+      sel.innerHTML =
+        `<option value="${ADD_MASTER_OPTION_KEY}">➕ Usta qo‘shish +</option>` +
+        `<option value="">Usta tanlang</option>` +
+        `<option value="${ALL_MASTERS_KEY}">📢 ${ALL_MASTERS_LABEL}</option>` +
+        masters.map(m =>
+          `<option value="${escapeHtml(m.name)}">${escapeHtml(m.name)} (${escapeHtml(m.phone || "TG ID: " + (m.tgId || "-"))}${m.blocked ? " [BLOK]" : ""})</option>`
+        ).join("");
+      sel.value = (currentVal && currentVal !== ADD_MASTER_OPTION_KEY) ? currentVal : "";
+    }
+
+    function handleMasterSelectChange(sel) {
+      if (sel.value === ADD_MASTER_OPTION_KEY) {
+        sel.value = "";
+        openAddMasterModal();
+      }
     }
 
     function openAddMasterModal() {
@@ -2183,8 +1717,9 @@
       activeProfileMasterName = name;
       saveLocal();
       saveMasterToServer(newMaster);
+      renderMasterSelect();
+      document.getElementById("masterSelect").value = name;
       closeAddMasterModal();
-      selectMasterFromSearch(name, name);
       renderAll();
       notify(`"${name}" uchun profil yaratildi!`);
     }
@@ -2201,86 +1736,83 @@
       if (url) downloadPhoto(url, safeName);
     }
 
-    /* 6 ta to'rtburchak katak (1-5 rasm, 6-ixtiyoriy video) */
-    function buildSixBoxMediaGrid() {
-      const grid = document.getElementById("sixBoxMediaGrid");
-      if (!grid) return;
-
+    function buildPhotoInputs() {
+      const box = document.getElementById("photosInputsContainer");
       const order = orders.find(o => o.id === selectedOrderId);
       const exempt = isAdminOtmenExempt(order);
       const locked = isMediaLocked(order);
 
-      grid.innerHTML = MEDIA_SLOTS.map(slot => {
-        const isReq = slot.required && !exempt;
-        const badge = slot.isVideo
-          ? `<span class="text-[10px] font-semibold text-[#1849B8] bg-blue-50 border border-blue-200 px-1.5 py-0.2 rounded-full">Ixtiyoriy</span>`
-          : (isReq
-            ? `<span class="text-[10px] font-semibold text-red-600 bg-red-50 px-1.5 py-0.2 rounded-full">Majburiy</span>`
-            : `<span class="text-[10px] font-semibold text-slate-500 bg-slate-100 px-1.5 py-0.2 rounded-full">Ixtiyoriy</span>`);
-
-        if (slot.isVideo) {
+      box.innerHTML = PHOTO_FIELDS.map(f => {
+        if (f.isVideo) {
           const vidUrl = selectedBase64Photos.video;
           const safeVidName = `zayavka_${selectedOrderId || "order"}_video.mp4`;
-
           if (vidUrl) {
             return `
-              <div class="rect-media-box p-2.5 flex flex-col justify-between space-y-2">
-                <div class="flex items-center justify-between gap-1">
-                  <span class="text-xs font-bold text-slate-900">${slot.slotLabel}</span>
-                  ${badge}
+              <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <div class="text-sm font-semibold text-slate-900">🎥 ${f.label} <span class="text-[11px] font-medium text-slate-400">• Ixtiyoriy (max ${MAX_VIDEO_MB} MB)</span></div>
+                  <span class="text-emerald-600 font-bold text-lg">✓</span>
                 </div>
-                <video src="${vidUrl}" controls playsinline class="w-full h-24 rounded-xl bg-black object-cover"></video>
-                <div class="text-[11px] font-medium text-slate-700 truncate">${slot.title}</div>
-                <div class="flex items-center gap-1">
-                  <button type="button" onclick="downloadDetailPhotoByKey('video', '${safeVidName}', event)" class="flex-1 py-1 rounded-lg bg-[#1849B8] text-white text-[11px] font-semibold text-center">Saqlash</button>
+                <video src="${vidUrl}" controls playsinline class="w-full max-h-56 rounded-xl bg-black"></video>
+                <div class="grid ${locked ? "grid-cols-1" : "grid-cols-3"} gap-1.5 pt-0.5">
+                  <button type="button" onclick="downloadDetailPhotoByKey('video', '${safeVidName}', event)" class="py-1.5 px-2 rounded-lg bg-[#1849B8] text-white text-xs font-semibold text-center">Saqlash</button>
                   ${!locked ? `
-                    <label class="py-1 px-1.5 rounded-lg bg-white border border-blue-200 text-[#1849B8] text-[11px] font-semibold cursor-pointer">
-                      ✎
+                    <label class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold text-center cursor-pointer">
+                      Almashtirish
                       <input type="file" accept="video/*" capture="environment" class="hidden" onchange="onVideoSelect(event)" />
                     </label>
-                    <button type="button" onclick="removeDetailVideo(event)" class="py-1 px-1.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px] font-semibold">✕</button>
+                    <button type="button" onclick="removeDetailVideo(event)" class="py-1.5 px-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold text-center">O'chirish</button>
                   ` : ""}
                 </div>
               </div>
             `;
           }
-
           if (locked) return "";
-
           return `
-            <label class="rect-media-box p-3 min-h-[136px] flex flex-col items-center justify-center text-center gap-1.5 cursor-pointer hover:border-[#1849B8] transition">
+            <label class="block bg-white rounded-2xl p-3 shadow-sm border border-slate-200 cursor-pointer hover:border-[#1849B8]">
               <input type="file" accept="video/*" capture="environment" class="hidden" onchange="onVideoSelect(event)" />
-              <div class="w-full flex items-center justify-between">
-                <span class="text-xs font-bold text-[#1849B8]">${slot.slotLabel}</span>
-                ${badge}
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-xl shrink-0">🎥</div>
+                  <div>
+                    <div class="text-sm font-semibold text-slate-900 leading-snug">${f.label} <span class="text-[11px] font-medium text-slate-400">• Ixtiyoriy</span></div>
+                    <div class="text-xs text-slate-500">Video biriktirilmagan (max ${MAX_VIDEO_MB} MB)</div>
+                  </div>
+                </div>
+                <span class="text-slate-300 text-lg">○</span>
               </div>
-              ${getStickerIcon("video")}
-              <div class="text-xs font-bold text-slate-900 leading-tight">${slot.title}</div>
-              <div class="text-[10px] text-slate-500">Max ${MAX_VIDEO_MB} MB</div>
             </label>
           `;
         }
 
-        const url = selectedBase64Photos[slot.key];
-        const safeName = `zayavka_${selectedOrderId || "order"}_${slot.key}.jpg`;
+        const url = selectedBase64Photos[f.key];
+        const safeName = `zayavka_${selectedOrderId || "order"}_${f.key}.jpg`;
+        const isReq = f.required && !exempt;
+        const badge = isReq
+          ? `<span class="text-[11px] font-medium text-red-600">• Majburiy</span>`
+          : `<span class="text-[11px] font-medium text-slate-400">• Ixtiyoriy</span>`;
 
         if (url) {
           return `
-            <div class="rect-media-box p-2.5 flex flex-col justify-between space-y-2">
-              <div class="flex items-center justify-between gap-1">
-                <span class="text-xs font-bold text-slate-900">${slot.slotLabel}</span>
-                <span class="text-[10px] font-bold bg-[#1849B8] text-white px-1.5 py-0.2 rounded-full">✓</span>
+            <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-200 space-y-2.5">
+              <div onclick="openDetailPhotoByKey('${f.key}', '${escapeHtml(f.label)}', event)" class="flex items-center justify-between gap-3 cursor-pointer">
+                <div class="flex items-center gap-3 min-w-0">
+                  <img src="${url}" class="w-14 h-14 rounded-xl object-cover border shrink-0" />
+                  <div class="min-w-0">
+                    <div class="text-sm font-semibold text-slate-900 leading-snug">${f.label} ${badge}</div>
+                    <div class="text-xs text-emerald-700 font-medium mt-0.5">Rasm biriktirilgan • Kattalashtirish</div>
+                  </div>
+                </div>
+                <span class="text-emerald-600 font-bold text-lg shrink-0">✓</span>
               </div>
-              <img onclick="openDetailPhotoByKey('${slot.key}', '${escapeHtml(`${slot.slotLabel}: ${slot.title}`)}', event)" src="${url}" alt="${escapeHtml(slot.title)}" class="w-full h-24 rounded-xl object-cover border border-blue-100 cursor-pointer" />
-              <div class="text-[11px] font-medium text-slate-700 truncate">${slot.title}</div>
-              <div class="flex items-center gap-1">
-                <button type="button" onclick="downloadDetailPhotoByKey('${slot.key}', '${safeName}', event)" class="flex-1 py-1 rounded-lg bg-[#1849B8] text-white text-[11px] font-semibold text-center">Saqlash</button>
+              <div class="grid ${locked ? "grid-cols-1" : "grid-cols-3"} gap-1.5 pt-0.5">
+                <button type="button" onclick="downloadDetailPhotoByKey('${f.key}', '${safeName}', event)" class="py-1.5 px-2 rounded-lg bg-[#1849B8] text-white text-xs font-semibold text-center">Saqlash</button>
                 ${!locked ? `
-                  <label class="py-1 px-1.5 rounded-lg bg-white border border-blue-200 text-[#1849B8] text-[11px] font-semibold cursor-pointer">
-                    ✎
-                    <input type="file" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelect('${slot.key}', event)" />
+                  <label class="py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold text-center cursor-pointer">
+                    Almashtirish
+                    <input type="file" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelect('${f.key}', event)" />
                   </label>
-                  <button type="button" onclick="removeDetailPhoto('${slot.key}', event)" class="py-1 px-1.5 rounded-lg bg-red-50 border border-red-200 text-red-700 text-[11px] font-semibold">✕</button>
+                  <button type="button" onclick="removeDetailPhoto('${f.key}', event)" class="py-1.5 px-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold text-center">O'chirish</button>
                 ` : ""}
               </div>
             </div>
@@ -2290,15 +1822,18 @@
         if (locked) return "";
 
         return `
-          <label class="rect-media-box p-3 min-h-[136px] flex flex-col items-center justify-center text-center gap-1.5 cursor-pointer hover:border-[#1849B8] transition">
-            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelect('${slot.key}', event)" />
-            <div class="w-full flex items-center justify-between">
-              <span class="text-xs font-bold text-[#1849B8]">${slot.slotLabel}</span>
-              ${badge}
+          <label class="block bg-white rounded-2xl p-3 shadow-sm border border-slate-200 cursor-pointer hover:border-[#1849B8]">
+            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="onPhotoSelect('${f.key}', event)" />
+            <div class="flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-xl shrink-0">📷</div>
+                <div>
+                  <div class="text-sm font-semibold text-slate-900 leading-snug">${f.label} ${badge}</div>
+                  <div class="text-xs text-slate-500">Rasm biriktirilmagan</div>
+                </div>
+              </div>
+              <span class="text-slate-300 text-lg">○</span>
             </div>
-            ${getStickerIcon("photo")}
-            <div class="text-xs font-bold text-slate-900 leading-tight">${slot.title}</div>
-            <div class="text-[10px] text-slate-500">Rasm qo‘yish</div>
           </label>
         `;
       }).join("");
@@ -2319,9 +1854,10 @@
         order.photos[key] = base64;
         saveLocal();
         updateOrderOnServer(order);
-        renderAll();
+        renderAdminOrders();
+        renderHistory();
       }
-      buildSixBoxMediaGrid();
+      buildPhotoInputs();
     }
 
     function removeDetailPhoto(key, ev) {
@@ -2336,9 +1872,10 @@
         delete order.photos[key];
         saveLocal();
         updateOrderOnServer(order);
-        renderAll();
+        renderAdminOrders();
+        renderHistory();
       }
-      buildSixBoxMediaGrid();
+      buildPhotoInputs();
       notify("Rasm o'chirildi!");
     }
 
@@ -2350,25 +1887,10 @@
       const phone2 = document.getElementById("clientPhone2").value.trim();
       const model = document.getElementById("deviceModel").value.trim();
       const address = document.getElementById("clientAddress").value.trim();
-      const problem = document.getElementById("deviceProblem").value.trim();
-
-      const typedMaster = (document.getElementById("masterSearchInput").value || "").trim();
-      let chosenMaster = selectedMasterValue;
-      if (!chosenMaster && typedMaster) {
-        if (typedMaster.toLowerCase().includes("hamma") || typedMaster.toLowerCase().includes("barcha")) {
-          chosenMaster = ALL_MASTERS_KEY;
-        } else {
-          const exactMatch = masters.find(m => m.name.toLowerCase() === typedMaster.toLowerCase());
-          if (exactMatch) chosenMaster = exactMatch.name;
-        }
-      }
+      const selectedMaster = document.getElementById("masterSelect").value;
 
       if (!id || !clientName || !phone || !model || !address) {
         notify("Zayavka ID, Mijoz F.I.O, tel raqam, model va adresni to'ldiring!");
-        return;
-      }
-      if (!chosenMaster) {
-        notify("Iltimos, lupa qidiruv orqali ustani yoki 'Hamma ustaga yuborish' ni tanlang!");
         return;
       }
       if (orders.some(o => o.id === id)) {
@@ -2376,8 +1898,8 @@
         return;
       }
 
-      const isAllMasters = chosenMaster === ALL_MASTERS_KEY;
-      const assignedLabel = isAllMasters ? ALL_MASTERS_LABEL : chosenMaster;
+      const isAllMasters = selectedMaster === ALL_MASTERS_KEY || !selectedMaster;
+      const assignedLabel = isAllMasters ? ALL_MASTERS_LABEL : selectedMaster;
       const nowMs = Date.now();
       const createdStr = new Date(nowMs).toLocaleString("uz-UZ");
 
@@ -2388,7 +1910,6 @@
         phone2,
         model,
         address,
-        problem,
         masterName: assignedLabel,
         isBroadcast: isAllMasters,
         closedByMaster: "",
@@ -2397,7 +1918,7 @@
         history: [
           {
             label: "Yangi zayavka yaratildi",
-            note: [problem ? `Muammo: ${problem}` : "", isAllMasters ? "Barcha ustalarga yuborildi" : `Usta: ${chosenMaster}`].filter(Boolean).join(" • "),
+            note: isAllMasters ? "Barcha ustalarga yuborildi" : `Usta: ${selectedMaster}`,
             by: "Admin",
             time: createdStr
           }
@@ -2411,7 +1932,6 @@
       };
 
       orders.unshift(newOrder);
-      selectedPrintOrderId = id;
       saveLocal();
       pushOrderToServer(newOrder);
 
@@ -2421,10 +1941,8 @@
       document.getElementById("clientPhone2").value = "";
       document.getElementById("deviceModel").value = "";
       document.getElementById("clientAddress").value = "";
-      document.getElementById("deviceProblem").value = "";
-      clearSelectedMaster();
       renderAll();
-      notify(isAllMasters ? `Zayavka #${id} hamma ustaga yuborildi!` : `Zayavka #${id} (${chosenMaster}) ga yuborildi!`);
+      notify(isAllMasters ? `Zayavka #${id} hamma ustaga yuborildi!` : `Zayavka #${id} (${selectedMaster}) ga yuborildi!`);
     }
 
     function acceptOrder(id, ev) {
@@ -2461,27 +1979,27 @@
       if (closedPerm) {
         btn.innerText = "ISH TUGATILDI";
         btn.disabled = !isAdminActor;
-        btn.className = "w-full bg-[#1849B8] text-white font-semibold py-3.5 rounded-xl shadow";
+        btn.className = "no-print w-full bg-emerald-600 text-white font-semibold py-3.5 rounded-xl shadow";
         return;
       }
 
       if (!isAdminActor && isCurrentMasterBlocked()) {
         btn.innerText = "Bloklangan (Yopish mumkin emas)";
         btn.disabled = true;
-        btn.className = "w-full bg-slate-400 text-white font-semibold py-3.5 rounded-xl shadow cursor-not-allowed";
+        btn.className = "no-print w-full bg-slate-400 text-white font-semibold py-3.5 rounded-xl shadow cursor-not-allowed";
         return;
       }
 
       btn.disabled = false;
       if (order.status === "OTMEN" && isAdminOtmenExempt(order)) {
         btn.innerText = "OTMEN ni saqlash";
-        btn.className = "w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition";
+        btn.className = "no-print w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition";
       } else if (isAdminActor) {
         btn.innerText = "ISH TUGATILDI";
-        btn.className = "w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition";
+        btn.className = "no-print w-full bg-emerald-600 active:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl shadow transition";
       } else {
         btn.innerText = "Admin tekshiruviga yuborish";
-        btn.className = "w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition";
+        btn.className = "no-print w-full bg-[#1849B8] active:bg-blue-800 text-white font-semibold py-3.5 rounded-xl shadow transition";
       }
     }
 
@@ -2491,14 +2009,11 @@
 
       openedFromRole = currentRole;
       selectedOrderId = id;
-      isHistoryDrawerOpen = false;
-      syncHistoryDrawerUI();
-
       selectedBase64Photos = {
         ...(order.photos || {}),
         ...(order.video ? { video: order.video } : {})
       };
-      buildSixBoxMediaGrid();
+      buildPhotoInputs();
       renderOrderHistoryTimeline(order);
 
       document.getElementById("detailTitleId").innerText = `Buyurtma #${order.id}`;
@@ -2509,16 +2024,6 @@
       document.getElementById("detailStatusBadge").className = `text-xs font-semibold px-2.5 py-0.5 rounded-md ${badgeClass(order.status, isDelayed(order))}`;
       document.getElementById("detailClientText").innerText = `Mijoz: ${order.clientName}`;
       document.getElementById("detailModelText").innerText = order.model;
-
-      const problemEl = document.getElementById("detailProblemText");
-      if (order.problem) {
-        problemEl.innerText = `⚠️ Mahsulot muammosi: ${order.problem}`;
-        problemEl.classList.remove("hidden");
-      } else {
-        problemEl.innerText = "";
-        problemEl.classList.add("hidden");
-      }
-
       document.getElementById("detailMetaText").innerText = `${order.address} • Tel: ${formatPhonesDisplay(order)}`;
       document.getElementById("detailCallButtons").innerHTML = renderCallButtonsHtml(order);
 
@@ -2532,10 +2037,10 @@
       const closedBox = document.getElementById("detailClosedByInfo");
       if (order.status === "Topshirildi") {
         const closerName = order.closedByMaster || order.masterName || "Admin";
-        closedBox.innerHTML = `<div class="text-xs font-semibold text-[#1849B8] bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap"><span class="bg-[#1849B8] text-white px-2 py-0.5 rounded font-bold">ISH TUGATILDI</span> <span>Usta:</span> ${renderMiniMasterPill(closerName)} ${order.closedAt ? `<span>(${order.closedAt})</span>` : ""}</div>`;
+        closedBox.innerHTML = `<div class="text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-300 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5 flex-wrap"><span class="bg-emerald-600 text-white px-2 py-0.5 rounded font-bold">ISH TUGATILDI</span> <span>Usta:</span> ${renderMiniMasterPill(closerName)} ${order.closedAt ? `<span>(${order.closedAt})</span>` : ""}</div>`;
         closedBox.classList.remove("hidden");
       } else if (order.status === "Admin tekshiruvida") {
-        closedBox.innerHTML = `<div class="text-xs font-semibold text-[#1849B8] bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5">⏳ Admin tekshiruvida — Admin tasdiqlamaguncha yopilmaydi</div>`;
+        closedBox.innerHTML = `<div class="text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-300 rounded-lg px-2.5 py-1.5">⏳ Admin tekshiruvida — Admin tasdiqlamaguncha yopilmaydi</div>`;
         closedBox.classList.remove("hidden");
       } else if (order.status === "OTMEN") {
         const closerName = order.closedByMaster || order.masterName || "Noma'lum";
@@ -2556,7 +2061,6 @@
       updateCompleteButtonLabel(order);
 
       document.getElementById("adminView").classList.add("hidden");
-      document.getElementById("adminBottomNav").classList.add("hidden");
       document.getElementById("masterView").classList.remove("hidden");
       document.getElementById("bottomNav").classList.toggle("hidden", openedFromRole === "admin");
 
@@ -2577,7 +2081,6 @@
         document.getElementById("masterView").classList.add("hidden");
         document.getElementById("bottomNav").classList.add("hidden");
         document.getElementById("adminView").classList.remove("hidden");
-        document.getElementById("adminBottomNav").classList.remove("hidden");
         document.getElementById("headerTitle").innerText = "Admin Panel";
         renderAll();
         return;
@@ -2605,9 +2108,9 @@
 
       const skipPhotos = isAdminOtmenExempt(order);
       if (!skipPhotos) {
-        for (const slot of MEDIA_SLOTS) {
-          if (slot.required && !selectedBase64Photos[slot.key]) {
-            notify(`Iltimos, majburiy "${slot.slotLabel}: ${slot.title}" ni biriktiring!`);
+        for (const f of PHOTO_FIELDS) {
+          if (f.required && !selectedBase64Photos[f.key]) {
+            notify(`Iltimos, majburiy "${f.label}" ni biriktiring!`);
             return;
           }
         }
@@ -2696,9 +2199,17 @@
       document.querySelectorAll(".filter-btn").forEach(b => {
         b.className = "filter-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full whitespace-nowrap";
       });
-      btn.className = status === "Kechikkan"
-        ? "filter-btn bg-red-600 text-white px-3 py-1.5 rounded-full whitespace-nowrap"
-        : "filter-btn bg-[#1849B8] text-white px-3 py-1.5 rounded-full whitespace-nowrap";
+      if (status === "Kechikkan") {
+        btn.className = "filter-btn bg-red-600 text-white px-3 py-1.5 rounded-full whitespace-nowrap";
+      } else if (status === "Printer") {
+        btn.className = "filter-btn bg-indigo-700 text-white px-3 py-1.5 rounded-full whitespace-nowrap";
+      } else if (status === "Shub") {
+        btn.className = "filter-btn bg-sky-700 text-white px-3 py-1.5 rounded-full whitespace-nowrap";
+      } else if (status === "Elite") {
+        btn.className = "filter-btn bg-amber-600 text-white px-3 py-1.5 rounded-full whitespace-nowrap";
+      } else {
+        btn.className = "filter-btn bg-[#1849B8] text-white px-3 py-1.5 rounded-full whitespace-nowrap";
+      }
       renderAdminOrders();
     }
 
@@ -2724,7 +2235,6 @@
         (o.phone2 || "").toLowerCase().includes(clean) ||
         (o.model || "").toLowerCase().includes(clean) ||
         (o.address || "").toLowerCase().includes(clean) ||
-        (o.problem || "").toLowerCase().includes(clean) ||
         (o.masterName || "").toLowerCase().includes(clean) ||
         (o.closedByMaster || "").toLowerCase().includes(clean) ||
         (o.status || "").toLowerCase().includes(clean)
@@ -2733,85 +2243,14 @@
 
     function badgeClass(status, delayed) {
       if (delayed) return "bg-red-600 text-white";
-      if (status === "Yangi") return "bg-blue-100 text-[#1849B8]";
-      if (status === "Ishda") return "bg-blue-100 text-[#1849B8]";
-      if (status === "Admin tekshiruvida") return "bg-blue-200 text-[#123B9A]";
-      if (status === "Zapchas kutish") return "bg-blue-50 text-[#1849B8]";
-      if (status === "Klent tel ko‘tarmayapdi") return "bg-blue-50 text-[#1849B8]";
-      if (status === "Diagnostika") return "bg-blue-50 text-[#1849B8]";
+      if (status === "Yangi") return "bg-blue-100 text-blue-800";
+      if (status === "Ishda") return "bg-amber-100 text-amber-800";
+      if (status === "Admin tekshiruvida") return "bg-amber-200 text-amber-950";
+      if (status === "Zapchas kutish") return "bg-purple-100 text-purple-800";
+      if (status === "Klent tel ko‘tarmayapdi") return "bg-orange-100 text-orange-800";
+      if (status === "Diagnostika") return "bg-cyan-100 text-cyan-800";
       if (status === "OTMEN") return "bg-rose-100 text-rose-800";
-      return "bg-[#1849B8] text-white";
-    }
-
-    function renderAdminOrderCardHtml(o, opts = {}) {
-      const delayed = isDelayed(o);
-      const photoCount = Object.values(o.photos || {}).filter(Boolean).length;
-      const hasVideo = Boolean(o.video);
-      const cardStyle = delayed
-        ? "p-3.5 rounded-xl bg-red-50 border-2 border-red-400 space-y-2 cursor-pointer hover:bg-red-100/60 transition"
-        : "p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 cursor-pointer hover:border-[#1849B8] transition";
-
-      const closerName = o.closedByMaster || o.masterName || "";
-      const lastHist = Array.isArray(o.history) && o.history.length ? o.history[0] : null;
-      const isBroadcast = o.isBroadcast || o.masterName === ALL_MASTERS_LABEL;
-      const statusLabel = o.status === "Topshirildi" ? "ISH TUGATILDI" : (delayed ? "Kechikkan" : o.status);
-
-      return `
-        <div onclick="openOrderDetail(${o.id})" class="${cardStyle}">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold ${delayed ? "text-red-700" : "text-slate-900"}">#${o.id}</span>
-                <span class="font-semibold text-slate-800">${escapeHtml(o.model)}</span>
-                <span class="text-xs px-2 py-0.5 rounded-md font-semibold ${badgeClass(o.status, delayed)}">${escapeHtml(statusLabel)}</span>
-              </div>
-              <div class="text-xs font-medium text-slate-700 mt-1">👤 ${escapeHtml(o.clientName || "Noma'lum")} • 📞 ${escapeHtml(formatPhonesDisplay(o))}</div>
-              ${o.problem ? `<div class="text-xs font-medium text-[#1849B8] mt-1">⚠️ Muammo: ${escapeHtml(o.problem)}</div>` : ""}
-              <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 flex-wrap">
-                <span>📍 ${escapeHtml(o.address)} •</span>
-                ${isBroadcast
-                  ? `<span class="text-[#1849B8] font-semibold">📢 ${ALL_MASTERS_LABEL}</span>`
-                  : renderMiniMasterPill(o.masterName || "", "🛠")
-                }
-              </div>
-              ${lastHist ? `
-                <div class="text-[11px] text-slate-600 mt-1">
-                  📋 Istorya: <span class="font-bold ${lastHist.label === "ISH TUGATILDI" ? "text-[#1849B8]" : (lastHist.label === "Ish yopildi" ? "text-neutral-900" : "")}">${escapeHtml(lastHist.label)}</span>${lastHist.note ? ` — ${escapeHtml(lastHist.note)}` : ""} <span class="text-slate-400">(${escapeHtml(lastHist.time)})</span>
-                </div>
-              ` : ""}
-              ${o.status === "Topshirildi" ? `
-                <div class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#1849B8] px-2.5 py-0.5 rounded-md mt-1">
-                  <span>ADMIN TASDIQLAGAN</span>
-                  ${closerName ? `<span class="font-normal text-blue-100">• ${escapeHtml(closerName)}</span>` : ""}
-                </div>
-              ` : ""}
-              ${o.status === "Admin tekshiruvida" ? `
-                <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1849B8] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md mt-1">
-                  ⏳ Admin tekshiruvini kutmoqda
-                </div>
-              ` : ""}
-              ${o.status === "OTMEN" && closerName ? `
-                <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md mt-1">
-                  ❌ OTMEN: ${renderMiniMasterPill(closerName)}
-                </div>
-              ` : ""}
-            </div>
-            <div class="text-sm font-bold text-slate-900 whitespace-nowrap">${Number(o.price || 0).toLocaleString()} so'm</div>
-          </div>
-          ${o.workDone ? `<div class="text-xs text-slate-700 bg-white p-2 rounded-lg border border-slate-100">${escapeHtml(o.workDone)}</div>` : ""}
-          <div class="flex items-center gap-2 pt-1 flex-wrap">
-            <button type="button" onclick="openOrderPhotosModal(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-[#1849B8] text-white text-xs font-semibold">
-              🖼 Rasmlar (${photoCount}/5)${hasVideo ? " + 🎥" : ""}
-            </button>
-            ${opts.showApproveBtn ? `
-              <button type="button" onclick="approveOrderFromAdmin(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-[#1849B8] hover:bg-blue-700 text-white text-xs font-semibold">
-                ✅ Tasdiqlash
-              </button>
-            ` : ""}
-            ${renderCallButtonsHtml(o)}
-          </div>
-        </div>
-      `;
+      return "bg-emerald-600 text-white";
     }
 
     function renderAdminOrders() {
@@ -2821,6 +2260,9 @@
       let list = orders.filter(o => {
         if (currentFilter === "Barchasi") return true;
         if (currentFilter === "Kechikkan") return isDelayed(o);
+        if (currentFilter === "Printer") return isPrinterOrder(o);
+        if (currentFilter === "Shub") return isShubOrder(o);
+        if (currentFilter === "Elite") return isEliteOrder(o);
         return o.status === currentFilter;
       });
       list = filterByQuery(list, q);
@@ -2829,87 +2271,82 @@
       const container = document.getElementById("adminOrdersList");
       if (!list.length) {
         container.innerHTML = `<div class="text-center text-sm text-slate-400 py-6">Buyurtma topilmadi</div>`;
-      } else {
-        container.innerHTML = list.map(o => renderAdminOrderCardHtml(o)).join("");
+        return;
       }
 
-      const pendingList = orders.filter(o => o.status === "Admin tekshiruvida");
-      const approvedList = orders.filter(o => o.status === "Topshirildi");
+      container.innerHTML = list.map(o => {
+        const delayed = isDelayed(o);
+        const photoCount = Object.values(o.photos || {}).filter(Boolean).length;
+        const hasVideo = Boolean(o.video);
+        const cardStyle = delayed
+          ? "print-card p-3.5 rounded-xl bg-red-50 border-2 border-red-400 space-y-2 cursor-pointer hover:bg-red-100/60 transition"
+          : "print-card p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 cursor-pointer hover:border-[#1849B8] transition";
 
-      document.getElementById("pendingReviewCount").innerText = `${pendingList.length} ta`;
-      document.getElementById("approvedOrdersCount").innerText = `${approvedList.length} ta`;
-      document.getElementById("sec3Subtitle").innerText = `${pendingList.length} tekshiruvda • ${approvedList.length} tasdiqlangan`;
+        const closerName = o.closedByMaster || o.masterName || "";
+        const lastHist = Array.isArray(o.history) && o.history.length ? o.history[0] : null;
+        const isBroadcast = o.isBroadcast || o.masterName === ALL_MASTERS_LABEL;
+        const statusLabel = o.status === "Topshirildi" ? "ISH TUGATILDI" : (delayed ? "Kechikkan" : o.status);
 
-      const pendingBox = document.getElementById("adminPendingReviewList");
-      pendingBox.innerHTML = pendingList.length
-        ? pendingList.map(o => renderAdminOrderCardHtml(o, { showApproveBtn: true })).join("")
-        : `<div class="text-center text-xs text-slate-400 py-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">Admin tekshiruvida zayavka yo‘q</div>`;
-
-      const approvedBox = document.getElementById("adminApprovedOrdersList");
-      approvedBox.innerHTML = approvedList.length
-        ? approvedList.map(o => renderAdminOrderCardHtml(o)).join("")
-        : `<div class="text-center text-xs text-slate-400 py-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">Hali Admin tasdiqlagan zayavka yo‘q</div>`;
-    }
-
-    function openSearchedMasterProfile(masterName) {
-      const target = masters.find(m => m.name === masterName);
-      if (!target) return;
-      if (isAdminUser) {
-        activeProfileMasterName = target.name;
-      }
-      switchMasterTab("profile");
-      renderProfileAndSettings();
+        return `
+          <div onclick="openOrderDetail(${o.id})" class="${cardStyle}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-bold ${delayed ? "text-red-700" : "text-slate-900"}">#${o.id}</span>
+                  <span class="font-semibold text-slate-800">${escapeHtml(o.model)}</span>
+                  <span class="text-xs px-2 py-0.5 rounded-md font-semibold ${badgeClass(o.status, delayed)}">${escapeHtml(statusLabel)}</span>
+                </div>
+                <div class="text-xs font-medium text-slate-700 mt-1">👤 ${escapeHtml(o.clientName || "Noma'lum")} • 📞 ${escapeHtml(formatPhonesDisplay(o))}</div>
+                <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 flex-wrap">
+                  <span>📍 ${escapeHtml(o.address)} •</span>
+                  ${isBroadcast
+                    ? `<span class="text-[#1849B8] font-semibold">📢 ${ALL_MASTERS_LABEL}</span>`
+                    : renderMiniMasterPill(o.masterName || "", "🛠")
+                  }
+                </div>
+                ${lastHist ? `
+                  <div class="text-[11px] text-slate-600 mt-1">
+                    📋 Istorya: <span class="font-bold ${lastHist.label === "ISH TUGATILDI" ? "text-emerald-700" : (lastHist.label === "Ish yopildi" ? "text-neutral-900" : "")}">${escapeHtml(lastHist.label)}</span>${lastHist.note ? ` — ${escapeHtml(lastHist.note)}` : ""} <span class="text-slate-400">(${escapeHtml(lastHist.time)})</span>
+                  </div>
+                ` : ""}
+                ${o.status === "Topshirildi" ? `
+                  <div class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-600 px-2.5 py-0.5 rounded-md mt-1">
+                    <span>ISH TUGATILDI</span>
+                    ${closerName ? `<span class="font-normal text-emerald-100">• ${escapeHtml(closerName)}</span>` : ""}
+                  </div>
+                ` : ""}
+                ${o.status === "Admin tekshiruvida" ? `
+                  <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-900 bg-amber-50 border border-amber-300 px-2 py-0.5 rounded-md mt-1">
+                    ⏳ Admin tekshiruvini kutmoqda (bosib tasdiqlang)
+                  </div>
+                ` : ""}
+                ${o.status === "OTMEN" && closerName ? `
+                  <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md mt-1">
+                    ❌ OTMEN: ${renderMiniMasterPill(closerName)}
+                  </div>
+                ` : ""}
+              </div>
+              <div class="text-sm font-bold text-slate-900 whitespace-nowrap">${Number(o.price || 0).toLocaleString()} so'm</div>
+            </div>
+            ${o.workDone ? `<div class="text-xs text-slate-700 bg-white p-2 rounded-lg border border-slate-100">${escapeHtml(o.workDone)}</div>` : ""}
+            <div class="flex items-center gap-2 pt-1 flex-wrap no-print">
+              <button type="button" onclick="openOrderPhotosModal(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-[#1849B8] text-white text-xs font-semibold">
+                🖼 Rasmlar (${photoCount}/6)${hasVideo ? " + 🎥" : ""}
+              </button>
+              <button type="button" onclick="printOrder(${o.id}, event)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-semibold">
+                🖨 Chop etish
+              </button>
+              ${renderCallButtonsHtml(o)}
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function renderMasterOrders() {
       const q = document.getElementById("masterSearch").value;
-      const cleanQ = q.replace("#", "").trim().toLowerCase();
-      const hasQuery = Boolean(cleanQ);
+      const hasQuery = Boolean(q.replace("#", "").trim());
       document.getElementById("clearMasterSearch").classList.toggle("hidden", !q);
-
-      const mastersBox = document.getElementById("masterSearchResults");
-      if (hasQuery && mastersBox) {
-        const matchedMasters = masters.filter(m =>
-          (m.name || "").toLowerCase().includes(cleanQ) ||
-          (m.phone || "").toLowerCase().includes(cleanQ) ||
-          (m.spec || "").toLowerCase().includes(cleanQ) ||
-          (m.tg || "").toLowerCase().includes(cleanQ)
-        );
-
-        if (matchedMasters.length) {
-          mastersBox.classList.remove("hidden");
-          mastersBox.innerHTML = matchedMasters.map(m => {
-            const isBlocked = Boolean(m.blocked);
-            const statusText = isBlocked ? "Bloklangan" : (m.ready !== false ? "Ishga tayyor" : "Band");
-            const statusCls = isBlocked ? "bg-red-100 text-red-700" : (m.ready !== false ? "bg-blue-50 text-[#1849B8]" : "bg-amber-50 text-amber-700");
-            const telHref = cleanTelHref(m.phone);
-            return `
-              <div onclick="openSearchedMasterProfile('${escapeHtml(m.name).replace(/'/g, "&#39;")}')" class="master-card-blue rounded-2xl p-3.5 border-blue-200 flex items-center justify-between gap-3 cursor-pointer hover:border-[#1849B8] transition">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-11 h-11 rounded-full bg-blue-100 text-[#1849B8] text-xs font-bold flex items-center justify-center overflow-hidden border border-slate-200 shrink-0">
-                    ${renderAvatarInnerHtml(m, m.name)}
-                  </div>
-                  <div class="min-w-0">
-                    <div class="text-sm font-bold text-slate-900 truncate">🛠 ${escapeHtml(m.name)}</div>
-                    <div class="text-xs text-slate-500 truncate">${escapeHtml(m.phone || "")}${m.spec ? ` • ${escapeHtml(m.spec)}` : ""}</div>
-                  </div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  ${telHref ? `<a href="tel:${telHref}" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1849B8] text-xs font-semibold">📞</a>` : ""}
-                  <span class="text-[11px] font-semibold px-2 py-1 rounded-full ${statusCls}">${statusText}</span>
-                </div>
-              </div>
-            `;
-          }).join("");
-        } else {
-          mastersBox.classList.add("hidden");
-          mastersBox.innerHTML = "";
-        }
-      } else if (mastersBox) {
-        mastersBox.classList.add("hidden");
-        mastersBox.innerHTML = "";
-      }
-
       const currentMasterName = getCurrentProfileMaster().name;
       const blocked = isCurrentMasterBlocked();
       document.getElementById("masterBlockedBanner").classList.toggle("hidden", !blocked);
@@ -2926,7 +2363,7 @@
       const container = document.getElementById("masterOrdersList");
 
       if (!active.length) {
-        container.innerHTML = `<div class="master-card-blue rounded-2xl p-6 text-center text-sm text-slate-400">${hasQuery ? "Mos zayavka topilmadi" : "Sizga biriktirilgan faol buyurtma yo'q"}</div>`;
+        container.innerHTML = `<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-400">${hasQuery ? "Qidiruv bo‘yicha zayavka topilmadi" : "Sizga biriktirilgan faol buyurtma yo'q"}</div>`;
         return;
       }
 
@@ -2935,8 +2372,8 @@
         const isBroadcast = o.isBroadcast || o.masterName === ALL_MASTERS_LABEL;
         const isAssignedToMe = isBroadcast || o.masterName === currentMasterName;
         const cardClass = delayed
-          ? "bg-red-50 rounded-2xl p-4 shadow-sm border-2 border-red-400 space-y-2.5 cursor-pointer"
-          : "master-card-blue rounded-2xl p-4 space-y-2.5 cursor-pointer hover:border-[#1849B8] transition";
+          ? "print-card bg-red-50 rounded-2xl p-4 shadow-sm border-2 border-red-400 space-y-2.5 cursor-pointer"
+          : "print-card bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5 cursor-pointer";
         const lastHist = Array.isArray(o.history) && o.history.length ? o.history[0] : null;
         const statusLabel = o.status === "Topshirildi" ? "ISH TUGATILDI" : (delayed ? "Kechikkan" : o.status);
 
@@ -2945,7 +2382,7 @@
             <div class="flex items-center justify-between gap-2">
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-base font-bold ${delayed ? "text-red-700" : "text-slate-900"}">Buyurtma #${o.id}</span>
+                  <span class="text-base font-bold ${delayed ? "text-red-700" : ""}">Buyurtma #${o.id}</span>
                   ${isBroadcast ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-[#1849B8] border border-blue-200">📢 Umumiy zayavka</span>` : ""}
                 </div>
                 <div class="text-sm font-semibold text-slate-800">${escapeHtml(o.clientName || "")}</div>
@@ -2953,24 +2390,26 @@
               </div>
               <span class="text-xs px-2.5 py-1 rounded-md font-semibold text-right ${badgeClass(o.status, delayed)}">${escapeHtml(statusLabel)}</span>
             </div>
-            ${o.problem ? `<div class="text-xs font-medium text-[#1849B8] bg-blue-50/70 border border-blue-100 rounded-lg px-2.5 py-1">⚠️ Muammo: ${escapeHtml(o.problem)}</div>` : ""}
             <div class="text-xs text-slate-600">Manzil: ${escapeHtml(o.address)}</div>
             <div class="text-xs text-slate-600">Tel: ${escapeHtml(formatPhonesDisplay(o))}</div>
             ${!isBroadcast && o.masterName ? `<div class="text-xs text-slate-600 flex items-center gap-1.5"><span>Usta:</span> ${renderMiniMasterPill(o.masterName)}</div>` : ""}
             ${lastHist ? `
-              <div class="text-xs text-slate-700 bg-blue-50/50 border border-blue-100 rounded-lg px-2.5 py-1.5">
-                📋 Oxirgi istorya: <span class="font-semibold text-[#1849B8]">${escapeHtml(lastHist.label)}</span>${lastHist.note ? ` (${escapeHtml(lastHist.note)})` : ""}
+              <div class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+                📋 Oxirgi istorya: <span class="font-semibold">${escapeHtml(lastHist.label)}</span>${lastHist.note ? ` (${escapeHtml(lastHist.note)})` : ""}
               </div>
             ` : ""}
-            <div class="flex items-center gap-2 pt-0.5 flex-wrap">
+            <div class="flex items-center gap-2 pt-0.5 flex-wrap no-print">
               ${renderCallButtonsHtml(o)}
+              <button type="button" onclick="printOrder(${o.id}, event)" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-semibold">
+                🖨 Chop etish
+              </button>
             </div>
             ${!isAssignedToMe
               ? `<div class="text-xs text-slate-500 font-medium">Boshqa ustaga biriktirilgan • Ko‘rish uchun bosing →</div>`
               : (blocked
                 ? `<div class="text-xs text-red-700 font-semibold">🚫 Profil bloklangan — amal bajarib bo‘lmaydi</div>`
                 : (o.status === "Yangi"
-                  ? `<button onclick="acceptOrder(${o.id}, event)" class="w-full ${delayed ? "bg-red-600" : "bg-[#1849B8]"} text-white font-semibold py-2.5 rounded-xl text-sm">Qabul qilish</button>`
+                  ? `<button onclick="acceptOrder(${o.id}, event)" class="no-print w-full ${delayed ? "bg-red-600" : "bg-[#1849B8]"} text-white font-semibold py-2.5 rounded-xl text-sm">Qabul qilish</button>`
                   : `<div class="text-xs ${delayed ? "text-red-700" : "text-[#1849B8]"} font-semibold">Davom ettirish (istorya, rasmlar va video) →</div>`))
             }
           </div>
@@ -2999,29 +2438,26 @@
         const isOtmen = o.status === "OTMEN";
         const statusText = isOtmen ? "OTMEN" : "ISH TUGATILDI";
         return `
-          <div onclick="openOrderDetail(${o.id})" class="master-card-blue rounded-2xl p-4 space-y-1.5 cursor-pointer hover:border-[#1849B8]">
+          <div onclick="openOrderDetail(${o.id})" class="print-card bg-white rounded-2xl p-4 shadow-sm space-y-1.5 cursor-pointer hover:border-[#1849B8] border border-transparent">
             <div class="flex justify-between text-xs text-slate-400">
               <span>#${o.id} • ${escapeHtml(o.createdAt)}</span>
-              <span class="${isOtmen ? "text-rose-700 bg-rose-50" : "text-white bg-[#1849B8]"} px-2 py-0.5 rounded font-bold">${statusText}</span>
+              <span class="${isOtmen ? "text-rose-700 bg-rose-50" : "text-white bg-emerald-600"} px-2 py-0.5 rounded font-bold">${statusText}</span>
             </div>
             <div class="font-bold text-slate-900">${escapeHtml(o.model)}</div>
-            ${o.problem ? `<div class="text-xs font-medium text-[#1849B8]">⚠️ Muammo: ${escapeHtml(o.problem)}</div>` : ""}
             <div class="text-xs text-slate-600">👤 ${escapeHtml(o.clientName || "")} • 📍 ${escapeHtml(o.address)} • 📞 ${escapeHtml(formatPhonesDisplay(o))}</div>
-            ${closerName ? `<div class="text-xs font-semibold ${isOtmen ? "text-rose-700" : "text-[#1849B8]"} flex items-center gap-1.5 flex-wrap"><span>${isOtmen ? "❌ OTMEN qilgan:" : "🔵 ISH TUGATILDI:"}</span> ${renderMiniMasterPill(closerName)}</div>` : ""}
+            ${closerName ? `<div class="text-xs font-semibold ${isOtmen ? "text-rose-700" : "text-emerald-700"} flex items-center gap-1.5 flex-wrap"><span>${isOtmen ? "❌ OTMEN qilgan:" : "🟢 ISH TUGATILDI:"}</span> ${renderMiniMasterPill(closerName)}</div>` : ""}
             ${o.workDone ? `<div class="text-xs text-slate-700 pt-1">${escapeHtml(o.workDone)}</div>` : ""}
             <div class="flex items-center justify-between pt-1">
-              <button type="button" onclick="openOrderPhotosModal(${o.id}, event)" class="text-xs font-semibold text-[#1849B8]">🖼 Rasmlar (${photoCount}/5)${hasVideo ? " + 🎥" : ""}</button>
+              <button type="button" onclick="openOrderPhotosModal(${o.id}, event)" class="no-print text-xs font-semibold text-[#1849B8]">🖼 Rasmlar (${photoCount}/6)${hasVideo ? " + 🎥" : ""}</button>
               <span class="text-sm font-bold text-[#1849B8]">${Number(o.price || 0).toLocaleString()} so'm</span>
             </div>
           </div>
         `;
-      }).join("") : `<div class="master-card-blue rounded-2xl p-6 text-center text-sm text-slate-400">Sizda hali yakunlangan buyurtmalar yo'q</div>`;
+      }).join("") : `<div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-400">Sizda hali yakunlangan buyurtmalar yo'q</div>`;
     }
 
     function renderAll() {
-      syncAdminSectionsUI();
-      syncSelectedMasterUI();
-      renderAdminPrintOrderResults();
+      renderMasterSelect();
       renderAdminMastersDirectory();
       renderAdminOrders();
       renderMasterOrders();
@@ -3040,8 +2476,8 @@
       ["orders", "history", "profile"].forEach(t => {
         const el = document.getElementById(`nav-${t}`);
         el.className = t === tab
-          ? "dock-sticker-pill is-active flex-1 flex flex-col items-center py-1 px-1 text-white"
-          : "dock-sticker-pill flex-1 flex flex-col items-center py-1 px-1 text-white/85 hover:text-white";
+          ? "flex flex-col items-center font-semibold opacity-100"
+          : "flex flex-col items-center opacity-75";
       });
 
       const titles = { orders: "Buyurtmalar", history: "Tarix", profile: "Profil" };
@@ -3058,7 +2494,6 @@
         currentRole = "master";
         switchBtn.classList.add("hidden");
         document.getElementById("adminView").classList.add("hidden");
-        document.getElementById("adminBottomNav").classList.add("hidden");
         document.getElementById("masterView").classList.remove("hidden");
         document.getElementById("bottomNav").classList.remove("hidden");
         document.getElementById("backBtn").classList.add("hidden");
@@ -3070,7 +2505,6 @@
       switchBtn.classList.remove("hidden");
       const isAdmin = currentRole === "admin";
       document.getElementById("adminView").classList.toggle("hidden", !isAdmin);
-      document.getElementById("adminBottomNav").classList.toggle("hidden", !isAdmin);
       document.getElementById("masterView").classList.toggle("hidden", isAdmin);
       document.getElementById("bottomNav").classList.toggle("hidden", isAdmin);
       document.getElementById("backBtn").classList.add("hidden");
@@ -3104,11 +2538,11 @@
       }
 
       lbl.innerText = ready ? "Ishga tayyor" : "Band";
-      lbl.className = ready ? "font-semibold text-[#1849B8]" : "font-semibold text-amber-700";
+      lbl.className = ready ? "font-semibold text-emerald-700" : "font-semibold text-amber-700";
       if (bannerBadge) {
         bannerBadge.innerText = ready ? "Ishga tayyor" : "Band";
         bannerBadge.className = ready
-          ? "text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#1849B8] border border-blue-200 shrink-0"
+          ? "text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 shrink-0"
           : "text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 shrink-0";
       }
     }
