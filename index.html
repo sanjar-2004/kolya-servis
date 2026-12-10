@@ -60,6 +60,19 @@
       background: linear-gradient(180deg, #F8FAFF 0%, #EEF4FF 100%);
     }
 
+    .akt-blank-sheet {
+      background: #ffffff;
+      color: #000000;
+      font-family: Arial, sans-serif;
+      font-size: 11px;
+      line-height: 1.42;
+      white-space: pre-wrap;
+      word-break: break-word;
+      padding: 12px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+    }
+
     @media print {
       body {
         background: #ffffff !important;
@@ -92,6 +105,14 @@
         font-size: 12px;
         line-height: 1.35;
         overflow-wrap: anywhere;
+      }
+
+      #printReceiptArea .akt-blank-sheet {
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        font-size: 10px !important;
+        line-height: 1.35 !important;
       }
 
       @page {
@@ -130,6 +151,41 @@
         <div>
           <h2 class="text-base font-bold text-slate-900">Yangi buyurtma &amp; Usta tanlash</h2>
           <p class="text-xs text-slate-500">Zayavka ochish va ustani biriktirish</p>
+        </div>
+      </div>
+
+      <!-- ZAYAVKA ID USTIGA QO'SHILGAN ELITE AKT, PREMIER AKT VA ID QIDIRIB PECHAT -->
+      <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-2.5 space-y-2">
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" onclick="printAktByKey('ELITE')" class="w-full py-2 px-2.5 rounded-xl bg-[#1849B8] hover:bg-blue-800 active:scale-95 text-white text-xs font-bold shadow-sm transition">
+            🖨 ELITE AKT
+          </button>
+          <button type="button" onclick="printAktByKey('PREMIER')" class="w-full py-2 px-2.5 rounded-xl bg-white hover:bg-blue-50 active:scale-95 text-[#1849B8] border border-blue-300 text-xs font-bold shadow-sm transition">
+            🖨 PREMIER AKT
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <input
+            id="quickIdPrintInput"
+            type="text"
+            inputmode="numeric"
+            oninput="syncQuickIdPrintMatch()"
+            placeholder="ID qidrib pechat (masalan: 109)..."
+            class="flex-1 min-w-0 bg-white border border-slate-300 rounded-xl px-2.5 py-1.5 text-xs focus:outline-none focus:border-[#1849B8]"
+          />
+          <select id="quickIdPrintFormat" class="bg-white border border-slate-300 rounded-xl px-2 py-1.5 text-xs font-semibold text-slate-800 focus:outline-none focus:border-[#1849B8] shrink-0">
+            <option value="80mm">80mm</option>
+            <option value="58mm">58mm</option>
+            <option value="A4">A4</option>
+          </select>
+          <button type="button" onclick="printOrderByIdSearch()" class="py-1.5 px-3 rounded-xl bg-[#1849B8] hover:bg-blue-800 active:scale-95 text-white text-xs font-bold shrink-0 transition">
+            Pechat
+          </button>
+        </div>
+
+        <div id="quickIdPrintStatus" class="text-[11px] text-slate-600 px-0.5 truncate">
+          ID kiritsangiz zayavka topiladi va pechat qilinadi
         </div>
       </div>
 
@@ -445,7 +501,6 @@
           <span class="text-[11px] font-semibold bg-blue-50 text-[#1849B8] border border-blue-200 px-2 py-0.5 rounded-full">6 katak</span>
         </div>
 
-        <!-- Rasm qo'yadigan joy ustida: Istorya tanlang -->
         <div id="historyActionControls" class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-3 space-y-2">
           <div class="flex items-center justify-between gap-2">
             <span class="text-xs font-bold text-[#1849B8]">📌 Istorya tanlang</span>
@@ -478,7 +533,6 @@
           </div>
         </div>
 
-        <!-- 6 ta to'rtburchak katak: 1-5 rasm, 6-ixtiyoriy video -->
         <div id="sixBoxMediaGrid" class="grid grid-cols-2 gap-2.5"></div>
       </div>
 
@@ -499,7 +553,7 @@
         </button>
       </div>
 
-      <!-- ZAYAVKA TARIXI (PASTDA, BOSGANDA OCHILIB-YOPILADI) -->
+      <!-- ZAYAVKA TARIXI -->
       <div class="master-card-blue rounded-2xl overflow-hidden">
         <button
           type="button"
@@ -773,7 +827,170 @@
     const ALL_MASTERS_LABEL = "Hamma ustaga yuborish";
     const REMOVED_MASTERS = ["javohir karimov", "sardorbek rustamov"];
 
-    /* 6 ta to'rtburchak katak: 1-5 rasm, 6-katakda ixtiyoriy video */
+    // 2 ta AKT blankasi — matn o'zgarmasdan saqlangan
+    const AKT_TEMPLATES = {
+      PREMIER: `PREMIER
+SERVIS MARKAZI
+
+АКТ № ______
+ID заявка: ______________________________
+Дата приёма: ______________________________\tДата выдачи: _________________________________
+ФИО клиента: _____________________________\tДата продаж: _________________________________
+Номер телефона: ___________________________\tТип гарантия: ________________________________
+Адрес клиента: ____________________________\tС/Н: ________________________________________
+Модель продукт: __________________________\tВыполненный ремонт: _________________________
+Проблема: ________________________________\tВид ремонта: ________________________________
+Примечание:  _____________________________________________________________________________
+Стоимость услуги:____________________________
+Стоимость запчасти: __________________________
+Адрес КМ:  __________________________________
+Подпись клиента: ______________
+Исполнитель ФИО: ________________________\t\t\tПодпись: __________`,
+
+      ELITE: `ELITE  ТЕЛ: 55 704 05 55
+АКТ №
+САНА
+АРИЗАЧИ Ф, И, О
+ЯШАШ МАНЗИЛИ
+ЧАҚИРУВ САБАБИ:
+-й
+БАРТАРАФ ҚИЛИНГАН КАМЧИЛИК :
+АЛМАШТИРИЛГАН ЭҲТИЁТ ҚИСМ :
+МАҲСУЛОТ ТУРИ
+МОДЕЛ
+ИШЛАБ ЧИҚАРИЛГАН САНАСИ
+-йил
+СОТИЛГАН САНАСИ
+-й
+МИЖОЗ ТОМОНДАН ИЗОҲ:
+ТРАНСПОРТ КМ
+КАФОЛАТ ИЧИДА
+ХИЗМАТ
+КАФОЛАТСИЗ
+МИЖОЗДАН ОЛИНГАН ТЎЛОВ ҲАҚИДА МАЪЛУМОТ
+УСТА Ф,И,О,
+МУРОЖАТЧИ Ф, И,О,
+ТЕЛЕФОН РАҚАМ
+ИМЗО`
+    };
+
+    function applyPaperSize(paper) {
+      const area = document.getElementById("printReceiptArea");
+      area.style.width = paper === "A4" ? "190mm" : paper;
+
+      let dynamicStyle = document.getElementById("dynamicPrintPaperStyle");
+      if (!dynamicStyle) {
+        dynamicStyle = document.createElement("style");
+        dynamicStyle.id = "dynamicPrintPaperStyle";
+        document.head.appendChild(dynamicStyle);
+      }
+
+      if (paper === "A4") {
+        dynamicStyle.textContent = "@page { size: A4 portrait; margin: 10mm; }";
+      } else {
+        dynamicStyle.textContent = `@page { size: ${paper} auto; margin: 3mm; }`;
+      }
+    }
+
+    function printAktByKey(key) {
+      if (!canUseAdminPrinter()) {
+        forceAlert("Printer faqat Admin panelda ishlaydi!");
+        return;
+      }
+      const template = AKT_TEMPLATES[key];
+      if (!template) return;
+
+      const paper = document.getElementById("quickIdPrintFormat")?.value || "A4";
+      applyPaperSize(paper);
+      document.getElementById("printReceiptArea").innerHTML = `<div class="akt-blank-sheet">${escapeHtml(template)}</div>`;
+      window.print();
+    }
+
+    function findOrderByIdQuery(rawVal) {
+      const clean = String(rawVal || "").replace("#", "").trim();
+      if (!clean) return null;
+      return (
+        orders.find(o => String(o.id) === clean) ||
+        orders.find(o => String(o.id).toLowerCase().includes(clean.toLowerCase())) ||
+        null
+      );
+    }
+
+    function syncQuickIdPrintMatch() {
+      const statusEl = document.getElementById("quickIdPrintStatus");
+      const rawVal = document.getElementById("quickIdPrintInput")?.value || "";
+      if (!statusEl) return;
+
+      const clean = rawVal.replace("#", "").trim();
+      if (!clean) {
+        statusEl.textContent = "ID kiritsangiz zayavka topiladi va pechat qilinadi";
+        statusEl.className = "text-[11px] text-slate-600 px-0.5 truncate";
+        return;
+      }
+
+      const found = findOrderByIdQuery(clean);
+      if (found) {
+        selectedPrintOrderId = found.id;
+        syncSelectedPrintOrderUI();
+        statusEl.textContent = `Topildi: #${found.id} — ${found.clientName || "Mijoz"} (${found.model || ""})`;
+        statusEl.className = "text-[11px] font-semibold text-[#1849B8] px-0.5 truncate";
+      } else {
+        statusEl.textContent = `ID "${clean}" bo‘yicha zayavka topilmadi`;
+        statusEl.className = "text-[11px] font-semibold text-rose-700 px-0.5 truncate";
+      }
+    }
+
+    function printOrderByIdSearch() {
+      if (!canUseAdminPrinter()) {
+        forceAlert("Printer faqat Admin panelda ishlaydi!");
+        return;
+      }
+
+      const rawVal = document.getElementById("quickIdPrintInput")?.value || "";
+      const order = findOrderByIdQuery(rawVal) || orders.find(o => o.id === selectedPrintOrderId) || orders[0];
+      if (!order) {
+        forceAlert("Chop etish uchun zayavka topilmadi!");
+        return;
+      }
+
+      selectedPrintOrderId = order.id;
+      syncSelectedPrintOrderUI();
+      syncQuickIdPrintMatch();
+
+      const paper = document.getElementById("quickIdPrintFormat")?.value || "80mm";
+      applyPaperSize(paper);
+
+      const lastHist = Array.isArray(order.history) && order.history.length ? order.history[0] : null;
+      const masterDisplay = (order.isBroadcast || order.masterName === ALL_MASTERS_LABEL)
+        ? ALL_MASTERS_LABEL
+        : (order.masterName || "Biriktirilmagan");
+      const statusDisplay = order.status === "Topshirildi" ? "ISH TUGATILDI" : order.status;
+
+      document.getElementById("printReceiptArea").innerHTML = `
+        <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:8px;">
+          <h3 style="margin:0 0 2px;font-size:15px;">MAISHIY TEXNIKA TA'MIRLASH</h3>
+          <div style="font-size:11px;">ZAYAVKA MA'LUMOTLARI (#${escapeHtml(order.id)})</div>
+        </div>
+        <p><b>Holati:</b> ${escapeHtml(statusDisplay)}</p>
+        <p><b>Mijoz F.I.O:</b> ${escapeHtml(order.clientName || "Kiritilmagan")}</p>
+        <p><b>Telefon:</b> ${escapeHtml(formatPhonesDisplay(order) || "Kiritilmagan")}</p>
+        <p><b>Model / brend:</b> ${escapeHtml(order.model || "Kiritilmagan")}</p>
+        <p><b>Adres:</b> ${escapeHtml(order.address || "Kiritilmagan")}</p>
+        <p><b>Mahsulot muammosi:</b> ${escapeHtml(order.problem || "Kiritilmagan")}</p>
+        <p><b>Usta:</b> ${escapeHtml(masterDisplay)}</p>
+        <p><b>Bajarilgan ish:</b> ${escapeHtml(order.workDone || "Kiritilmagan")}</p>
+        <p><b>Xizmat narxi:</b> ${Number(order.price || 0).toLocaleString()} so'm</p>
+        <p><b>Oxirgi istorya:</b> ${escapeHtml(lastHist ? `${lastHist.label}${lastHist.note ? ` (${lastHist.note})` : ""}` : "Yo'q")}</p>
+        <p><b>Sana:</b> ${escapeHtml(order.createdAt || new Date().toLocaleString("uz-UZ"))}</p>
+        <div style="border-top:1px dashed #000;margin-top:8px;padding-top:8px;">
+          <p><b>Mijoz imzosi:</b> ______________________</p>
+          <p><b>Usta imzosi:</b> _______________________</p>
+        </div>
+      `;
+
+      window.print();
+    }
+
     const MEDIA_SLOTS = [
       { key: "front", slotLabel: "1-rasm", title: "Mahsulot oldi", required: true },
       { key: "warranty", slotLabel: "2-rasm", title: "Garantiya talon", required: true },
@@ -1270,8 +1487,7 @@
       }
 
       const paper = document.getElementById("adminPrintPaperSize")?.value || "80mm";
-      const area = document.getElementById("printReceiptArea");
-      area.style.width = paper === "A4" ? "190mm" : paper;
+      applyPaperSize(paper);
 
       const lastHist = Array.isArray(order.history) && order.history.length ? order.history[0] : null;
       const masterDisplay = (order.isBroadcast || order.masterName === ALL_MASTERS_LABEL)
@@ -1279,7 +1495,7 @@
         : (order.masterName || "Biriktirilmagan");
       const statusDisplay = order.status === "Topshirildi" ? "ISH TUGATILDI" : order.status;
 
-      area.innerHTML = `
+      document.getElementById("printReceiptArea").innerHTML = `
         <div style="text-align:center;border-bottom:1px dashed #000;padding-bottom:6px;margin-bottom:8px;">
           <h3 style="margin:0 0 2px;font-size:15px;">MAISHIY TEXNIKA TA'MIRLASH</h3>
           <div style="font-size:11px;">ZAYAVKA MA'LUMOTLARI (#${escapeHtml(order.id)})</div>
@@ -1300,19 +1516,6 @@
           <p><b>Usta imzosi:</b> _______________________</p>
         </div>
       `;
-
-      let dynamicStyle = document.getElementById("dynamicPrintPaperStyle");
-      if (!dynamicStyle) {
-        dynamicStyle = document.createElement("style");
-        dynamicStyle.id = "dynamicPrintPaperStyle";
-        document.head.appendChild(dynamicStyle);
-      }
-
-      if (paper === "A4") {
-        dynamicStyle.textContent = "@page { size: A4 portrait; margin: 10mm; }";
-      } else {
-        dynamicStyle.textContent = `@page { size: ${paper} auto; margin: 3mm; }`;
-      }
 
       window.print();
     }
@@ -2201,7 +2404,6 @@
       if (url) downloadPhoto(url, safeName);
     }
 
-    /* 6 ta to'rtburchak katak (1-5 rasm, 6-ixtiyoriy video) */
     function buildSixBoxMediaGrid() {
       const grid = document.getElementById("sixBoxMediaGrid");
       if (!grid) return;
@@ -3021,6 +3223,7 @@
     function renderAll() {
       syncAdminSectionsUI();
       syncSelectedMasterUI();
+      syncQuickIdPrintMatch();
       renderAdminPrintOrderResults();
       renderAdminMastersDirectory();
       renderAdminOrders();
