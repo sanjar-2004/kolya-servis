@@ -1,62 +1,74 @@
 const express = require('express');
 const multer = require('multer');
-const { createClient } = require('@supabase/supabase-js');
-const fs = require('fs');
+const axios = require('axios');
 const path = require('path');
+const fs = require('fs');
+
 const app = express();
-const upload = multer({ dest: 'uploads/' });
+const PORT = process.env.PORT || 3000;
 
-// Supabase (ixtiyoriy)
-const supabase = createClient(process.env.SUPABASE_URL || 'YOUR_SUPABASE_URL', process.env.SUPABASE_SERVICE_ROLE_KEY || 'YOUR_SUPABASE_KEY');
+// O'z ma'lumotlaringizni kiriting
+const TELEGRAM_BOT_TOKEN = 'TOKENINGIZNI_SHU_YERGA_YAZING';
+const TELEGRAM_CHANNEL_ID = 'KANAL_ID_YOKI_CHAT_ID';
 
-app.use(express.static('public'));
+// Xotirada vaqtincha saqlash uchun Multer sozlamasi
+const storage = multer.memoryStorage();
+const upload = multer({ storage: storage });
+
+app.use(express.static('public')); // Frontend fayllaringiz joylashgan papka
 app.use(express.json());
 
-const BOT_TOKEN = process.env.BOT_TOKEN;
-const CHANNEL_ID = process.env.CHANNEL_ID;
-
-// Telegramga media yuborish (Stream / Blob orqali RAMni to'ldirmaydi)
-async function sendMediaToChannel(chatId, type, fileBuffer, caption = '') {
-    const url = type === 'video' 
-        ? `https://api.telegram.org/bot${BOT_TOKEN}/sendVideo` 
-        : `https://api.telegram.org/bot${BOT_TOKEN}/sendPhoto`;
-
-    const formData = new URLSearchParams();
-    formData.append('chat_id', chatId);
-    formData.append('caption', caption);
-    formData.append('parse_mode', 'HTML');
-
-    // Oddiy fetch yoki bot API orqali yuborish mantiqi
-    // Katta fayllar uchun maxsus stream yechim
-}
-
-// Zayavkani yopish va rasm/video qabul qilish
-app.post('/api/close-order', upload.any(), async (req, res) => {
+// ASOSIY API: Buyurtmani qabul qilish va Telegramga yuborish
+app.post('/api/orders', upload.single('media'), async (req, res) => {
     try {
-        const { orderId, workDone, price, clientName, model } = req.body;
-        
-        let caption = `<b>Zayavka #${orderId} yopildi!</b>\n` +
-                      `Mijoz: ${clientName}\nModel: ${model}\n` +
-                      `Bajarilgan ish: ${workDone}\n` +
-                      `Narxi: ${Number(price).toLocaleString()} so'm`;
+        const { serviceName, serviceType, description } = req.body;
+        const file = req.file;
 
-        // Fayllarni oqim bilan Telegramga yuborish
-        if (req.files && req.files.length > 0) {
-            for (const file of req.files) {
-                const filePath = path.join(__dirname, file.path);
-                const fileStream = fs.createReadStream(filePath);
-                
-                // Telegramga multipart/form-data jo'natish
-                // Yuborilgach faylni o'chiramiz
-                fs.unlinkSync(filePath);
-            }
+        if (!serviceName || !file) {
+            return res.status(400).json({ message: 'Xizmat nomi va rasm/video majburiy.' });
         }
 
-        res.json({ status: 'success', message: 'Kanalga yuborildi' });
-    } catch (err) {
-        console.error(err);
-        res.status(500).json({ status: 'error', message: err.message });
+        // Xabar matnini shakllantirish
+        const messageText = `
+📦 <b>Yangi buyurtma kelib tushdi!</b>
+
+<b>Xizmat nomi:</b> ${serviceName}
+<b>Turi:</b> ${serviceType}
+<b>Tavsif:</b> ${description || 'Yo\'q'}
+        `.trim();
+
+        // Faylni Telegramga yuborish
+        const formData = new FormData();
+        formData.append('chat_id', TELEGRAM_CHANNEL_ID);
+        formData.append('caption', messageText);
+        formData.append('parse_mode', 'HTML');
+
+        const isVideo = file.mimetype.startsWith('video');
+        const endpoint = isVideo 
+            ? `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendVideo` 
+            : `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`;
+
+        // Buffer-ni Blob ko'rinishida yuborish
+        formData.append('document', new Blob([file.buffer], { type: file.mimetype }), file.originalname);
+
+        const response = await axios.post(endpoint, formData, {
+            headers: {
+                ...formData.getHeaders()
+            }
+        });
+
+        if (response.data.ok) {
+            return res.status(200).json({ message: 'Buyurtma muvaffaqiyatli qabul qilindi va kanallga yuborildi!' });
+        } else {
+            throw new Error(response.data.description || 'Telegramga yuborishda xato');
+        }
+
+    } catch (error) {
+        console.error('Xatolik:', error.message);
+        return res.status(500).json({ message: 'Serverda xatolik yuz berdi. Iltimos, keyinroq urinib ko\'ring.' });
     }
 });
 
-app.listen(process.env.PORT || 3000, () => console.log('Server ishga tushdi'));
+app.listen(PORT, () => {
+    console.log(`Server ${PORT}-portda ishga tushdi.`);
+});
