@@ -1,74 +1,87 @@
 const express = require('express');
-const multer = require('multer');
-const axios = require('axios');
 const path = require('path');
-const fs = require('fs');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 10000;
 
-// O'z ma'lumotlaringizni kiriting
-const TELEGRAM_BOT_TOKEN = 'TOKENINGIZNI_SHU_YERGA_YAZING';
-const TELEGRAM_CHANNEL_ID = 'KANAL_ID_YOKI_CHAT_ID';
+const BOT_TOKEN = process.env.BOT_TOKEN || process.env.TELEGRAM_BOT_TOKEN || '';
+const CHAT_ID = process.env.CHAT_ID || process.env.TELEGRAM_CHAT_ID || '';
 
-// Xotirada vaqtincha saqlash uchun Multer sozlamasi
-const storage = multer.memoryStorage();
-const upload = multer({ storage: storage });
-
-app.use(express.static('public')); // Frontend fayllaringiz joylashgan papka
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(express.static(__dirname));
 
-// ASOSIY API: Buyurtmani qabul qilish va Telegramga yuborish
-app.post('/api/orders', upload.single('media'), async (req, res) => {
-    try {
-        const { serviceName, serviceType, description } = req.body;
-        const file = req.file;
-
-        if (!serviceName || !file) {
-            return res.status(400).json({ message: 'Xizmat nomi va rasm/video majburiy.' });
-        }
-
-        // Xabar matnini shakllantirish
-        const messageText = `
-📦 <b>Yangi buyurtma kelib tushdi!</b>
-
-<b>Xizmat nomi:</b> ${serviceName}
-<b>Turi:</b> ${serviceType}
-<b>Tavsif:</b> ${description || 'Yo\'q'}
-        `.trim();
-
-        // Faylni Telegramga yuborish
-        const formData = new FormData();
-        formData.append('chat_id', TELEGRAM_CHANNEL_ID);
-        formData.append('caption', messageText);
-        formData.append('parse_mode', 'HTML');
-
-        const isVideo = file.mimetype.startsWith('video');
-        const endpoint = isVideo 
-            ? `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendVideo` 
-            : `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`;
-
-        // Buffer-ni Blob ko'rinishida yuborish
-        formData.append('document', new Blob([file.buffer], { type: file.mimetype }), file.originalname);
-
-        const response = await axios.post(endpoint, formData, {
-            headers: {
-                ...formData.getHeaders()
-            }
-        });
-
-        if (response.data.ok) {
-            return res.status(200).json({ message: 'Buyurtma muvaffaqiyatli qabul qilindi va kanallga yuborildi!' });
-        } else {
-            throw new Error(response.data.description || 'Telegramga yuborishda xato');
-        }
-
-    } catch (error) {
-        console.error('Xatolik:', error.message);
-        return res.status(500).json({ message: 'Serverda xatolik yuz berdi. Iltimos, keyinroq urinib ko\'ring.' });
-    }
+// Asosiy sahifa (index.html)
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
-app.listen(PORT, () => {
-    console.log(`Server ${PORT}-portda ishga tushdi.`);
+// Tekshiruv (health check)
+app.get('/health', (req, res) => {
+  res.status(200).json({ ok: true, status: 'running' });
+});
+
+// Buyurtma yuborish endpointi
+app.post('/api/order', async (req, res) => {
+  try {
+    const data = req.body || {};
+
+    if (!BOT_TOKEN || !CHAT_ID) {
+      return res.status(500).json({
+        ok: false,
+        error: 'Environment variables BOT_TOKEN yoki CHAT_ID kiritilmagan'
+      });
+    }
+
+    const lines = [
+      '🛠 *Yangi servis buyurtmasi*',
+      data.name ? `👤 *Ism:* ${escapeMarkdown(String(data.name))}` : null,
+      data.phone ? `📞 *Telefon:* ${escapeMarkdown(String(data.phone))}` : null,
+      data.service ? `⚙️ *Xizmat:* ${escapeMarkdown(String(data.service))}` : null,
+      data.model ? `📦 *Model:* ${escapeMarkdown(String(data.model))}` : null,
+      data.address ? `📍 *Manzil:* ${escapeMarkdown(String(data.address))}` : null,
+      data.comment ? `📝 *Izoh:* ${escapeMarkdown(String(data.comment))}` : null
+    ].filter(Boolean);
+
+    const text = lines.length > 1
+      ? lines.join('\n')
+      : `🛠 *Yangi so'rov:*\n\`\`\`\n${JSON.stringify(data, null, 2)}\n\`\`\``;
+
+    const tgUrl = `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`;
+    const response = await fetch(tgUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: CHAT_ID,
+        text,
+        parse_mode: 'Markdown'
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      return res.status(502).json({
+        ok: false,
+        error: 'Telegram API xatosi',
+        details: result
+      });
+    }
+
+    return res.status(200).json({ ok: true, message: 'Yuborildi' });
+  } catch (err) {
+    console.error('Buyurtma yuborishda xato:', err);
+    return res.status(500).json({
+      ok: false,
+      error: 'Server ichki xatosi'
+    });
+  }
+});
+
+function escapeMarkdown(str) {
+  return str.replace(/([_*`\[])/g, '\\$1');
+}
+
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Server http://0.0.0.0:${PORT} da ishga tushdi`);
 });
