@@ -77,347 +77,355 @@
       background: linear-gradient(180deg, #F8FAFF 0%, #EEF4FF 100%);
     }
 
-    /* ==================== BERUNIY KOLYA SERVIS CHEK STILLARI ==================== */
-    .bks-receipt {
-      width: 360px;
+    /* ==================== YANGI BUYURTMA CHEKI VA KAFOLAT TALONI STILLARI ==================== */
+    .ticket-container {
+      width: 400px;
       max-width: 100%;
-      background: #ffffff;
-      color: #000000;
-      padding: 12px;
-      border: 2px solid #000000;
-      border-radius: 10px;
-      font-family: Arial, Helvetica, sans-serif;
+      background: #fff;
+      padding: 14px;
+      color: #000;
+      font-family: 'Arial', 'Helvetica Neue', sans-serif;
       box-sizing: border-box;
       margin: 0 auto;
     }
 
-    .bks-brand-top {
+    .order-receipt {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+    }
+
+    .bks-header {
       display: flex;
       align-items: center;
       gap: 10px;
+      margin-bottom: 6px;
     }
 
-    .bks-gear-box {
-      width: 68px;
-      height: 68px;
+    .bks-logo-box {
+      width: 72px;
+      height: 72px;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .bks-brand-title-wrap {
+    .bks-header-divider {
+      width: 3px;
+      height: 68px;
+      background: #000;
+    }
+
+    .bks-brand-info {
       flex: 1;
       text-align: center;
     }
 
-    .bks-brand-main {
-      font-size: 24px;
+    .bks-brand-title {
+      font-size: 26px;
       font-weight: 900;
       line-height: 1;
       letter-spacing: 0.5px;
-      text-transform: uppercase;
     }
 
-    .bks-brand-sub-pill {
-      display: inline-block;
-      background: #000000;
-      color: #ffffff;
-      font-size: 16px;
+    .bks-brand-subtitle {
+      background: #000;
+      color: #fff;
+      font-size: 17px;
       font-weight: 900;
-      padding: 3px 10px;
+      padding: 3px 8px;
       border-radius: 12px;
-      margin-top: 3px;
-      letter-spacing: 0.4px;
+      margin-top: 4px;
+      display: inline-block;
+      width: 100%;
     }
 
     .bks-slogan-row {
       display: flex;
       align-items: center;
       gap: 6px;
-      margin: 5px 0 7px;
-      font-size: 12px;
-      font-style: italic;
-      font-weight: 800;
+      margin: 4px 0 8px;
     }
 
-    .bks-slogan-row::before,
-    .bks-slogan-row::after {
-      content: "";
+    .bks-slogan-line {
       flex: 1;
       height: 2px;
-      background: #000000;
+      background: #000;
     }
 
-    .bks-banner-lines {
+    .bks-slogan-text {
+      font-size: 13.5px;
+      font-weight: 800;
+      font-style: italic;
+    }
+
+    .bks-doc-banner {
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 9px;
+      gap: 8px;
+      margin-bottom: 12px;
     }
 
-    .bks-lines-stack {
-      flex: 1;
+    .bks-triple-lines {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
+      width: 36px;
     }
 
-    .bks-lines-stack span {
+    .bks-triple-lines span {
+      height: 2.5px;
+      background: #000;
       display: block;
-      height: 3px;
-      background: #000000;
     }
 
-    .bks-banner-pill {
-      background: #000000;
-      color: #ffffff;
+    .bks-doc-title-pill {
+      flex: 1;
+      background: #000;
+      color: #fff;
+      text-align: center;
+      font-size: 17px;
       font-weight: 900;
-      font-size: 14.5px;
-      padding: 5px 12px;
-      border-radius: 18px;
-      letter-spacing: 0.4px;
-      white-space: nowrap;
+      padding: 5px 8px;
+      border-radius: 16px;
+      letter-spacing: 0.5px;
     }
 
-    .bks-id-row {
+    .bks-order-row {
       display: flex;
-      align-items: baseline;
-      gap: 7px;
-      margin-bottom: 7px;
-      font-size: 14.5px;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 15.5px;
       font-weight: 800;
     }
 
-    .bks-id-icon {
-      width: 22px;
-      height: 18px;
-      display: inline-flex;
+    .bks-order-icon {
+      width: 26px;
+      height: 22px;
+      margin-right: 8px;
+      display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
 
-    .bks-id-label {
-      min-width: 72px;
-      white-space: nowrap;
+    .bks-order-label {
+      width: 112px;
+      flex-shrink: 0;
     }
 
-    .bks-id-colon {
-      font-weight: 900;
+    .bks-order-colon {
+      margin-right: 6px;
     }
 
-    .bks-id-val {
+    .bks-fill-line {
       flex: 1;
-      border-bottom: 2px solid #000000;
-      padding: 0 4px 2px;
-      min-height: 20px;
+      border-bottom: 2px solid #000;
+      min-height: 19px;
+      padding-left: 4px;
       font-weight: 700;
+      font-size: 14.5px;
       word-break: break-word;
     }
 
-    .bks-problem-box {
-      border: 2.5px solid #000000;
-      border-radius: 12px;
-      padding: 0 10px 9px;
-      margin-top: 8px;
+    .bks-dashed-separator {
+      border-top: 3px dashed #000;
+      margin: 13px 0 11px;
     }
 
-    .bks-problem-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #000000;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 900;
-      padding: 4px 12px;
-      border-radius: 0 0 12px 12px;
-      margin-bottom: 7px;
-    }
-
-    .bks-problem-text {
-      min-height: 48px;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.45;
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 20px,
-        #000000 20px,
-        #000000 21.5px
-      );
-      padding-top: 2px;
-      word-break: break-word;
-    }
-
-    .bks-cut-line {
-      border-top: 2.5px dashed #000000;
-      margin: 10px 0;
-    }
-
-    /* KAFOLAT TALON */
-    .bks-talon-outer {
-      border: 2px dashed #000000;
-      border-radius: 14px;
-      padding: 7px;
-      position: relative;
-    }
-
-    .bks-scissor {
-      position: absolute;
-      top: -11px;
-      left: 10px;
-      background: #ffffff;
-      padding: 0 4px;
-      font-size: 14px;
-      font-weight: 900;
-    }
-
-    .bks-talon-inner {
-      border: 2px solid #000000;
-      border-radius: 11px;
-      padding: 8px;
-    }
-
-    .bks-kafolat-ribbon {
-      background: #000000;
-      color: #ffffff;
-      text-align: center;
-      font-size: 15px;
-      font-weight: 900;
-      padding: 4px 8px;
-      border-radius: 6px;
-      margin: 5px 0 9px;
-      letter-spacing: 0.4px;
-    }
-
-    .bks-talon-field-row {
+    .bks-footer-row {
       display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
-      font-size: 13px;
+      margin-bottom: 10px;
+      font-size: 15.5px;
       font-weight: 800;
     }
 
-    .bks-talon-pill-label {
-      border: 1.8px solid #000000;
+    .bks-footer-row .bks-order-label {
+      width: auto;
+      margin-right: 6px;
+    }
+
+    /* 2-SHABLON: KAFOLAT TALON */
+    .warranty-card {
+      border: 3px dashed #000;
+      border-radius: 18px;
+      position: relative;
+      padding-top: 20px;
+    }
+
+    .bks-scissors-icon {
+      position: absolute;
+      top: -13px;
+      left: 14px;
+      background: #fff;
+      padding: 0 4px;
+    }
+
+    .bks-ribbon-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 8px 0 11px;
+      gap: 4px;
+    }
+
+    .bks-ribbon-tail-left, .bks-ribbon-tail-right {
+      width: 22px;
+      height: 26px;
+      background: #000;
+    }
+
+    .bks-ribbon-tail-left {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 35% 50%);
+    }
+
+    .bks-ribbon-tail-right {
+      clip-path: polygon(0 0, 100% 0, 65% 50%, 100% 100%, 0 100%);
+    }
+
+    .bks-ribbon-center {
+      flex: 1;
+      background: #000;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px 6px;
+      font-size: 17px;
+      font-weight: 900;
+    }
+
+    .bks-warranty-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 7px;
+    }
+
+    .bks-warranty-pill {
+      width: 158px;
+      border: 1.8px solid #000;
       border-radius: 10px;
       padding: 3px 7px;
       display: flex;
       align-items: center;
-      gap: 5px;
-      width: 138px;
+      gap: 6px;
+      font-size: 13.5px;
+      font-weight: 800;
       flex-shrink: 0;
-      font-size: 11.5px;
     }
 
-    .bks-talon-line {
-      flex: 1;
-      border-bottom: 1.8px solid #000000;
-      min-height: 19px;
-      padding: 0 4px;
-      font-weight: 700;
-      font-size: 12.5px;
-      word-break: break-word;
+    .bks-warranty-pill svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .bks-warranty-colon {
+      font-weight: 900;
+      font-size: 15px;
+      margin: 0 6px;
     }
 
     .bks-oy-text {
+      font-size: 16px;
       font-weight: 900;
-      font-size: 13px;
-      margin-left: 2px;
+      margin-left: 5px;
+    }
+
+    .bks-terms-wrapper {
+      position: relative;
+      margin-top: 15px;
+    }
+
+    .bks-terms-header {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #000;
+      color: #fff;
+      padding: 3px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 800;
+      font-style: italic;
+      white-space: nowrap;
+      z-index: 2;
     }
 
     .bks-terms-box {
-      border: 2px solid #000000;
-      border-radius: 12px;
-      padding: 8px;
-      margin-top: 10px;
-      position: relative;
-    }
-
-    .bks-terms-title {
-      background: #000000;
-      color: #ffffff;
-      display: block;
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 900;
-      padding: 3px 10px;
-      border-radius: 10px;
-      width: 145px;
-      margin: -16px auto 7px;
-    }
-
-    .bks-terms-grid {
-      display: grid;
-      grid-template-columns: 1.45fr 0.85fr;
-      gap: 6px;
+      border: 2px solid #000;
+      border-radius: 14px;
+      padding: 16px 9px 9px;
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .bks-terms-list {
       list-style: none;
-      font-size: 10px;
+      flex: 1;
+      font-size: 11px;
       font-weight: 700;
       line-height: 1.3;
-      padding: 0;
-      margin: 0;
     }
 
     .bks-terms-list li {
-      margin-bottom: 4px;
-      padding-left: 13px;
-      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 5px;
+      margin-bottom: 5px;
     }
 
-    .bks-terms-list li::before {
-      content: "✓";
-      position: absolute;
-      left: 0;
-      font-weight: 900;
+    .bks-terms-list li:last-child {
+      margin-bottom: 0;
     }
 
-    .bks-mo-circle {
-      width: 78px;
-      height: 78px;
-      border: 2px dashed #000000;
+    .bks-stamp-circle {
+      width: 84px;
+      height: 84px;
+      border: 2.5px dashed #000;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 17px;
-      font-weight: 900;
-      margin: 0 auto;
+      flex-shrink: 0;
+      padding: 4px;
     }
 
-    .bks-sign-box {
-      border: 2px solid #000000;
-      border-radius: 12px;
+    .bks-stamp-inner {
+      width: 100%;
+      height: 100%;
+      border: 2px solid #000;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .bks-tech-box {
+      border: 2px solid #000;
+      border-radius: 14px;
+      margin-top: 9px;
       padding: 7px 10px;
-      margin-top: 7px;
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .bks-sign-right {
+    .bks-tech-tel-area {
       flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 46px;
     }
 
-    .bks-sign-label {
-      font-size: 13px;
+    .bks-tech-tel-label {
+      font-size: 14.5px;
       font-weight: 900;
-      margin-bottom: 10px;
-    }
-
-    .bks-sign-line {
-      border-bottom: 2px solid #000000;
-      min-height: 16px;
-      font-size: 12px;
-      font-weight: 700;
     }
 
     /* ==================== SKLAD PANELI STILLARI ==================== */
@@ -745,7 +753,7 @@
       align-items: center;
     }
 
-    /* ==================== YANGI SKLAD ETIKETKA (2835.JPG DIZAYNI) ==================== */
+    /* ==================== SKLAD ETIKETKA ==================== */
     .sklad-print-sheet {
       display: none;
     }
@@ -1173,12 +1181,15 @@
         padding: 0;
       }
 
-      body.printing-akt #printReceiptArea .bks-receipt {
+      body.printing-akt #printReceiptArea .ticket-container {
         width: 100% !important;
         max-width: 100% !important;
+        padding: 4px !important;
+      }
+
+      body.printing-akt #printReceiptArea .order-receipt {
         border: none !important;
         border-radius: 0 !important;
-        padding: 4px !important;
       }
 
       body.printing-sklad * {
@@ -1245,8 +1256,8 @@
         </div>
       </div>
 
-      <!-- TEZKOR PECHAT: BUYURTMA CHEKI, KAFOLAT TALON VA ID QIDIRIB PECHAT -->
-      <div class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-2.5 space-y-2">
+      <!-- TEZKOR PECHAT: FAQAT ADMIN PANELGA KO'RINADI -->
+      <div id="adminQuickPrinterBar" class="bg-blue-50/70 border border-blue-200/80 rounded-xl p-2.5 space-y-2">
         <div class="grid grid-cols-2 gap-1.5">
           <button type="button" onclick="printBeruniyReceipt('id')" class="w-full py-2 px-2.5 rounded-xl bg-[#1849B8] hover:bg-blue-800 active:scale-95 text-white text-xs font-bold shadow-sm transition">
             🖨 BUYURTMA CHEKI
@@ -1405,7 +1416,7 @@
       </div>
     </section>
 
-    <!-- 3. PRINTER BO'LIMI (BERUNIY KOLYA SERVIS CHEK GENERATOR) -->
+    <!-- 3. PRINTER BO'LIMI (FAQAT ADMIN PANELGA KO'RINADI) -->
     <section id="sec3Body" class="hidden bg-white rounded-2xl p-4 lg:p-6 shadow-sm border border-blue-100 space-y-4 lg:max-w-5xl lg:mx-auto">
       <div class="flex items-center justify-between gap-2.5 pb-2 border-b border-blue-50">
         <div class="flex items-center gap-2.5">
@@ -1417,8 +1428,8 @@
             </svg>
           </span>
           <div>
-            <h2 class="text-base font-bold text-slate-900">3. BERUNIY KOLYA SERVIS — Chek Printeri</h2>
-            <p class="text-xs text-slate-500">Buyurtma cheki va Kafolat talon (avtomatik to‘ldiriladi)</p>
+            <h2 class="text-base font-bold text-slate-900">3. BERUNIY KOLYA SERVIS — Chek Printeri (Admin)</h2>
+            <p class="text-xs text-slate-500">1-Shablon: Buyurtma cheki • 2-Shablon: Kafolat talon</p>
           </div>
         </div>
         <span class="text-[10px] font-semibold text-[#1849B8] bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-full shrink-0">80mm / 58mm / A4</span>
@@ -1427,7 +1438,6 @@
       <div id="adminPrinterSection" class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
         <!-- Chap tomon: Zayavka tanlash va maydonlar -->
         <div class="bg-blue-50/50 rounded-xl p-3.5 space-y-3 border border-blue-200/80">
-          <!-- Zayavka qidiruv -->
           <div class="space-y-1.5">
             <div class="relative">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">🔍</span>
@@ -1452,17 +1462,17 @@
           <!-- 2 ta Chek turi tugmalari -->
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="bksTabId" onclick="switchBeruniyReceiptType('id')" class="py-2 px-2.5 rounded-xl bg-[#1849B8] text-white text-xs font-bold border border-[#1849B8] transition">
-              1. ID Chek (Buyurtma)
+              1. BUYURTMA CHEKI
             </button>
             <button type="button" id="bksTabTolov" onclick="switchBeruniyReceiptType('tolov')" class="py-2 px-2.5 rounded-xl bg-white text-[#1849B8] text-xs font-bold border border-[#1849B8] transition">
-              2. Kafolat Talon
+              2. KAFOLAT TALON
             </button>
           </div>
 
-          <!-- ID CHEK MAYDONLARI -->
+          <!-- 1-SHABLON: BUYURTMA CHEKI MAYDONLARI -->
           <div id="bksFormId" class="grid grid-cols-2 gap-2 text-xs">
             <div>
-              <label class="block font-bold text-slate-700 mb-0.5">ID raqam</label>
+              <label class="block font-bold text-slate-700 mb-0.5">ID</label>
               <input type="text" id="in_id" oninput="syncBeruniyPreview()" placeholder="1042" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
             </div>
             <div>
@@ -1485,6 +1495,14 @@
               <label class="block font-bold text-slate-700 mb-0.5">Tel 2</label>
               <input type="text" id="in_tel2" oninput="syncBeruniyPreview()" placeholder="2-raqam" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
             </div>
+            <div class="col-span-2">
+              <label class="block font-bold text-slate-700 mb-0.5">Adres</label>
+              <input type="text" id="in_adres" oninput="syncBeruniyPreview()" placeholder="Beruniy tumani..." class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+            <div class="col-span-2">
+              <label class="block font-bold text-slate-700 mb-0.5">Muammo</label>
+              <input type="text" id="in_muammo" oninput="syncBeruniyPreview()" placeholder="Nosozlik tavsifi..." class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
             <div>
               <label class="block font-bold text-slate-700 mb-0.5">Zapchas kod</label>
               <input type="text" id="in_zapchas" oninput="syncBeruniyPreview()" placeholder="Sklad kodi" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
@@ -1493,13 +1511,9 @@
               <label class="block font-bold text-slate-700 mb-0.5">Eski zapchas ID</label>
               <input type="text" id="in_eski_zapchas" oninput="syncBeruniyPreview()" placeholder="Eski ID" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
             </div>
-            <div class="col-span-2">
-              <label class="block font-bold text-slate-700 mb-0.5">Muammo</label>
-              <textarea id="in_muammo" rows="2" oninput="syncBeruniyPreview()" placeholder="Nosozlik tavsifi..." class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5"></textarea>
-            </div>
           </div>
 
-          <!-- KAFOLAT TALON MAYDONLARI -->
+          <!-- 2-SHABLON: KAFOLAT TALON MAYDONLARI -->
           <div id="bksFormTolov" class="hidden grid grid-cols-2 gap-2 text-xs">
             <div>
               <label class="block font-bold text-slate-700 mb-0.5">Berilgan sana</label>
@@ -1517,17 +1531,21 @@
               <label class="block font-bold text-slate-700 mb-0.5">Telefon</label>
               <input type="text" id="in_talon_tel" oninput="syncBeruniyPreview()" placeholder="+998 90 ..." class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
             </div>
-            <div class="col-span-2">
+            <div>
               <label class="block font-bold text-slate-700 mb-0.5">Mahsulot</label>
               <input type="text" id="in_mahsulot" oninput="syncBeruniyPreview()" placeholder="Gaz plita / Muzlatgich" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
             </div>
-            <div class="col-span-2">
-              <label class="block font-bold text-slate-700 mb-0.5">Muammo / Bajarilgan ish</label>
-              <input type="text" id="in_talon_muammo" oninput="syncBeruniyPreview()" placeholder="Bajarilgan ish" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            <div>
+              <label class="block font-bold text-slate-700 mb-0.5">Narxi</label>
+              <input type="text" id="in_narxi" oninput="syncBeruniyPreview()" placeholder="250 000 so'm" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
             </div>
             <div class="col-span-2">
-              <label class="block font-bold text-slate-700 mb-0.5">Usta imzosi / Ismi</label>
-              <input type="text" id="in_usta" oninput="syncBeruniyPreview()" placeholder="Usta ismi" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+              <label class="block font-bold text-slate-700 mb-0.5">Muammo</label>
+              <input type="text" id="in_talon_muammo" oninput="syncBeruniyPreview()" placeholder="Bajarilgan ish / Muammo" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
+            </div>
+            <div class="col-span-2">
+              <label class="block font-bold text-slate-700 mb-0.5">Usta Tel (pastki blok)</label>
+              <input type="text" id="in_usta" oninput="syncBeruniyPreview()" placeholder="+998 77-055-55-20" class="w-full bg-white border border-slate-300 rounded-lg px-2.5 py-1.5" />
             </div>
           </div>
 
@@ -1661,7 +1679,7 @@
             <button type="button" class="sklad-btn sklad-btn-print" id="printBtn">🖨️ Printer</button>
           </div>
 
-          <!-- YANGI 2835.JPG DIZAYNIDAGI ETIKETKA KO'RINISHI -->
+          <!-- SKLAD ETIKETKA KO'RINISHI -->
           <div class="preview-box">
             <div class="preview-caption">
               <span>Etiketka ko‘rinishi (avtomatik)</span>
@@ -1677,7 +1695,6 @@
                 <div class="lbl-v-line"></div>
 
                 <div class="lbl-info-col">
-                  <!-- Zapchast (Kompressor) -->
                   <div class="lbl-info-row">
                     <span class="lbl-icon-wrap">
                       <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
@@ -1691,7 +1708,6 @@
                     <span class="lbl-info-val" id="pPart">Kompressor</span>
                   </div>
 
-                  <!-- Brend (Samsung) -->
                   <div class="lbl-info-row">
                     <span class="lbl-icon-wrap">
                       <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
@@ -1701,7 +1717,6 @@
                     <span class="lbl-info-val" id="pBrand">Samsung</span>
                   </div>
 
-                  <!-- Sana (16.12.2026) -->
                   <div class="lbl-info-row">
                     <span class="lbl-icon-wrap">
                       <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
@@ -2260,16 +2275,24 @@
       } catch (_) {}
     })();
 
-    // ==================== BERUNIY KOLYA SERVIS CHEK GENERATOR ====================
+    // ==================== BERUNIY KOLYA SERVIS CHEK GENERATOR (FAQAT ADMIN) ====================
     let activeBeruniyReceiptType = "id"; // 'id' | 'tolov'
 
     function triggerAktPrint() {
+      if (!canUseAdminPrinter()) {
+        forceAlert("Printer faqat Admin panelda ishlaydi!");
+        return;
+      }
       document.body.classList.remove("printing-sklad");
       document.body.classList.add("printing-akt");
       window.print();
     }
 
     function triggerSkladPrint() {
+      if (!canUseAdminPrinter()) {
+        forceAlert("Printer faqat Admin panelda ishlaydi!");
+        return;
+      }
       document.body.classList.remove("printing-akt");
       document.body.classList.add("printing-sklad");
       window.print();
@@ -2299,184 +2322,267 @@
       }
     }
 
-    function buildGearLogoSvg(size = 66) {
-      return `
-        <svg viewBox="0 0 100 100" width="${size}" height="${size}" fill="#000">
-          <path d="M43 4h14l2 10c3 1 6 2 9 4l9-5 10 10-5 9c2 3 3 6 4 9l10 2v14l-10 2c-1 3-2 6-4 9l5 9-10 10-9-5c-3 2-6 3-9 4l-2 10H43l-2-10c-3-1-6-2-9-4l-9 5-10-10 5-9c-2-3-3-6-4-9L4 57V43l10-2c1-3 2-6 4-9l-5-9 10-10 9 5c3-2 6-3 9-4L43 4zm7 18a28 28 0 1 0 0 56 28 28 0 0 0 0-56z"/>
-          <path d="M33 31l6-6 11 11 14-14 7 7-14 14 11 11-6 6-11-11-14 14-7-7 14-14-11-11z"/>
-        </svg>
-      `;
-    }
-
+    // 1-SHABLON: YANGI BUYURTMA CHEKI HTML
     function buildBeruniyIdReceiptHtml(data) {
       const d = data || {};
       return `
-        <div class="bks-receipt">
-          <div class="bks-brand-top">
-            <div class="bks-gear-box">${buildGearLogoSvg(66)}</div>
-            <div class="bks-brand-title-wrap">
-              <div class="bks-brand-main">BERUNIY</div>
-              <div class="bks-brand-sub-pill">KOLYA SERVIS</div>
+        <div class="ticket-container order-receipt">
+          <div class="bks-header">
+            <svg class="bks-logo-box" viewBox="0 0 100 100" fill="none" stroke="#000" stroke-width="4">
+              <path d="M44 10h12l2 8a30 30 0 0 1 9 4l7-4 8 8-4 7a30 30 0 0 1 4 9l8 2v12l-8 2a30 30 0 0 1-4 9l4 7-8 8-7-4a30 30 0 0 1-9 4l-2 8H44l-2-8a30 30 0 0 1-9-4l-7 4-8-8 4-7a30 30 0 0 1-4-9l-8-2V44l8-2a30 30 0 0 1 4-9l-4-7 8-8 7 4a30 30 0 0 1 9-4l2-8z" fill="#fff"/>
+              <circle cx="50" cy="50" r="22" stroke-dasharray="14 6"/>
+              <path d="M68 20a12 12 0 0 0-15 15L25 63a10 10 0 1 0 12 12l28-28a12 12 0 0 0 15-15l-7 7-6-2-2-6 7-7z" fill="#fff" stroke="#000" stroke-width="4"/>
+              <circle cx="70" cy="70" r="14" fill="#fff" stroke="#000" stroke-width="4"/>
+              <path d="M64 70l4 4 8-8" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+
+            <div class="bks-brand-info">
+              <div class="bks-brand-title">BERUNIY</div>
+              <div class="bks-brand-subtitle">KOLYA SERVIS</div>
+              <div class="bks-slogan-text" style="margin-top:4px;">Biz doimo siz bilan!</div>
             </div>
           </div>
 
-          <div class="bks-slogan-row">Biz doimo siz bilan!</div>
-
-          <div class="bks-banner-lines">
-            <div class="bks-lines-stack"><span></span><span></span><span></span></div>
-            <div class="bks-banner-pill">BUYURTMA CHEKI</div>
-            <div class="bks-lines-stack"><span></span><span></span><span></span></div>
+          <div class="bks-doc-banner">
+            <div class="bks-triple-lines"><span></span><span></span><span></span></div>
+            <div class="bks-doc-title-pill">BUYURTMA CHEKI</div>
+            <div class="bks-triple-lines"><span></span><span></span><span></span></div>
           </div>
 
-          <div class="bks-id-row">
-            <span class="bks-id-icon">
-              <svg viewBox="0 0 24 20" width="20" height="16" fill="#000">
-                <rect x="1" y="1" width="2" height="18"/>
-                <rect x="5" y="1" width="1.5" height="18"/>
-                <rect x="9" y="1" width="3" height="18"/>
-                <rect x="14" y="1" width="1.5" height="18"/>
-                <rect x="18" y="1" width="2.5" height="18"/>
-                <rect x="22" y="1" width="1" height="18"/>
-              </svg>
-            </span>
-            <span class="bks-id-label">ID</span>
-            <span class="bks-id-colon">:</span>
-            <span class="bks-id-val">${escapeHtml(d.id)}</span>
+          <div class="bks-order-row">
+            <div class="bks-order-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#000"><path d="M2 4h2v16H2V4zm4 0h1v16H6V4zm3 0h2v16H9V4zm4 0h1v16h-1V4zm3 0h3v16h-3V4zm5 0h1v16h-1V4z"/></svg>
+            </div>
+            <div class="bks-order-label">ID</div>
+            <div class="bks-order-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.id)}</div>
           </div>
 
-          <div class="bks-id-row">
-            <span class="bks-id-icon">🏷</span>
-            <span class="bks-id-label">Brend</span>
-            <span class="bks-id-colon">:</span>
-            <span class="bks-id-val">${escapeHtml(d.brend)}</span>
+          <div class="bks-order-row">
+            <div class="bks-order-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#000"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+            </div>
+            <div class="bks-order-label">Brend</div>
+            <div class="bks-order-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.brend)}</div>
           </div>
 
-          <div class="bks-id-row">
-            <span class="bks-id-icon">🎛</span>
-            <span class="bks-id-label">I.F.O</span>
-            <span class="bks-id-colon">:</span>
-            <span class="bks-id-val">${escapeHtml(d.ifo)}</span>
+          <div class="bks-order-row">
+            <div class="bks-order-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#000"><path d="M9 2v2H7v2H5v2H3v2h2v2H3v2h2v2h2v2h2v2h2v-2h2v2h2v-2h2v-2h2v-2h2v-2h-2v-2h2V8h-2V6h-2V4h-2V2h-2v2h-2V2H9zm0 6h6v8H9V8z"/></svg>
+            </div>
+            <div class="bks-order-label">I.F.O</div>
+            <div class="bks-order-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.ifo)}</div>
           </div>
 
-          <div class="bks-id-row">
-            <span class="bks-id-icon">📞</span>
-            <span class="bks-id-label">Tel</span>
-            <span class="bks-id-colon">:</span>
-            <span class="bks-id-val">${escapeHtml(d.tel1)}</span>
+          <div class="bks-order-row">
+            <div class="bks-order-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="#000"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+            </div>
+            <div class="bks-order-label">Tel</div>
+            <div class="bks-order-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.tel1)}</div>
           </div>
 
-          <div class="bks-id-row">
-            <span class="bks-id-icon">💬</span>
-            <span class="bks-id-label">Tel 2</span>
-            <span class="bks-id-colon">:</span>
-            <span class="bks-id-val">${escapeHtml(d.tel2)}</span>
+          <div class="bks-order-row">
+            <div class="bks-order-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#000" stroke-width="2.2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9.5 9.5c.5 2 2 3.5 4 4l1.5-1.5 2 1v2c-3.5.5-7.5-3.5-7-7h2l1 2-1.5 1.5z" fill="#000" stroke="none"/></svg>
+            </div>
+            <div class="bks-order-label">Tel 2</div>
+            <div class="bks-order-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.tel2)}</div>
           </div>
 
-          <div class="bks-id-row">
-            <span class="bks-id-label" style="min-width:auto;">Qabul sanasi</span>
-            <span class="bks-id-colon">:</span>
-            <span class="bks-id-val">${escapeHtml(d.qabulSana)}</span>
+          <div class="bks-order-row">
+            <div class="bks-order-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="#000"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM7 12h3v3H7v-3zm5 0h3v3h-3v-3z"/></svg>
+            </div>
+            <div class="bks-order-label" style="width:auto; margin-right:6px;">Qabul sanasi</div>
+            <div class="bks-order-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.qabulSana)}</div>
           </div>
 
-          <div class="bks-problem-box">
-            <div class="bks-problem-badge">⚠ Muammo:</div>
-            <div class="bks-problem-text">${escapeHtml(d.muammo)}</div>
+          <div class="bks-order-row">
+            <div class="bks-order-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#000"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
+            </div>
+            <div class="bks-order-label">Adres</div>
+            <div class="bks-order-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.adres)}</div>
           </div>
 
-          <div class="bks-cut-line"></div>
-
-          <div class="bks-id-row">
-            <span class="bks-id-icon">🏷</span>
-            <span class="bks-id-label" style="min-width:115px;">Zapchas kod</span>
-            <span class="bks-id-colon">:</span>
-            <span class="bks-id-val">${escapeHtml(d.zapchas)}</span>
+          <div class="bks-order-row">
+            <div class="bks-order-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#000"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+            </div>
+            <div class="bks-order-label">Muammo</div>
+            <div class="bks-order-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.muammo)}</div>
           </div>
 
-          <div class="bks-id-row" style="margin-bottom:0;">
-            <span class="bks-id-icon">🏷</span>
-            <span class="bks-id-label" style="min-width:130px;">Eski zapchas ID</span>
-            <span class="bks-id-colon">:</span>
-            <span class="bks-id-val">${escapeHtml(d.eskiZapchas)}</span>
+          <div class="bks-dashed-separator"></div>
+
+          <div class="bks-footer-row">
+            <div class="bks-order-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#000"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+            </div>
+            <div class="bks-order-label">Zapchas kod</div>
+            <div class="bks-order-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.zapchas)}</div>
+          </div>
+
+          <div class="bks-footer-row" style="margin-bottom:0;">
+            <div class="bks-order-icon">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="#000"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+            </div>
+            <div class="bks-order-label">Eski zapchas ID</div>
+            <div class="bks-order-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.eskiZapchas)}</div>
           </div>
         </div>
       `;
     }
 
+    // 2-SHABLON: YANGI KAFOLAT TALONI HTML
     function buildBeruniyTalonReceiptHtml(data) {
       const d = data || {};
       return `
-        <div class="bks-receipt">
-          <div class="bks-talon-outer">
-            <div class="bks-scissor">✂</div>
-            <div class="bks-talon-inner">
-              <div class="bks-brand-top">
-                <div class="bks-gear-box" style="width:60px;height:60px;">${buildGearLogoSvg(58)}</div>
-                <div class="bks-brand-title-wrap">
-                  <div class="bks-brand-main" style="font-size:21px;">BERUNIY</div>
-                  <div class="bks-brand-sub-pill" style="font-size:14px;">KOLYA SERVIS</div>
-                </div>
+        <div class="ticket-container warranty-card">
+          <div class="bks-scissors-icon">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="#000"><path d="M9.64 7.64c.23-.5.36-1.05.36-1.64 0-2.21-1.79-4-4-4S2 3.79 2 6s1.79 4 4 4c.59 0 1.14-.13 1.64-.36L10 12l-2.36 2.36C7.14 14.13 6.59 14 6 14c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4c0-.59-.13-1.14-.36-1.64L12 14l7 7h3v-1L9.64 7.64zM6 8c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm0 12c-1.1 0-2-.89-2-2s.9-2 2-2 2 .89 2 2-.9 2-2 2zm6-7.5c-.28 0-.5-.22-.5-.5s.22-.5.5-.5.5.22.5.5-.22.5-.5.5zM19 3l-6 6 2 2 7-7V3h-3z"/></svg>
+          </div>
+
+          <div class="bks-header">
+            <svg class="bks-logo-box" viewBox="0 0 100 100" fill="none" stroke="#000" stroke-width="3.5">
+              <polygon points="50,6 88,28 88,72 50,94 12,72 12,28" stroke-linejoin="round"/>
+              <circle cx="50" cy="50" r="32"/>
+              <path d="M46 22h8l1.5 6a20 20 0 0 1 6 2.5l5-3 5.5 5.5-3 5a20 20 0 0 1 2.5 6l6 1.5v8l-6 1.5a20 20 0 0 1-2.5 6l3 5-5.5 5.5-5-3a20 20 0 0 1-6 2.5L54 78h-8l-1.5-6a20 20 0 0 1-6-2.5l-5 3-5.5-5.5 3-5a20 20 0 0 1-2.5-6L22 54v-8l6-1.5a20 20 0 0 1 2.5-6l-3-5 5.5-5.5 5 3a20 20 0 0 1 6-2.5L46 22z"/>
+              <path d="M68 24a10 10 0 0 0-13 13L30 62a9 9 0 1 0 10 10l25-25a10 10 0 0 0 13-13l-6 6-5-1.5-1.5-5 6-6z" fill="#fff" stroke="#000" stroke-width="3.5"/>
+            </svg>
+
+            <div class="bks-header-divider"></div>
+
+            <div class="bks-brand-info">
+              <div class="bks-brand-title">BERUNIY</div>
+              <div class="bks-brand-subtitle">KOLYA SERVIS</div>
+              <div class="bks-slogan-row" style="margin:4px 0 0;">
+                <div class="bks-slogan-line"></div>
+                <div class="bks-slogan-text">Biz doimo siz bilan!</div>
+                <div class="bks-slogan-line"></div>
               </div>
+            </div>
+          </div>
 
-              <div class="bks-slogan-row" style="font-size:11px;margin:4px 0 6px;">Biz doimo siz bilan!</div>
+          <div class="bks-ribbon-banner">
+            <div class="bks-ribbon-tail-left"></div>
+            <div class="bks-ribbon-center">
+              <span>★</span>
+              <span>KAFOLAT TALON</span>
+              <span>★</span>
+            </div>
+            <div class="bks-ribbon-tail-right"></div>
+          </div>
 
-              <div class="bks-kafolat-ribbon">★ KAFOLAT TALON ★</div>
+          <div class="bks-warranty-row">
+            <div class="bks-warranty-pill">
+              <svg viewBox="0 0 24 24" fill="#000"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zM7 12h3v3H7v-3zm5 0h3v3h-3v-3z"/></svg>
+              <span>Berilgan sana</span>
+            </div>
+            <div class="bks-warranty-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.berilganSana)}</div>
+          </div>
 
-              <div class="bks-talon-field-row">
-                <div class="bks-talon-pill-label">📅 Berilgan sana</div>
-                <span>:</span>
-                <div class="bks-talon-line">${escapeHtml(d.berilganSana)}</div>
+          <div class="bks-warranty-row">
+            <div class="bks-warranty-pill">
+              <svg viewBox="0 0 24 24" fill="#000"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+              <span>Kafolat muddati</span>
+            </div>
+            <div class="bks-warranty-colon">:</div>
+            <div class="bks-fill-line" style="text-align:center;">${escapeHtml(d.kafolatOy)}</div>
+            <span class="bks-oy-text">oy</span>
+          </div>
+
+          <div class="bks-warranty-row">
+            <div class="bks-warranty-pill">
+              <svg viewBox="0 0 24 24" fill="#000"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+              <span>Mijoz F.I.Sh.</span>
+            </div>
+            <div class="bks-warranty-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.mijozFio)}</div>
+          </div>
+
+          <div class="bks-warranty-row">
+            <div class="bks-warranty-pill">
+              <svg viewBox="0 0 24 24" fill="#000"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+              <span>Telefon</span>
+            </div>
+            <div class="bks-warranty-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.talonTel)}</div>
+          </div>
+
+          <div class="bks-warranty-row">
+            <div class="bks-warranty-pill">
+              <svg viewBox="0 0 24 24" fill="#000"><path d="M21 16.5c0 .38-.21.71-.53.88l-7.9 4.44c-.16.12-.36.18-.57.18-.21 0-.41-.06-.57-.18l-7.9-4.44A.991.991 0 0 1 3 16.5v-9c0-.38.21-.71.53-.88l7.9-4.44c.16-.12.36-.18.57-.18.21 0 .41.06.57.18l7.9 4.44c.32.17.53.5.53.88v9zM12 4.15L6.04 7.5 12 10.85l5.96-3.35L12 4.15zM5 15.91l6 3.38v-6.71L5 9.21v6.7zm14 0v-6.7l-6 3.37v6.71l6-3.38z"/></svg>
+              <span>Mahsulot</span>
+            </div>
+            <div class="bks-warranty-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.mahsulot)}</div>
+          </div>
+
+          <div class="bks-warranty-row">
+            <div class="bks-warranty-pill">
+              <svg viewBox="0 0 24 24" fill="#000"><path d="M21.41 11.58l-9-9C12.05 2.22 11.55 2 11 2H4c-1.1 0-2 .9-2 2v7c0 .55.22 1.05.59 1.42l9 9c.36.36.86.58 1.41.58.55 0 1.05-.22 1.41-.59l7-7c.37-.36.59-.86.59-1.41 0-.55-.23-1.06-.59-1.42zM5.5 7C4.67 7 4 6.33 4 5.5S4.67 4 5.5 4 7 4.67 7 5.5 6.33 7 5.5 7z"/></svg>
+              <span>Narxi</span>
+            </div>
+            <div class="bks-warranty-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.narxi)}</div>
+          </div>
+
+          <div class="bks-warranty-row">
+            <div class="bks-warranty-pill">
+              <svg viewBox="0 0 24 24" fill="#000"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg>
+              <span>Muammo</span>
+            </div>
+            <div class="bks-warranty-colon">:</div>
+            <div class="bks-fill-line">${escapeHtml(d.talonMuammo)}</div>
+          </div>
+
+          <div class="bks-terms-wrapper">
+            <div class="bks-terms-header">Kafolat shartlari:</div>
+            <div class="bks-terms-box">
+              <ul class="bks-terms-list">
+                <li>
+                  <span>✔</span>
+                  <span>Kafolat faqat servis tomonidan bajarilgan ishga beriladi.</span>
+                </li>
+                <li>
+                  <span>✔</span>
+                  <span>Noto‘g‘ri foydalanish, mexanik shikastlanish va suv ta’sirida kafolat amal qilmaydi.</span>
+                </li>
+                <li>
+                  <span>✔</span>
+                  <span>Kafolat muddati davomida nosozlik yuz bersa, bepul tuzatib beriladi.</span>
+                </li>
+              </ul>
+
+              <div class="bks-stamp-circle">
+                <div class="bks-stamp-inner">M.O.</div>
               </div>
+            </div>
+          </div>
 
-              <div class="bks-talon-field-row">
-                <div class="bks-talon-pill-label">🛡 Kafolat muddati</div>
-                <span>:</span>
-                <div class="bks-talon-line" style="text-align:center;">${escapeHtml(d.kafolatOy)}</div>
-                <span class="bks-oy-text">oy</span>
-              </div>
+          <div class="bks-tech-box">
+            <svg width="50" height="50" viewBox="0 0 64 64" fill="#000">
+              <circle cx="30" cy="20" r="10"/>
+              <path d="M20 16h22l-2-6H22l-2 6z"/>
+              <path d="M12 56c0-10 8-18 18-18 4 0 8 1.5 11 4l-14 14H12z"/>
+              <path d="M54 32a7 7 0 0 0-9 9L31 55a5 5 0 1 0 6 6l14-14a7 7 0 0 0 9-9l-4 4-3-1-1-3 4-4z"/>
+            </svg>
 
-              <div class="bks-talon-field-row">
-                <div class="bks-talon-pill-label">👤 Mijoz F.I.Sh.</div>
-                <span>:</span>
-                <div class="bks-talon-line">${escapeHtml(d.mijozFio)}</div>
-              </div>
-
-              <div class="bks-talon-field-row">
-                <div class="bks-talon-pill-label">📞 Telefon</div>
-                <span>:</span>
-                <div class="bks-talon-line">${escapeHtml(d.talonTel)}</div>
-              </div>
-
-              <div class="bks-talon-field-row">
-                <div class="bks-talon-pill-label">📦 Mahsulot</div>
-                <span>:</span>
-                <div class="bks-talon-line">${escapeHtml(d.mahsulot)}</div>
-              </div>
-
-              <div class="bks-talon-field-row">
-                <div class="bks-talon-pill-label">⚠ Muammo</div>
-                <span>:</span>
-                <div class="bks-talon-line">${escapeHtml(d.talonMuammo)}</div>
-              </div>
-
-              <div class="bks-terms-box">
-                <div class="bks-terms-title">Kafolat shartlari:</div>
-                <div class="bks-terms-grid">
-                  <ul class="bks-terms-list">
-                    <li>Kafolat faqat servis tomonidan bajarilgan ishga beriladi.</li>
-                    <li>Noto‘g‘ri foydalanish, mexanik shikastlanish va suv ta’sirida kafolat amal qilmaydi.</li>
-                    <li>Kafolat muddati davomida nosozlik yuz bersa, bepul tuzatib beriladi.</li>
-                  </ul>
-                  <div class="bks-mo-circle">M.O.</div>
-                </div>
-              </div>
-
-              <div class="bks-sign-box">
-                <div style="font-size:26px;">🔧</div>
-                <div class="bks-sign-right">
-                  <div class="bks-sign-label">Usta imzosi :</div>
-                  <div class="bks-sign-line">${escapeHtml(d.usta)}</div>
-                </div>
-              </div>
+            <div class="bks-tech-tel-area">
+              <div class="bks-tech-tel-label">Tel : <span>${escapeHtml(d.usta)}</span></div>
+              <div class="bks-fill-line"></div>
             </div>
           </div>
         </div>
@@ -2491,6 +2597,7 @@
         tel1: document.getElementById("in_tel1")?.value || "",
         tel2: document.getElementById("in_tel2")?.value || "",
         qabulSana: document.getElementById("in_qabul_sana")?.value || "",
+        adres: document.getElementById("in_adres")?.value || "",
         muammo: document.getElementById("in_muammo")?.value || "",
         zapchas: document.getElementById("in_zapchas")?.value || "",
         eskiZapchas: document.getElementById("in_eski_zapchas")?.value || "",
@@ -2499,6 +2606,7 @@
         mijozFio: document.getElementById("in_mijoz_fio")?.value || "",
         talonTel: document.getElementById("in_talon_tel")?.value || "",
         mahsulot: document.getElementById("in_mahsulot")?.value || "",
+        narxi: document.getElementById("in_narxi")?.value || "",
         talonMuammo: document.getElementById("in_talon_muammo")?.value || "",
         usta: document.getElementById("in_usta")?.value || ""
       };
@@ -2507,7 +2615,10 @@
     function populateBeruniyFromOrder(order) {
       if (!order) return;
       const dateShort = (order.createdAt || new Date().toLocaleDateString("uz-UZ")).split(",")[0];
-      const masterName = (order.isBroadcast || order.masterName === ALL_MASTERS_LABEL) ? "" : (order.masterName || "");
+      const masterObj = masters.find(m => m.name === order.masterName);
+      const techPhoneOrName = (order.isBroadcast || order.masterName === ALL_MASTERS_LABEL)
+        ? ""
+        : (masterObj?.phone ? `${order.masterName} (${masterObj.phone})` : (order.masterName || ""));
 
       const setVal = (id, val) => {
         const el = document.getElementById(id);
@@ -2520,14 +2631,16 @@
       setVal("in_tel1", order.phone || "");
       setVal("in_tel2", order.phone2 || "");
       setVal("in_qabul_sana", dateShort);
+      setVal("in_adres", order.address || "");
       setVal("in_muammo", order.problem || "");
 
       setVal("in_berilgan_sana", dateShort);
       setVal("in_mijoz_fio", order.clientName || "");
       setVal("in_talon_tel", order.phone || "");
       setVal("in_mahsulot", order.model || "");
+      setVal("in_narxi", Number(order.price || 0) > 0 ? `${Number(order.price).toLocaleString()} so'm` : "");
       setVal("in_talon_muammo", order.workDone || order.problem || "");
-      setVal("in_usta", masterName);
+      setVal("in_usta", techPhoneOrName);
 
       syncBeruniyPreview();
     }
@@ -2538,10 +2651,13 @@
       const phone1Val = (document.getElementById("clientPhone")?.value || "").trim();
       const phone2Val = (document.getElementById("clientPhone2")?.value || "").trim();
       const modelVal = (document.getElementById("deviceModel")?.value || "").trim();
+      const addressVal = (document.getElementById("clientAddress")?.value || "").trim();
       const problemVal = (document.getElementById("deviceProblem")?.value || "").trim();
       const todayStr = new Date().toLocaleDateString("uz-UZ");
 
       const masterVal = selectedMasterValue && selectedMasterValue !== ALL_MASTERS_KEY ? selectedMasterValue : "";
+      const masterObj = masterVal ? masters.find(m => m.name === masterVal) : null;
+      const techDisplay = masterObj?.phone ? `${masterVal} (${masterObj.phone})` : masterVal;
 
       const setIfExists = (elId, v) => {
         const el = document.getElementById(elId);
@@ -2554,6 +2670,7 @@
       setIfExists("in_tel1", phone1Val);
       setIfExists("in_tel2", phone2Val);
       setIfExists("in_qabul_sana", todayStr);
+      setIfExists("in_adres", addressVal);
       setIfExists("in_muammo", problemVal);
 
       setIfExists("in_berilgan_sana", todayStr);
@@ -2561,7 +2678,7 @@
       setIfExists("in_talon_tel", phone1Val);
       setIfExists("in_mahsulot", modelVal);
       setIfExists("in_talon_muammo", problemVal);
-      if (masterVal) setIfExists("in_usta", masterVal);
+      if (techDisplay) setIfExists("in_usta", techDisplay);
 
       const quickInput = document.getElementById("quickIdPrintInput");
       if (quickInput && idVal) {
@@ -2606,9 +2723,9 @@
     function clearBeruniyReceiptForm() {
       [
         "in_id", "in_brend", "in_ifo", "in_tel1", "in_tel2",
-        "in_qabul_sana", "in_muammo", "in_zapchas", "in_eski_zapchas",
+        "in_qabul_sana", "in_adres", "in_muammo", "in_zapchas", "in_eski_zapchas",
         "in_berilgan_sana", "in_kafolat_oy", "in_mijoz_fio",
-        "in_talon_tel", "in_mahsulot", "in_talon_muammo", "in_usta"
+        "in_talon_tel", "in_mahsulot", "in_narxi", "in_talon_muammo", "in_usta"
       ].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = "";
@@ -2755,6 +2872,10 @@
     let activeAdminSection = null;
 
     function toggleAdminSection(key) {
+      if (key === "sec3" && !canUseAdminPrinter()) {
+        forceAlert("Printer faqat Admin panelda ko'rinadi!");
+        return;
+      }
       activeAdminSection = activeAdminSection === key ? null : key;
       syncAdminSectionsUI();
       if (activeAdminSection === "sec3") {
@@ -2768,10 +2889,16 @@
     }
 
     function syncAdminSectionsUI() {
+      const canPrint = canUseAdminPrinter();
+      const navSec3 = document.getElementById("adm-nav-sec3");
+      const quickBar = document.getElementById("adminQuickPrinterBar");
+      if (navSec3) navSec3.classList.toggle("hidden", !canPrint);
+      if (quickBar) quickBar.classList.toggle("hidden", !canPrint);
+
       ["sec1", "sec2", "sec3", "sec4", "sec5"].forEach(key => {
         const body = document.getElementById(`${key}Body`);
         const navBtn = document.getElementById(`adm-nav-${key}`);
-        const isActive = activeAdminSection === key;
+        const isActive = activeAdminSection === key && (key !== "sec3" || canPrint);
         if (body) body.classList.toggle("hidden", !isActive);
         if (navBtn) {
           navBtn.className = isActive
@@ -3016,7 +3143,7 @@
         chipText.textContent = `Tanlangan usta: ${selectedMasterValue}${m?.phone ? ` (${m.phone})` : ""}`;
         const ustaIn = document.getElementById("in_usta");
         if (ustaIn) {
-          ustaIn.value = selectedMasterValue;
+          ustaIn.value = m?.phone ? `${selectedMasterValue} (${m.phone})` : selectedMasterValue;
           syncBeruniyPreview();
         }
       }
@@ -3148,10 +3275,15 @@
       const resultsBox = document.getElementById("adminPrintOrderResults");
       const input = document.getElementById("adminPrintOrderSearch");
       const printerSection = document.getElementById("adminPrinterSection");
+      const sec3 = document.getElementById("sec3Body");
       if (!resultsBox || !printerSection) return;
 
-      printerSection.classList.toggle("hidden", !canUseAdminPrinter());
-      if (!canUseAdminPrinter()) return;
+      const canPrint = canUseAdminPrinter();
+      printerSection.classList.toggle("hidden", !canPrint);
+      if (!canPrint) {
+        if (sec3) sec3.classList.add("hidden");
+        return;
+      }
 
       syncSelectedPrintOrderUI();
 
@@ -4437,46 +4569,22 @@
 
       document.getElementById("historyNoteInput").value = "";
       document.getElementById("workDoneInput").value = order.workDone || "";
-      document.getElementById("servicePriceInput").value = order.price !== undefined && order.price !== null ? order.price : 0;
-
-      const lockFields = isOrderClosedPermanently(order) && !isAdminUser;
-      document.getElementById("workDoneInput").disabled = lockFields;
-      document.getElementById("servicePriceInput").disabled = lockFields;
+      document.getElementById("servicePriceInput").value = order.price || 0;
       updateCompleteButtonLabel(order);
 
       document.getElementById("adminView").classList.add("hidden");
       document.getElementById("adminBottomNav").classList.add("hidden");
       document.getElementById("masterView").classList.remove("hidden");
-      document.getElementById("bottomNav").classList.toggle("hidden", openedFromRole === "admin");
+      document.getElementById("bottomNav").classList.remove("hidden");
 
       document.getElementById("masterOrdersTab").classList.add("hidden");
       document.getElementById("masterSkladTab").classList.add("hidden");
       document.getElementById("masterHistoryTab").classList.add("hidden");
       document.getElementById("masterProfileTab").classList.add("hidden");
       document.getElementById("masterDetailTab").classList.remove("hidden");
+
       document.getElementById("backBtn").classList.remove("hidden");
       document.getElementById("headerTitle").innerText = `Buyurtma #${order.id}`;
-    }
-
-    function goBackToList() {
-      document.getElementById("masterDetailTab").classList.add("hidden");
-      document.getElementById("backBtn").classList.add("hidden");
-
-      if (openedFromRole === "admin" && isAdminUser && currentRole === "admin") {
-        openedFromRole = null;
-        document.getElementById("masterView").classList.add("hidden");
-        document.getElementById("bottomNav").classList.add("hidden");
-        document.getElementById("adminView").classList.remove("hidden");
-        document.getElementById("adminBottomNav").classList.remove("hidden");
-        document.getElementById("headerTitle").innerText = "Admin Panel";
-        renderAll();
-        return;
-      }
-
-      openedFromRole = null;
-      document.getElementById("masterOrdersTab").classList.remove("hidden");
-      document.getElementById("headerTitle").innerText = "Buyurtmalar";
-      renderAll();
     }
 
     function completeOrder() {
@@ -4485,100 +4593,174 @@
 
       const isAdminActor = isAdminUser && currentRole === "admin";
       if (isOrderClosedPermanently(order) && !isAdminActor) {
-        forceAlert("Bu zayavka yakunlangan — qayta ochilmaydi!");
-        return;
-      }
-      if (!isAdminActor && isCurrentMasterBlocked()) {
-        forceAlert("Siz bloklangansiz! Buyurtmani yubora olmaysiz.");
+        forceAlert("Bu zayavka allaqachon yakunlangan (ISH TUGATILDI)!");
         return;
       }
 
-      const skipPhotos = isAdminOtmenExempt(order);
-      if (!skipPhotos) {
-        for (const slot of MEDIA_SLOTS) {
-          if (slot.required && !selectedBase64Photos[slot.key]) {
-            notify(`Iltimos, majburiy "${slot.slotLabel}: ${slot.title}" ni biriktiring!`);
+      if (!isAdminActor && isCurrentMasterBlocked()) {
+        forceAlert("Siz bloklangansiz! Zayavkani yakunlay olmaysiz.");
+        return;
+      }
+
+      const workDone = document.getElementById("workDoneInput").value.trim();
+      const price = Number(document.getElementById("servicePriceInput").value);
+      const exempt = isAdminOtmenExempt(order);
+
+      const requiredImageSlots = MEDIA_SLOTS.filter(s => s.required && !s.isVideo);
+      if (!exempt) {
+        for (const f of requiredImageSlots) {
+          if (!selectedBase64Photos[f.key]) {
+            forceAlert(`Iltimos, "${f.slotLabel}: ${f.title}" rasmini yuklang! (1-5 rasmlar majburiy)`);
             return;
           }
         }
       }
 
-      const workDone = document.getElementById("workDoneInput").value.trim();
-      const price = Number(document.getElementById("servicePriceInput").value || 0);
-      if (!skipPhotos && !workDone) {
-        notify("Nima ish bajarilganini yozing!");
+      if (order.status === "OTMEN" && exempt) {
+        if (workDone) order.workDone = workDone;
+        if (price > 0) order.price = price;
+        order.photos = {
+          ...(selectedBase64Photos.front ? { front: selectedBase64Photos.front } : {}),
+          ...(selectedBase64Photos.warranty ? { warranty: selectedBase64Photos.warranty } : {}),
+          ...(selectedBase64Photos.problem ? { problem: selectedBase64Photos.problem } : {}),
+          ...(selectedBase64Photos.after ? { after: selectedBase64Photos.after } : {}),
+          ...(selectedBase64Photos.serial ? { serial: selectedBase64Photos.serial } : {})
+        };
+        if (selectedBase64Photos.video) order.video = selectedBase64Photos.video;
+        else delete order.video;
+
+        saveLocal();
+        updateOrderOnServer(order);
+        renderAll();
+        goBackToList();
+        forceAlert(`OTMEN zayavka #${order.id} saqlandi!`);
         return;
       }
 
-      const currentMaster = getCurrentProfileMaster().name;
-      const closerName = (order.masterName && !order.isBroadcast && order.masterName !== ALL_MASTERS_LABEL)
-        ? order.masterName
-        : currentMaster;
-      const nowStr = new Date().toLocaleString("uz-UZ");
-      const { video: vidData, ...onlyPhotos } = selectedBase64Photos;
+      if (!workDone) {
+        forceAlert("Nima ish bajarilganini yozing!");
+        return;
+      }
 
-      if (skipPhotos) {
-        order.status = "OTMEN";
-        order.workDone = workDone || order.workDone || "Admin tomonidan OTMEN qilindi";
+      if (isAdminActor) {
+        const masterProfileName = (order.masterName && !order.isBroadcast && order.masterName !== ALL_MASTERS_LABEL)
+          ? order.masterName
+          : (order.closedByMaster || "Admin");
+        const nowStr = new Date().toLocaleString("uz-UZ");
+
+        order.workDone = workDone;
         order.price = price;
-        order.photos = onlyPhotos;
-        order.video = vidData || "";
-        order.closedByMaster = order.closedByMaster || "Admin";
-        order.closedAt = order.closedAt || nowStr;
-        saveLocal();
-        updateOrderOnServer(order);
-        renderAll();
-        notify(`Buyurtma #${order.id} rasmsiz OTMEN holatida saqlandi!`);
-        goBackToList();
-        return;
-      }
-
-      order.workDone = workDone;
-      order.price = price;
-      order.photos = onlyPhotos;
-      order.video = vidData || "";
-      if (!Array.isArray(order.history)) order.history = [];
-
-      if (!isAdminActor) {
-        order.status = "Admin tekshiruvida";
+        order.status = "Topshirildi";
         order.isBroadcast = false;
-        order.masterName = closerName;
-        order.history.unshift({
-          label: "ADMIN TEKSHIRUVDA",
-          note: `${workDone} (${price.toLocaleString()} so'm) — Admin tekshiruvini kutmoqda`,
-          by: closerName,
-          time: nowStr
-        });
-        saveLocal();
-        updateOrderOnServer(order);
-        renderAll();
-        forceAlert(`Buyurtma #${order.id} Admin tekshiruviga yuborildi.`);
-        goBackToList();
-        return;
-      }
+        order.masterName = masterProfileName;
+        order.closedByMaster = masterProfileName;
+        order.closedAt = nowStr;
+        order.photos = {
+          front: selectedBase64Photos.front,
+          warranty: selectedBase64Photos.warranty,
+          problem: selectedBase64Photos.problem,
+          after: selectedBase64Photos.after,
+          serial: selectedBase64Photos.serial
+        };
+        if (selectedBase64Photos.video) order.video = selectedBase64Photos.video;
+        else delete order.video;
 
-      order.status = "Topshirildi";
-      order.isBroadcast = false;
-      order.closedByMaster = order.closedByMaster || closerName;
-      if (!order.masterName || order.masterName === ALL_MASTERS_LABEL) {
-        order.masterName = order.closedByMaster;
-      }
-      order.closedAt = order.closedAt || nowStr;
-
-      if (!order.history.some(h => h.label === "ISH TUGATILDI")) {
+        if (!Array.isArray(order.history)) order.history = [];
         order.history.unshift({
           label: "ISH TUGATILDI",
           note: `${workDone} (${price.toLocaleString()} so'm)`,
           by: "Admin",
           time: nowStr
         });
+
+        saveLocal();
+        updateOrderOnServer(order);
+        renderAll();
+        goBackToList();
+        forceAlert(`Buyurtma #${order.id} yakunlandi — ISH TUGATILDI!`);
+        return;
       }
+
+      const masterProfileName = getCurrentProfileMaster().name;
+      const nowStr = new Date().toLocaleString("uz-UZ");
+
+      order.workDone = workDone;
+      order.price = price;
+      order.status = "Admin tekshiruvida";
+      order.isBroadcast = false;
+      order.masterName = masterProfileName;
+      order.closedByMaster = masterProfileName;
+      order.closedAt = nowStr;
+      order.photos = {
+        front: selectedBase64Photos.front,
+        warranty: selectedBase64Photos.warranty,
+        problem: selectedBase64Photos.problem,
+        after: selectedBase64Photos.after,
+        serial: selectedBase64Photos.serial
+      };
+      if (selectedBase64Photos.video) order.video = selectedBase64Photos.video;
+      else delete order.video;
+
+      if (!Array.isArray(order.history)) order.history = [];
+      order.history.unshift({
+        label: "ADMIN TEKSHIRUVDA",
+        note: `${workDone} (${price.toLocaleString()} so'm)`,
+        by: masterProfileName,
+        time: nowStr
+      });
 
       saveLocal();
       updateOrderOnServer(order);
       renderAll();
-      forceAlert(`Buyurtma #${order.id} bo'yicha ISH TUGATILDI!`);
       goBackToList();
+      forceAlert(`Buyurtma #${order.id} Admin tekshiruviga yuborildi!`);
+    }
+
+    function deleteOrder(id, ev) {
+      ev.stopPropagation();
+      if (!isAdminUser) return;
+      orders = orders.filter(o => o.id !== id);
+      saveLocal();
+      renderAll();
+    }
+
+    function toggleReadyStatus() {
+      const m = getCurrentProfileMaster();
+      m.ready = document.getElementById("readyToggle").checked;
+      updateReadyBadge(m.ready, Boolean(m.blocked));
+      saveLocal();
+      saveMasterToServer(m);
+      renderAdminMastersDirectory();
+    }
+
+    function updateReadyBadge(isReady, isBlocked) {
+      const label = document.getElementById("statusLabel");
+      const bannerBadge = document.getElementById("activeMasterStatusBadge");
+      if (isBlocked) {
+        label.innerText = "Bloklangan";
+        label.className = "font-semibold text-red-600";
+        bannerBadge.innerText = "Bloklangan";
+        bannerBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-red-100 text-red-700";
+      } else {
+        label.innerText = isReady ? "Ishga tayyor" : "Band";
+        label.className = isReady ? "font-semibold text-[#1849B8]" : "font-semibold text-amber-600";
+        bannerBadge.innerText = isReady ? "Ishga tayyor" : "Band";
+        bannerBadge.className = isReady
+          ? "text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#1849B8] border border-blue-200"
+          : "text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700";
+      }
+    }
+
+    function badgeClass(status, delayed = false) {
+      if (status === "Topshirildi") return "bg-[#1849B8] text-white";
+      if (status === "Admin tekshiruvida") return "bg-blue-100 text-[#1849B8] border border-blue-300";
+      if (delayed) return "bg-red-100 text-red-700";
+      if (status === "OTMEN") return "bg-rose-100 text-rose-700";
+      if (status === "Zapchas kutish") return "bg-blue-50 text-[#1849B8] border border-blue-200";
+      if (status === "Klent tel ko‘tarmayapdi") return "bg-blue-50 text-[#1849B8] border border-blue-200";
+      if (status === "Diagnostika") return "bg-blue-50 text-[#1849B8] border border-blue-200";
+      if (status === "Ishda") return "bg-blue-100 text-[#1849B8]";
+      return "bg-blue-50 text-[#1849B8]";
     }
 
     function setFilter(status, btn) {
@@ -4586,305 +4768,308 @@
       document.querySelectorAll(".filter-btn").forEach(b => {
         b.className = "filter-btn bg-slate-100 text-slate-700 px-3 py-1.5 rounded-full whitespace-nowrap";
       });
-      btn.className = status === "Kechikkan"
-        ? "filter-btn bg-red-600 text-white px-3 py-1.5 rounded-full whitespace-nowrap"
-        : "filter-btn bg-[#1849B8] text-white px-3 py-1.5 rounded-full whitespace-nowrap";
+      btn.className = "filter-btn bg-[#1849B8] text-white px-3 py-1.5 rounded-full whitespace-nowrap";
       renderAdminOrders();
     }
 
     function clearSearch(role) {
       if (role === "admin") {
         document.getElementById("adminSearch").value = "";
-        document.getElementById("clearAdminSearch").classList.add("hidden");
         renderAdminOrders();
       } else {
         document.getElementById("masterSearch").value = "";
-        document.getElementById("clearMasterSearch").classList.add("hidden");
         renderMasterOrders();
       }
     }
 
-    function filterByQuery(list, q) {
-      const clean = q.replace("#", "").trim().toLowerCase();
-      if (!clean) return list;
-      return list.filter(o =>
-        String(o.id).toLowerCase().includes(clean) ||
-        (o.clientName || "").toLowerCase().includes(clean) ||
-        (o.phone || "").toLowerCase().includes(clean) ||
-        (o.phone2 || "").toLowerCase().includes(clean) ||
-        (o.model || "").toLowerCase().includes(clean) ||
-        (o.address || "").toLowerCase().includes(clean) ||
-        (o.problem || "").toLowerCase().includes(clean) ||
-        (o.masterName || "").toLowerCase().includes(clean) ||
-        (o.closedByMaster || "").toLowerCase().includes(clean) ||
-        (o.status || "").toLowerCase().includes(clean)
-      );
-    }
-
-    function badgeClass(status, delayed) {
-      if (delayed) return "bg-red-600 text-white";
-      if (status === "Yangi") return "bg-blue-100 text-[#1849B8]";
-      if (status === "Ishda") return "bg-blue-100 text-[#1849B8]";
-      if (status === "Admin tekshiruvida") return "bg-blue-200 text-[#123B9A]";
-      if (status === "Zapchas kutish") return "bg-blue-50 text-[#1849B8]";
-      if (status === "Klent tel ko‘tarmayapdi") return "bg-blue-50 text-[#1849B8]";
-      if (status === "Diagnostika") return "bg-blue-50 text-[#1849B8]";
-      if (status === "OTMEN") return "bg-rose-100 text-rose-800";
-      return "bg-[#1849B8] text-white";
-    }
-
-    function renderAdminOrderCardHtml(o, opts = {}) {
-      const delayed = isDelayed(o);
-      const photoCount = Object.values(o.photos || {}).filter(Boolean).length;
+    function getOrderMediaCounts(o) {
+      const photosCount = o.photos ? Object.values(o.photos).filter(Boolean).length : 0;
       const hasVideo = Boolean(o.video);
-      const cardStyle = delayed
-        ? "p-3.5 rounded-xl bg-red-50 border-2 border-red-400 space-y-2 cursor-pointer hover:bg-red-100/60 transition"
-        : "p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2 cursor-pointer hover:border-[#1849B8] transition";
+      return { photosCount, hasVideo };
+    }
 
-      const closerName = o.closedByMaster || o.masterName || "";
-      const lastHist = Array.isArray(o.history) && o.history.length ? o.history[0] : null;
-      const isBroadcast = o.isBroadcast || o.masterName === ALL_MASTERS_LABEL;
-      const statusLabel = o.status === "Topshirildi" ? "ISH TUGATILDI" : (delayed ? "Kechikkan" : o.status);
+    function renderAdminReviewAndApprovedLists() {
+      const pendingListEl = document.getElementById("adminPendingReviewList");
+      const approvedListEl = document.getElementById("adminApprovedOrdersList");
+      const pendingCountEl = document.getElementById("pendingReviewCount");
+      const approvedCountEl = document.getElementById("approvedOrdersCount");
+      const sec4SubtitleEl = document.getElementById("sec4Subtitle");
+      if (!pendingListEl || !approvedListEl) return;
 
-      return `
-        <div onclick="openOrderDetail(${o.id})" class="${cardStyle}">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-bold ${delayed ? "text-red-700" : "text-slate-900"}">#${o.id}</span>
-                <span class="font-semibold text-slate-800">${escapeHtml(o.model)}</span>
-                <span class="text-xs px-2 py-0.5 rounded-md font-semibold ${badgeClass(o.status, delayed)}">${escapeHtml(statusLabel)}</span>
+      const pendingOrders = orders.filter(o => o.status === "Admin tekshiruvida");
+      const approvedOrders = orders.filter(o => o.status === "Topshirildi");
+
+      pendingCountEl.innerText = `${pendingOrders.length} ta`;
+      approvedCountEl.innerText = `${approvedOrders.length} ta`;
+      if (sec4SubtitleEl) {
+        sec4SubtitleEl.innerText = `${pendingOrders.length} tekshiruvda • ${approvedOrders.length} tasdiqlangan`;
+      }
+
+      if (!pendingOrders.length) {
+        pendingListEl.innerHTML = `<div class="text-center py-4 text-xs text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">Hozircha tekshiruv kutayotgan zayavka yo‘q</div>`;
+      } else {
+        pendingListEl.innerHTML = pendingOrders.map(o => {
+          const { photosCount, hasVideo } = getOrderMediaCounts(o);
+          const mediaInfo = `${photosCount}/5 rasm${hasVideo ? " + 🎥" : ""}`;
+          return `
+            <div onclick="openOrderDetail(${o.id})" class="p-3 rounded-xl border border-blue-200 bg-blue-50/40 space-y-2 cursor-pointer">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-bold text-slate-900">#${o.id}</span>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 text-[#1849B8]">⏳ Admin tekshiruvida</span>
+                  </div>
+                  <div class="text-sm font-semibold text-slate-800 mt-0.5">${escapeHtml(o.clientName || "")} • ${escapeHtml(o.model)}</div>
+                  <div class="text-xs text-slate-600 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                    <span>Usta:</span> ${renderMiniMasterPill(o.closedByMaster || o.masterName)}
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-[#1849B8] shrink-0">${Number(o.price || 0).toLocaleString()} so'm</span>
               </div>
-              <div class="text-xs font-medium text-slate-700 mt-1">👤 ${escapeHtml(o.clientName || "Noma'lum")} • 📞 ${escapeHtml(formatPhonesDisplay(o))}</div>
-              ${o.problem ? `<div class="text-xs font-medium text-[#1849B8] mt-1">⚠️ Muammo: ${escapeHtml(o.problem)}</div>` : ""}
-              <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 flex-wrap">
-                <span>📍 ${escapeHtml(o.address)} •</span>
-                ${isBroadcast
-                  ? `<span class="text-[#1849B8] font-semibold">📢 ${ALL_MASTERS_LABEL}</span>`
-                  : renderMiniMasterPill(o.masterName || "", "🛠")
-                }
+
+              ${o.workDone ? `<div class="text-xs text-slate-700 bg-white border border-blue-100 rounded-lg px-2.5 py-1.5">🛠 ${escapeHtml(o.workDone)}</div>` : ""}
+
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <button type="button" onclick="openOrderPhotosModal(${o.id}, event)" class="px-2.5 py-1.5 rounded-lg bg-white border border-blue-200 text-[#1849B8] text-xs font-semibold">
+                  🖼 Rasmlar (${mediaInfo})
+                </button>
+                <button type="button" onclick="approveOrderFromAdmin(${o.id}, event)" class="px-3.5 py-1.5 rounded-lg bg-[#1849B8] hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition">
+                  ✅ Tasdiqlash
+                </button>
               </div>
-              ${lastHist ? `
-                <div class="text-[11px] text-slate-600 mt-1">
-                  📋 Istorya: <span class="font-bold ${lastHist.label === "ISH TUGATILDI" ? "text-[#1849B8]" : (lastHist.label === "Ish yopildi" ? "text-neutral-900" : "")}">${escapeHtml(lastHist.label)}</span>${lastHist.note ? ` — ${escapeHtml(lastHist.note)}` : ""} <span class="text-slate-400">(${escapeHtml(lastHist.time)})</span>
-                </div>
-              ` : ""}
-              ${o.status === "Topshirildi" ? `
-                <div class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#1849B8] px-2.5 py-0.5 rounded-md mt-1">
-                  <span>ADMIN TASDIQLAGAN</span>
-                  ${closerName ? `<span class="font-normal text-blue-100">• ${escapeHtml(closerName)}</span>` : ""}
-                </div>
-              ` : ""}
-              ${o.status === "Admin tekshiruvida" ? `
-                <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1849B8] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md mt-1">
-                  ⏳ Admin tekshiruvini kutmoqda
-                </div>
-              ` : ""}
-              ${o.status === "OTMEN" && closerName ? `
-                <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md mt-1">
-                  ❌ OTMEN: ${renderMiniMasterPill(closerName)}
-                </div>
-              ` : ""}
             </div>
-            <div class="text-sm font-bold text-slate-900 whitespace-nowrap">${Number(o.price || 0).toLocaleString()} so'm</div>
-          </div>
-          ${o.workDone ? `<div class="text-xs text-slate-700 bg-white p-2 rounded-lg border border-slate-100">${escapeHtml(o.workDone)}</div>` : ""}
-          <div class="flex items-center gap-2 pt-1 flex-wrap">
-            <button type="button" onclick="openOrderPhotosModal(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-[#1849B8] text-white text-xs font-semibold">
-              🖼 Rasmlar (${photoCount}/5)${hasVideo ? " + 🎥" : ""}
-            </button>
-            ${opts.showApproveBtn ? `
-              <button type="button" onclick="approveOrderFromAdmin(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-[#1849B8] hover:bg-blue-700 text-white text-xs font-semibold">
-                ✅ Tasdiqlash
-              </button>
-            ` : ""}
-            ${renderCallButtonsHtml(o)}
-          </div>
-        </div>
-      `;
+          `;
+        }).join("");
+      }
+
+      if (!approvedOrders.length) {
+        approvedListEl.innerHTML = `<div class="text-center py-4 text-xs text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">Hali tasdiqlangan zayavka yo‘q</div>`;
+      } else {
+        approvedListEl.innerHTML = approvedOrders.map(o => {
+          const { photosCount, hasVideo } = getOrderMediaCounts(o);
+          const mediaInfo = `${photosCount}/5 rasm${hasVideo ? " + 🎥" : ""}`;
+          return `
+            <div onclick="openOrderDetail(${o.id})" class="p-3 rounded-xl border border-blue-200 bg-blue-50/40 space-y-1.5 cursor-pointer">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="font-bold text-slate-900">#${o.id}</span>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#1849B8] text-white">ISH TUGATILDI</span>
+                  </div>
+                  <div class="text-sm font-semibold text-slate-800 mt-0.5">${escapeHtml(o.clientName || "")} • ${escapeHtml(o.model)}</div>
+                  <div class="text-xs text-slate-600 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                    <span>Usta:</span> ${renderMiniMasterPill(o.closedByMaster || o.masterName)}
+                  </div>
+                </div>
+                <span class="text-xs font-bold text-[#1849B8] shrink-0">${Number(o.price || 0).toLocaleString()} so'm</span>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 pt-0.5">
+                <span class="text-[11px] text-slate-500">${escapeHtml(o.closedAt || "")}</span>
+                <button type="button" onclick="openOrderPhotosModal(${o.id}, event)" class="px-2.5 py-1 rounded-lg bg-white border border-blue-200 text-[#1849B8] text-xs font-semibold">
+                  🖼 Rasmlar (${mediaInfo})
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
     }
 
     function renderAdminOrders() {
-      const q = document.getElementById("adminSearch").value;
-      document.getElementById("clearAdminSearch").classList.toggle("hidden", !q);
+      const searchInput = document.getElementById("adminSearch");
+      const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const clearBtn = document.getElementById("clearAdminSearch");
+      if (clearBtn) clearBtn.classList.toggle("hidden", !query);
 
-      let list = orders.filter(o => {
-        if (currentFilter === "Barchasi") return true;
-        if (currentFilter === "Kechikkan") return isDelayed(o);
-        return o.status === currentFilter;
-      });
-      list = filterByQuery(list, q);
-      document.getElementById("adminCount").innerText = `${list.length} ta`;
+      renderAdminReviewAndApprovedLists();
 
-      const container = document.getElementById("adminOrdersList");
-      if (!list.length) {
-        container.innerHTML = `<div class="col-span-full text-center text-sm text-slate-400 py-6">Buyurtma topilmadi</div>`;
-      } else {
-        container.innerHTML = list.map(o => renderAdminOrderCardHtml(o)).join("");
-      }
+      const filtered = orders.filter(o => {
+        const delayed = isDelayed(o);
+        const matchStatus = currentFilter === "Barchasi"
+          ? true
+          : (currentFilter === "Kechikkan" ? delayed : o.status === currentFilter);
+        if (!matchStatus) return false;
+        if (!query) return true;
 
-      const pendingList = orders.filter(o => o.status === "Admin tekshiruvida");
-      const approvedList = orders.filter(o => o.status === "Topshirildi");
-
-      document.getElementById("pendingReviewCount").innerText = `${pendingList.length} ta`;
-      document.getElementById("approvedOrdersCount").innerText = `${approvedList.length} ta`;
-      document.getElementById("sec4Subtitle").innerText = `${pendingList.length} tekshiruvda • ${approvedList.length} tasdiqlangan`;
-
-      const pendingBox = document.getElementById("adminPendingReviewList");
-      pendingBox.innerHTML = pendingList.length
-        ? pendingList.map(o => renderAdminOrderCardHtml(o, { showApproveBtn: true })).join("")
-        : `<div class="text-center text-xs text-slate-400 py-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">Admin tekshiruvida zayavka yo‘q</div>`;
-
-      const approvedBox = document.getElementById("adminApprovedOrdersList");
-      approvedBox.innerHTML = approvedList.length
-        ? approvedList.map(o => renderAdminOrderCardHtml(o)).join("")
-        : `<div class="text-center text-xs text-slate-400 py-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">Hali Admin tasdiqlagan zayavka yo‘q</div>`;
-    }
-
-    function openSearchedMasterProfile(masterName) {
-      const target = masters.find(m => m.name === masterName);
-      if (!target) return;
-      if (isAdminUser) {
-        activeProfileMasterName = target.name;
-      }
-      switchMasterTab("profile");
-      renderProfileAndSettings();
-    }
-
-    function renderMasterOrders() {
-      const q = document.getElementById("masterSearch").value;
-      const cleanQ = q.replace("#", "").trim().toLowerCase();
-      const hasQuery = Boolean(cleanQ);
-      document.getElementById("clearMasterSearch").classList.toggle("hidden", !q);
-
-      const mastersBox = document.getElementById("masterSearchResults");
-      if (hasQuery && mastersBox) {
-        const matchedMasters = masters.filter(m =>
-          (m.name || "").toLowerCase().includes(cleanQ) ||
-          (m.phone || "").toLowerCase().includes(cleanQ) ||
-          (m.spec || "").toLowerCase().includes(cleanQ) ||
-          (m.tg || "").toLowerCase().includes(cleanQ)
+        return (
+          String(o.id).includes(query) ||
+          (o.clientName || "").toLowerCase().includes(query) ||
+          (o.phone || "").toLowerCase().includes(query) ||
+          (o.phone2 || "").toLowerCase().includes(query) ||
+          (o.model || "").toLowerCase().includes(query) ||
+          (o.address || "").toLowerCase().includes(query) ||
+          (o.problem || "").toLowerCase().includes(query) ||
+          (o.masterName || "").toLowerCase().includes(query) ||
+          (o.closedByMaster || "").toLowerCase().includes(query) ||
+          (o.status || "").toLowerCase().includes(query)
         );
+      });
 
-        if (matchedMasters.length) {
-          mastersBox.classList.remove("hidden");
-          mastersBox.innerHTML = matchedMasters.map(m => {
-            const isBlocked = Boolean(m.blocked);
-            const statusText = isBlocked ? "Bloklangan" : (m.ready !== false ? "Ishga tayyor" : "Band");
-            const statusCls = isBlocked ? "bg-red-100 text-red-700" : (m.ready !== false ? "bg-blue-50 text-[#1849B8]" : "bg-amber-50 text-amber-700");
-            const telHref = cleanTelHref(m.phone);
-            return `
-              <div onclick="openSearchedMasterProfile('${escapeHtml(m.name).replace(/'/g, "&#39;")}')" class="master-card-blue rounded-2xl p-3.5 border-blue-200 flex items-center justify-between gap-3 cursor-pointer hover:border-[#1849B8] transition">
-                <div class="flex items-center gap-3 min-w-0">
-                  <div class="w-11 h-11 rounded-full bg-blue-100 text-[#1849B8] text-xs font-bold flex items-center justify-center overflow-hidden border border-slate-200 shrink-0">
-                    ${renderAvatarInnerHtml(m, m.name)}
-                  </div>
-                  <div class="min-w-0">
-                    <div class="text-sm font-bold text-slate-900 truncate">🛠 ${escapeHtml(m.name)}</div>
-                    <div class="text-xs text-slate-500 truncate">${escapeHtml(m.phone || "")}${m.spec ? ` • ${escapeHtml(m.spec)}` : ""}</div>
-                  </div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  ${telHref ? `<a href="tel:${telHref}" onclick="event.stopPropagation()" class="px-2.5 py-1 rounded-lg bg-blue-50 text-[#1849B8] text-xs font-semibold">📞</a>` : ""}
-                  <span class="text-[11px] font-semibold px-2 py-1 rounded-full ${statusCls}">${statusText}</span>
-                </div>
-              </div>
-            `;
-          }).join("");
-        } else {
-          mastersBox.classList.add("hidden");
-          mastersBox.innerHTML = "";
-        }
-      } else if (mastersBox) {
-        mastersBox.classList.add("hidden");
-        mastersBox.innerHTML = "";
-      }
+      document.getElementById("adminCount").innerText = `${filtered.length} ta`;
+      const container = document.getElementById("adminOrdersList");
 
-      const currentMasterName = getCurrentProfileMaster().name;
-      const blocked = isCurrentMasterBlocked();
-      document.getElementById("masterBlockedBanner").classList.toggle("hidden", !blocked);
-
-      const baseOrders = hasQuery
-        ? orders
-        : orders.filter(o =>
-            o.isBroadcast ||
-            o.masterName === ALL_MASTERS_LABEL ||
-            o.masterName === currentMasterName ||
-            o.closedByMaster === currentMasterName
-          );
-
-      const active = filterByQuery(baseOrders, q);
-      const container = document.getElementById("masterOrdersList");
-      if (!active.length) {
-        container.innerHTML = `<div class="col-span-full text-center text-sm text-slate-400 py-10">Buyurtmalar topilmadi</div>`;
+      if (!filtered.length) {
+        container.innerHTML = `<div class="col-span-full text-center py-6 text-sm text-slate-400">Mos keladigan buyurtma topilmadi</div>`;
         return;
       }
 
-      container.innerHTML = active.map(o => {
+      container.innerHTML = filtered.map(o => {
         const delayed = isDelayed(o);
-        const photoCount = Object.values(o.photos || {}).filter(Boolean).length;
-        const hasVideo = Boolean(o.video);
+        const { photosCount, hasVideo } = getOrderMediaCounts(o);
+        const mediaText = `(${photosCount}/5${hasVideo ? " + 🎥" : ""})`;
         const isBroadcast = o.isBroadcast || o.masterName === ALL_MASTERS_LABEL;
-        const closerName = o.closedByMaster || o.masterName || "";
-        const lastHist = Array.isArray(o.history) && o.history.length ? o.history[0] : null;
-        const statusText = o.status === "Topshirildi" ? "ISH TUGATILDI" : (delayed ? `${o.status} • Kechikkan` : o.status);
 
-        const cardBorder = delayed
-          ? "master-card-blue rounded-2xl p-4 border-2 border-red-400 bg-red-50/40 space-y-2.5 cursor-pointer hover:border-red-500 transition"
-          : "master-card-blue rounded-2xl p-4 space-y-2.5 cursor-pointer hover:border-[#1849B8] transition";
+        let ownerHtml = "";
+        if (o.status === "Topshirildi") {
+          ownerHtml = `<div class="text-xs text-[#1849B8] font-semibold mt-0.5 flex items-center gap-1.5 flex-wrap">🔵 ISH TUGATILDI • Usta: ${renderMiniMasterPill(o.closedByMaster || o.masterName)}</div>`;
+        } else if (o.status === "Admin tekshiruvida") {
+          ownerHtml = `<div class="text-xs text-[#1849B8] font-semibold mt-0.5 flex items-center gap-1.5 flex-wrap">⏳ Admin tekshiruvida • Usta: ${renderMiniMasterPill(o.closedByMaster || o.masterName)}</div>`;
+        } else if (o.status === "OTMEN") {
+          ownerHtml = `<div class="text-xs text-rose-700 font-semibold mt-0.5 flex items-center gap-1.5 flex-wrap">❌ OTMEN: ${renderMiniMasterPill(o.closedByMaster || o.masterName)}</div>`;
+        } else if (isBroadcast) {
+          ownerHtml = `<div class="text-xs text-[#1849B8] font-semibold mt-0.5">📢 Hamma ustaga yuborilgan</div>`;
+        } else {
+          ownerHtml = `<div class="text-xs text-slate-600 mt-0.5 flex items-center gap-1.5 flex-wrap"><span>Usta:</span> ${renderMiniMasterPill(o.masterName)}</div>`;
+        }
+
+        const badgeLabel = o.status === "Topshirildi"
+          ? "ISH TUGATILDI"
+          : (delayed ? `${o.status} • Kechikkan` : o.status);
 
         return `
-          <div onclick="openOrderDetail(${o.id})" class="${cardBorder}">
+          <div onclick="openOrderDetail(${o.id})" class="p-3.5 rounded-xl border ${delayed ? "border-red-300 bg-red-50/40" : "border-slate-200 bg-white"} hover:border-[#1849B8] space-y-2 cursor-pointer transition">
             <div class="flex items-start justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
-                  <span class="text-lg font-bold text-slate-900">#${o.id}</span>
-                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md ${badgeClass(o.status, delayed)}">${escapeHtml(statusText)}</span>
+                  <span class="font-bold text-slate-900">#${o.id}</span>
+                  <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full ${badgeClass(o.status, delayed)}">${badgeLabel}</span>
                 </div>
-                <div class="text-sm font-semibold text-slate-800 mt-1">👤 ${escapeHtml(o.clientName || "Noma'lum")}</div>
-                <div class="text-slate-800 font-medium">${escapeHtml(o.model)}</div>
-                ${o.problem ? `<div class="text-xs font-semibold text-[#1849B8] mt-1">⚠️ Muammo: ${escapeHtml(o.problem)}</div>` : ""}
-                <div class="text-xs text-slate-500 mt-0.5">📍 ${escapeHtml(o.address)} • 📞 ${escapeHtml(formatPhonesDisplay(o))}</div>
-                ${lastHist ? `
-                  <div class="text-[11px] text-slate-600 mt-1">
-                    📋 <span class="font-bold ${lastHist.label === "ISH TUGATILDI" ? "text-[#1849B8]" : (lastHist.label === "Ish yopildi" ? "text-neutral-900" : "")}">${escapeHtml(lastHist.label)}</span>${lastHist.note ? ` — ${escapeHtml(lastHist.note)}` : ""}
-                  </div>
-                ` : ""}
-                ${isBroadcast
-                  ? `<div class="text-xs font-semibold text-[#1849B8] mt-1">📢 Hamma ustaga yuborilgan</div>`
-                  : (o.masterName ? `<div class="text-xs text-slate-600 mt-1 flex items-center gap-1.5 flex-wrap"><span>🛠 Usta:</span> ${renderMiniMasterPill(o.masterName)}</div>` : "")
-                }
-                ${o.status === "Topshirildi" && closerName ? `
-                  <div class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#1849B8] px-2.5 py-0.5 rounded-md mt-1">
-                    <span>ADMIN TASDIQLAGAN</span>
-                    <span class="font-normal text-blue-100">• ${escapeHtml(closerName)}</span>
-                  </div>
-                ` : ""}
-                ${o.status === "Admin tekshiruvida" ? `
-                  <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1849B8] bg-blue-50 border border-blue-200 px-2 py-0.5 rounded-md mt-1">
-                    ⏳ Admin tekshiruvida
-                  </div>
-                ` : ""}
-                ${o.status === "OTMEN" && closerName ? `
-                  <div class="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md mt-1">
-                    ❌ OTMEN: ${renderMiniMasterPill(closerName)}
-                  </div>
-                ` : ""}
+                <div class="text-sm font-semibold text-slate-800 mt-1">${escapeHtml(o.clientName || "")} • ${escapeHtml(o.model)}</div>
+                ${ownerHtml}
+                <div class="text-xs text-slate-400 mt-0.5">${escapeHtml(o.address)} • ${escapeHtml(formatPhonesDisplay(o))}</div>
+                ${o.problem ? `<div class="text-xs font-medium text-[#1849B8] mt-1">⚠️ Muammo: ${escapeHtml(o.problem)}</div>` : ""}
               </div>
-              <div class="flex flex-col items-end gap-1.5 shrink-0">
-                ${o.status === "Yangi" ? `
-                  <button onclick="acceptOrder(${o.id}, event)" ${blocked ? "disabled" : ""} class="${blocked ? "bg-slate-400 cursor-not-allowed" : "bg-[#1849B8] active:bg-blue-800"} text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow">
-                    Qabul qilish
-                  </button>
-                ` : ""}
-              </div>
+              <button onclick="deleteOrder(${o.id}, event)" title="O'chirish" class="text-slate-400 hover:text-red-600 text-sm font-bold px-2 py-1 shrink-0">✕</button>
             </div>
 
             <div class="flex items-center gap-2 pt-1 flex-wrap">
-              <button type="button" onclick="openOrderPhotosModal(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 hover:border-[#1849B8] text-[#1849B8] text-xs font-semibold">
-                🖼 Rasmlar (${photoCount}/5)${hasVideo ? " + 🎥" : ""}
+              <button onclick="openOrderPhotosModal(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-[#1849B8] text-xs font-semibold">
+                🖼 Rasmlar ${mediaText}
               </button>
+              ${o.status === "Admin tekshiruvida" ? `
+                <button onclick="approveOrderFromAdmin(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-[#1849B8] hover:bg-blue-800 text-white text-xs font-bold">
+                  ✅ Tasdiqlash
+                </button>
+              ` : ""}
               ${renderCallButtonsHtml(o)}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMasterOrders() {
+      const searchInput = document.getElementById("masterSearch");
+      const query = (searchInput ? searchInput.value : "").trim().toLowerCase();
+      const clearBtn = document.getElementById("clearMasterSearch");
+      const resultsBox = document.getElementById("masterSearchResults");
+      if (clearBtn) clearBtn.classList.toggle("hidden", !query);
+
+      const blockedBanner = document.getElementById("masterBlockedBanner");
+      const blocked = isCurrentMasterBlocked();
+      if (blockedBanner) blockedBanner.classList.toggle("hidden", !blocked);
+
+      const activeMaster = getCurrentProfileMaster().name;
+
+      if (query) {
+        resultsBox.classList.remove("hidden");
+        const matched = orders.filter(o =>
+          String(o.id).includes(query) ||
+          (o.clientName || "").toLowerCase().includes(query) ||
+          (o.masterName || "").toLowerCase().includes(query) ||
+          (o.closedByMaster || "").toLowerCase().includes(query) ||
+          (o.model || "").toLowerCase().includes(query) ||
+          (o.problem || "").toLowerCase().includes(query) ||
+          (o.phone || "").toLowerCase().includes(query) ||
+          (o.phone2 || "").toLowerCase().includes(query)
+        );
+
+        if (!matched.length) {
+          resultsBox.innerHTML = `<div class="master-card-blue rounded-xl p-3 text-xs text-slate-400 text-center">Qidiruv bo'yicha zayavka topilmadi</div>`;
+        } else {
+          resultsBox.innerHTML = matched.map(o => {
+            const { photosCount, hasVideo } = getOrderMediaCounts(o);
+            const mediaText = `(${photosCount}/5${hasVideo ? " + 🎥" : ""})`;
+            return `
+              <div onclick="openOrderDetail(${o.id})" class="master-card-blue rounded-xl p-3 flex items-center justify-between gap-2 cursor-pointer hover:border-[#1849B8]">
+                <div class="min-w-0">
+                  <div class="text-sm font-bold text-slate-900 truncate">#${o.id} • ${escapeHtml(o.clientName || "")} (${escapeHtml(o.model)})</div>
+                  <div class="text-xs text-slate-600 mt-0.5 flex items-center gap-1.5 flex-wrap">
+                    <span>Usta:</span> ${renderMiniMasterPill(o.closedByMaster || o.masterName)} <span>• ${escapeHtml(o.status === "Topshirildi" ? "ISH TUGATILDI" : o.status)}</span>
+                  </div>
+                </div>
+                <button onclick="openOrderPhotosModal(${o.id}, event)" class="px-2.5 py-1.5 rounded-lg bg-blue-50 text-[#1849B8] text-xs font-semibold shrink-0">
+                  🖼 ${mediaText}
+                </button>
+              </div>
+            `;
+          }).join("");
+        }
+      } else {
+        resultsBox.classList.add("hidden");
+        resultsBox.innerHTML = "";
+      }
+
+      const myOrders = orders.filter(o =>
+        o.status !== "Topshirildi" &&
+        o.status !== "OTMEN" &&
+        (o.isBroadcast || o.masterName === ALL_MASTERS_LABEL || o.masterName === activeMaster)
+      );
+
+      const container = document.getElementById("masterOrdersList");
+      if (!myOrders.length) {
+        container.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-400">Hozircha faol buyurtmalar yo‘q</div>`;
+        return;
+      }
+
+      container.innerHTML = myOrders.map(o => {
+        const delayed = isDelayed(o);
+        const { photosCount, hasVideo } = getOrderMediaCounts(o);
+        const mediaText = `(${photosCount}/5${hasVideo ? " + 🎥" : ""})`;
+        const isBroadcast = o.isBroadcast || o.masterName === ALL_MASTERS_LABEL;
+
+        return `
+          <div onclick="openOrderDetail(${o.id})" class="master-card-blue rounded-2xl p-4 space-y-2.5 cursor-pointer hover:border-[#1849B8] transition">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-lg font-bold text-slate-900">Buyurtma #${o.id}</span>
+                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md ${badgeClass(o.status, delayed)}">${delayed ? `${o.status} • Kechikkan` : o.status}</span>
+              </div>
+              <span class="text-xs text-slate-400">${escapeHtml(o.createdAt)}</span>
+            </div>
+
+            <div class="text-sm font-semibold text-slate-900">Mijoz: ${escapeHtml(o.clientName || "Kiritilmagan")}</div>
+            <div class="text-slate-800 font-medium">${escapeHtml(o.model)}</div>
+            ${o.problem ? `<div class="text-xs font-semibold text-[#1849B8] bg-blue-50 border border-blue-200 rounded-lg px-2.5 py-1.5">⚠️ Muammo: ${escapeHtml(o.problem)}</div>` : ""}
+            <div class="text-xs text-slate-500">${escapeHtml(o.address)} • Tel: ${escapeHtml(formatPhonesDisplay(o))}</div>
+            ${isBroadcast
+              ? `<div class="text-xs font-semibold text-[#1849B8]">📢 Hamma ustaga yuborilgan — birinchi qabul qilgan usta oladi</div>`
+              : `<div class="text-xs text-slate-600 flex items-center gap-1.5"><span>Usta:</span> ${renderMiniMasterPill(o.masterName)}</div>`
+            }
+
+            <div class="flex items-center justify-between gap-2 pt-1 flex-wrap">
+              <div class="flex items-center gap-2 flex-wrap">
+                ${renderCallButtonsHtml(o)}
+                <button onclick="openOrderPhotosModal(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-blue-50 text-[#1849B8] text-xs font-semibold">
+                  🖼 Rasmlar ${mediaText}
+                </button>
+              </div>
+              ${o.status === "Yangi" ? `
+                <button onclick="acceptOrder(${o.id}, event)" class="bg-[#1849B8] text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-sm active:scale-95 transition">
+                  Qabul qilish
+                </button>
+              ` : ""}
             </div>
           </div>
         `;
@@ -4892,42 +5077,42 @@
     }
 
     function renderHistory() {
-      const currentMasterName = getCurrentProfileMaster().name;
-      const done = orders.filter(
-        o => o.status === "Topshirildi" && (o.closedByMaster === currentMasterName || o.masterName === currentMasterName)
-      );
-      const total = done.reduce((sum, o) => sum + Number(o.price || 0), 0);
+      const done = orders.filter(o => o.status === "Topshirildi" || o.status === "OTMEN");
+      const total = done
+        .filter(o => o.status === "Topshirildi")
+        .reduce((sum, o) => sum + Number(o.price || 0), 0);
 
       document.getElementById("historyCount").innerText = `${done.length} ta`;
       document.getElementById("historyTotal").innerText = `${total.toLocaleString()} so'm`;
 
       const container = document.getElementById("historyList");
       if (!done.length) {
-        container.innerHTML = `<div class="col-span-full text-center text-sm text-slate-400 py-10">Hali tugatilgan buyurtmalar yo‘q</div>`;
+        container.innerHTML = `<div class="col-span-full text-center py-8 text-sm text-slate-400">Hali yakunlangan buyurtmalar yo‘q</div>`;
         return;
       }
 
       container.innerHTML = done.map(o => {
-        const photoCount = Object.values(o.photos || {}).filter(Boolean).length;
-        const hasVideo = Boolean(o.video);
-        const closerName = o.closedByMaster || o.masterName || currentMasterName;
+        const { photosCount, hasVideo } = getOrderMediaCounts(o);
+        const mediaText = `(${photosCount}/5${hasVideo ? " + 🎥" : ""})`;
+        const isCancelled = o.status === "OTMEN";
         return `
-          <div onclick="openOrderDetail(${o.id})" class="master-card-blue rounded-2xl p-4 space-y-2 cursor-pointer hover:border-[#1849B8] transition">
-            <div class="flex justify-between items-start gap-2">
-              <div>
-                <div class="font-bold text-slate-900">#${o.id} — ${escapeHtml(o.model)}</div>
-                <div class="text-xs font-medium text-slate-700 mt-0.5">👤 ${escapeHtml(o.clientName || "Noma'lum")} • 📞 ${escapeHtml(formatPhonesDisplay(o))}</div>
-                <div class="text-xs text-slate-600 mt-0.5">📍 ${escapeHtml(o.address)}</div>
-                <div class="text-xs text-slate-700 mt-1 flex items-center gap-1.5 flex-wrap">
-                  <span class="bg-[#1849B8] text-white text-[11px] font-bold px-2 py-0.5 rounded">ADMIN TASDIQLAGAN</span>
-                  <span>Usta:</span> ${renderMiniMasterPill(closerName)}
-                </div>
+          <div onclick="openOrderDetail(${o.id})" class="master-card-blue rounded-2xl p-4 space-y-1.5 cursor-pointer hover:border-[#1849B8]">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-slate-900">Buyurtma #${o.id}</span>
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-md ${badgeClass(o.status)}">${isCancelled ? "OTMEN" : "ISH TUGATILDI"}</span>
               </div>
-              <div class="text-sm font-bold text-[#1849B8]">${Number(o.price || 0).toLocaleString()} so'm</div>
+              <span class="font-bold ${isCancelled ? "text-rose-700" : "text-[#1849B8]"}">${isCancelled ? "0 so'm" : `${Number(o.price).toLocaleString()} so'm`}</span>
             </div>
-            <div class="flex items-center gap-2 pt-1 flex-wrap">
-              <button type="button" onclick="openOrderPhotosModal(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-[#1849B8] text-xs font-semibold">
-                🖼 Rasmlar (${photoCount}/5)${hasVideo ? " + 🎥" : ""}
+            <div class="text-sm font-semibold text-slate-900">Mijoz: ${escapeHtml(o.clientName || "")} • ${escapeHtml(o.model)}</div>
+            <div class="text-xs ${isCancelled ? "text-rose-700" : "text-[#1849B8]"} font-semibold flex items-center gap-1.5 flex-wrap">
+              <span>${isCancelled ? "❌ OTMEN qilgan:" : "🔵 Usta:"}</span>
+              ${renderMiniMasterPill(o.closedByMaster || o.masterName)}
+            </div>
+            ${o.workDone ? `<div class="text-xs text-slate-500">Izoh: ${escapeHtml(o.workDone)}</div>` : ""}
+            <div class="pt-1 flex items-center gap-2 flex-wrap">
+              <button onclick="openOrderPhotosModal(${o.id}, event)" class="px-3 py-1.5 rounded-lg bg-blue-50 text-[#1849B8] text-xs font-semibold">
+                🖼 Rasmlar ${mediaText}
               </button>
               ${renderCallButtonsHtml(o)}
             </div>
@@ -4936,90 +5121,29 @@
       }).join("");
     }
 
-    function switchMasterTab(tab) {
-      document.getElementById("masterOrdersTab").classList.add("hidden");
-      document.getElementById("masterSkladTab").classList.add("hidden");
-      document.getElementById("masterDetailTab").classList.add("hidden");
-      document.getElementById("masterHistoryTab").classList.add("hidden");
-      document.getElementById("masterProfileTab").classList.add("hidden");
+    function syncRoleUI() {
+      const roleSwitchBtn = document.getElementById("roleSwitchBtn");
+      roleSwitchBtn.classList.toggle("hidden", !isAdminUser);
+      roleSwitchBtn.innerText = currentRole === "admin" ? "Usta oynasi ⇄" : "Admin panel ⇄";
+
       document.getElementById("backBtn").classList.add("hidden");
+      document.getElementById("masterDetailTab").classList.add("hidden");
 
-      ["nav-orders", "nav-sklad", "nav-history", "nav-profile"].forEach(id => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.remove("is-active");
-        el.classList.add("opacity-85");
-      });
-
-      if (tab === "orders") {
-        document.getElementById("masterOrdersTab").classList.remove("hidden");
-        const navBtn = document.getElementById("nav-orders");
-        navBtn.classList.add("is-active");
-        navBtn.classList.remove("opacity-85");
-        document.getElementById("headerTitle").innerText = "Buyurtmalar";
-        renderMasterOrders();
-      } else if (tab === "sklad") {
-        document.getElementById("masterSkladTab").classList.remove("hidden");
-        const navBtn = document.getElementById("nav-sklad");
-        navBtn.classList.add("is-active");
-        navBtn.classList.remove("opacity-85");
-        document.getElementById("headerTitle").innerText = "Sklad";
-        renderMasterSkladList();
-      } else if (tab === "history") {
-        document.getElementById("masterHistoryTab").classList.remove("hidden");
-        const navBtn = document.getElementById("nav-history");
-        navBtn.classList.add("is-active");
-        navBtn.classList.remove("opacity-85");
-        document.getElementById("headerTitle").innerText = "Tarix";
-        renderHistory();
-      } else if (tab === "profile") {
-        document.getElementById("masterProfileTab").classList.remove("hidden");
-        const navBtn = document.getElementById("nav-profile");
-        navBtn.classList.add("is-active");
-        navBtn.classList.remove("opacity-85");
-        document.getElementById("headerTitle").innerText = "Profil";
-        renderProfileAndSettings();
-      }
-    }
-
-    function toggleReadyStatus() {
-      const isReady = document.getElementById("readyToggle").checked;
-      const m = getCurrentProfileMaster();
-      m.ready = isReady;
-      saveLocal();
-      saveMasterToServer(m);
-      updateReadyBadge(isReady, Boolean(m.blocked));
-      renderAdminMastersDirectory();
-    }
-
-    function updateReadyBadge(isReady, isBlocked = false) {
-      const label = document.getElementById("statusLabel");
-      const bannerBadge = document.getElementById("activeMasterStatusBadge");
-
-      if (isBlocked) {
-        label.innerText = "Bloklangan";
-        label.className = "font-semibold text-red-700";
-        if (bannerBadge) {
-          bannerBadge.innerText = "Bloklangan";
-          bannerBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-red-100 text-red-700 shrink-0";
-        }
-        return;
-      }
-
-      if (isReady) {
-        label.innerText = "Ishga tayyor";
-        label.className = "font-semibold text-[#1849B8]";
-        if (bannerBadge) {
-          bannerBadge.innerText = "Ishga tayyor";
-          bannerBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-blue-50 text-[#1849B8] border border-blue-200 shrink-0";
-        }
+      if (isAdminUser && currentRole === "admin") {
+        document.getElementById("adminView").classList.remove("hidden");
+        document.getElementById("adminBottomNav").classList.remove("hidden");
+        document.getElementById("masterView").classList.add("hidden");
+        document.getElementById("bottomNav").classList.add("hidden");
+        document.getElementById("headerTitle").innerText = "Admin Panel";
+        syncAdminSectionsUI();
+        renderAdminPrintOrderResults();
       } else {
-        label.innerText = "Band";
-        label.className = "font-semibold text-amber-600";
-        if (bannerBadge) {
-          bannerBadge.innerText = "Band";
-          bannerBadge.className = "text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 shrink-0";
-        }
+        document.getElementById("adminView").classList.add("hidden");
+        document.getElementById("adminBottomNav").classList.add("hidden");
+        document.getElementById("sec3Body")?.classList.add("hidden");
+        document.getElementById("masterView").classList.remove("hidden");
+        document.getElementById("bottomNav").classList.remove("hidden");
+        switchMasterTab("orders");
       }
     }
 
@@ -5029,45 +5153,504 @@
       syncRoleUI();
     }
 
-    function syncRoleUI() {
-      const switchBtn = document.getElementById("roleSwitchBtn");
-      if (isAdminUser) {
-        switchBtn.classList.remove("hidden");
-        switchBtn.innerText = currentRole === "admin" ? "Usta oynasi ⇄" : "Admin panel ⇄";
-      } else {
-        switchBtn.classList.add("hidden");
-        currentRole = "master";
-      }
-
+    function switchMasterTab(tab) {
+      document.getElementById("masterOrdersTab").classList.add("hidden");
+      document.getElementById("masterDetailTab").classList.add("hidden");
+      document.getElementById("masterSkladTab").classList.add("hidden");
+      document.getElementById("masterHistoryTab").classList.add("hidden");
+      document.getElementById("masterProfileTab").classList.add("hidden");
       document.getElementById("backBtn").classList.add("hidden");
 
-      if (currentRole === "admin" && isAdminUser) {
-        document.getElementById("adminView").classList.remove("hidden");
-        document.getElementById("adminBottomNav").classList.remove("hidden");
-        document.getElementById("masterView").classList.add("hidden");
-        document.getElementById("bottomNav").classList.add("hidden");
-        document.getElementById("headerTitle").innerText = "Admin Panel";
-        syncAdminSectionsUI();
-        renderAll();
+      ["orders", "sklad", "history", "profile"].forEach(t => {
+        const el = document.getElementById(`nav-${t}`);
+        if (!el) return;
+        el.className = t === tab
+          ? "dock-sticker-pill is-active flex-1 flex flex-col items-center py-1 px-1 text-white"
+          : "dock-sticker-pill flex-1 flex flex-col items-center py-1 px-1 text-white/85 hover:text-white";
+      });
+
+      if (tab === "orders") {
+        document.getElementById("masterOrdersTab").classList.remove("hidden");
+        document.getElementById("headerTitle").innerText = "Buyurtmalar";
+      } else if (tab === "sklad") {
+        document.getElementById("masterSkladTab").classList.remove("hidden");
+        document.getElementById("headerTitle").innerText = "Sklad";
+        renderMasterSkladList();
+      } else if (tab === "history") {
+        document.getElementById("masterHistoryTab").classList.remove("hidden");
+        document.getElementById("headerTitle").innerText = "Tarix";
       } else {
-        document.getElementById("adminView").classList.add("hidden");
-        document.getElementById("adminBottomNav").classList.add("hidden");
-        document.getElementById("masterView").classList.remove("hidden");
-        document.getElementById("bottomNav").classList.remove("hidden");
+        document.getElementById("masterProfileTab").classList.remove("hidden");
+        document.getElementById("headerTitle").innerText = "Profil va Sozlamalar";
+      }
+    }
+
+    function goBackToList() {
+      if (isAdminUser && openedFromRole === "admin") {
+        currentRole = "admin";
+        syncRoleUI();
+      } else {
         switchMasterTab("orders");
       }
     }
+
+    // ==================== SKLAD BO'LIMI LOGIKASI ====================
+    const STORAGE_KEY = 'sklad_items_v5';
+    const USED_STORAGE_KEY = 'sklad_used_items_v5';
+
+    const docNumberInput = document.getElementById('docNumber');
+    const autoNumberBadge = document.getElementById('autoNumberBadge');
+    const brandInput = document.getElementById('brandInput');
+    const partInput = document.getElementById('partInput');
+    const qrCodeInput = document.getElementById('qrCodeInput');
+    const qrStatusText = document.getElementById('qrStatusText');
+    const photoFileInput = document.getElementById('photoFileInput');
+    const photoCountText = document.getElementById('photoCountText');
+    const photosStrip = document.getElementById('photosStrip');
+    const skladList = document.getElementById('skladList');
+    const itemsCountBadge = document.getElementById('itemsCountBadge');
+    const usedList = document.getElementById('usedList');
+    const usedCountBadge = document.getElementById('usedCountBadge');
+    const skladPrintSheet = document.getElementById('skladPrintSheet');
+    const activePaperBadge = document.getElementById('activePaperBadge');
+    const paperButtons = document.querySelectorAll('.paper-btn');
+    const skladSearchInput = document.getElementById('skladSearchInput');
+    const skladSearchClearBtn = document.getElementById('skladSearchClearBtn');
+
+    let draftPhotos = [];
+    let selectedPaper = '80';
+    let expandedItemId = null;
+    let expandedMasterSkladId = null;
+    let activeSearchQuery = '';
+    let skladItems = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    let usedItems = JSON.parse(localStorage.getItem(USED_STORAGE_KEY) || '[]');
+
+    function buildQrCodeSvg(textValue) {
+      const str = String(textValue || "161226-01");
+      const size = 21;
+      const cells = [];
+
+      function isFinder(r, c) {
+        return (r < 7 && c < 7) || (r < 7 && c >= size - 7) || (r >= size - 7 && c < 7);
+      }
+
+      function finderFilled(r, c) {
+        let lr = r, lc = c;
+        if (r < 7 && c >= size - 7) lc = c - (size - 7);
+        else if (r >= size - 7 && c < 7) lr = r - (size - 7);
+        if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+        if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+        return false;
+      }
+
+      let hash = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        hash ^= str.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          let filled = false;
+          if (isFinder(r, c)) {
+            filled = finderFilled(r, c);
+          } else {
+            const mix = ((hash >>> ((r + c) % 16)) ^ (r * 31 + c * 17 + str.charCodeAt((r * size + c) % str.length))) & 7;
+            filled = mix === 0 || mix === 2 || mix === 5;
+          }
+          if (filled) {
+            cells.push(`<rect x="${c + 1}" y="${r + 1}" width="1" height="1" rx="0.18" fill="#0d3b9e"/>`);
+          }
+        }
+      }
+
+      return `<svg viewBox="0 0 ${size + 2} ${size + 2}" xmlns="http://www.w3.org/2000/svg" shape-rendering="geometricPrecision">${cells.join("")}</svg>`;
+    }
+
+    function getTodayDateString() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      return `${dd}.${mm}.${yyyy}`;
+    }
+
+    function generateAutoCode() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yy = String(now.getFullYear()).slice(-2);
+      const prefix = `${dd}${mm}${yy}`;
+      const allCodes = [...skladItems, ...usedItems].map(i => i.code || '');
+      const todayCount = allCodes.filter(c => c.startsWith(prefix)).length;
+      return `${prefix}-${String(todayCount + 1).padStart(2, '0')}`;
+    }
+
+    function syncPartCode() {
+      const code = generateAutoCode();
+      docNumberInput.value = code;
+      autoNumberBadge.textContent = code;
+      if (!qrCodeInput.dataset.manual) {
+        qrCodeInput.value = code;
+        qrStatusText.textContent = `QR: ${code}`;
+      }
+      updatePrintPreview();
+    }
+
+    function setPaperSize(size) {
+      selectedPaper = size;
+      paperButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.paper === size));
+      skladPrintSheet.classList.remove('sheet-58', 'sheet-80', 'sheet-a4');
+      skladPrintSheet.classList.add(`sheet-${size}`);
+      activePaperBadge.textContent = size === 'a4' ? 'A4' : `${size} mm`;
+    }
+
+    paperButtons.forEach(btn => btn.addEventListener('click', () => setPaperSize(btn.dataset.paper)));
+
+    function updatePrintPreview(customData = null) {
+      const codeVal = customData ? customData.code : (docNumberInput.value.trim() || generateAutoCode());
+      const partVal = customData ? customData.part : (partInput.value.trim() || 'Kompressor');
+      const brandVal = customData ? customData.brand : (brandInput.value.trim() || 'Samsung');
+      const qrVal = customData ? customData.qr : (qrCodeInput.value.trim() || codeVal);
+      const dateVal = customData ? customData.date : getTodayDateString();
+
+      document.getElementById('pCode').textContent = codeVal;
+      document.getElementById('pPart').textContent = partVal;
+      document.getElementById('pBrand').textContent = brandVal;
+      document.getElementById('pDate').textContent = dateVal;
+      document.getElementById('pQrSvgBox').innerHTML = buildQrCodeSvg(qrVal);
+    }
+
+    function renderDraftPhotos() {
+      photoCountText.textContent = `${draftPhotos.length} ta rasm tanlandi`;
+      photosStrip.innerHTML = draftPhotos.map((src, index) => `
+        <div class="photo-chip">
+          <img src="${src}" alt="Rasm ${index + 1}" />
+          <button type="button" class="photo-remove" data-remove="${index}">×</button>
+        </div>
+      `).join('');
+
+      photosStrip.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          draftPhotos.splice(Number(btn.dataset.remove), 1);
+          renderDraftPhotos();
+        });
+      });
+    }
+
+    function clearMasterSkladSearch() {
+      const inp = document.getElementById('masterSkladSearchInput');
+      if (inp) inp.value = '';
+      renderMasterSkladList();
+    }
+
+    function renderMasterSkladList() {
+      const listEl = document.getElementById('masterSkladList');
+      const countEl = document.getElementById('masterSkladCountBadge');
+      const searchEl = document.getElementById('masterSkladSearchInput');
+      const clearEl = document.getElementById('masterSkladSearchClearBtn');
+      if (!listEl || !countEl) return;
+
+      const q = (searchEl?.value || '').trim().toLowerCase();
+      if (clearEl) clearEl.classList.toggle('visible', q.length > 0);
+
+      const filtered = q
+        ? skladItems.filter(item =>
+            (item.part || '').toLowerCase().includes(q) ||
+            (item.brand || '').toLowerCase().includes(q) ||
+            (item.code || '').toLowerCase().includes(q) ||
+            (item.qr || '').toLowerCase().includes(q)
+          )
+        : skladItems;
+
+      countEl.textContent = q ? `${filtered.length} / ${skladItems.length} ta` : `${skladItems.length} ta`;
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">${q ? 'Qidiruv bo‘yicha zapchast topilmadi' : 'Skladda hozircha zapchast yo‘q'}</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(item => {
+        const isOpen = expandedMasterSkladId === item.id;
+        return `
+          <div class="sklad-item">
+            <div class="item-top">
+              <button type="button" class="item-code-btn" onclick="toggleMasterSkladDetail('${item.id}')">
+                <span>ID: ${escapeHtml(item.code)}</span>
+                <span>${isOpen ? '▲' : '▼'}</span>
+              </button>
+              <span class="text-xs font-bold text-[#1849B8] bg-blue-50 px-2.5 py-1 rounded-full">${escapeHtml(item.brand || 'Brendsiz')}</span>
+            </div>
+            <div class="item-part">${escapeHtml(item.part)}</div>
+            <div class="item-meta">QR: <strong>${escapeHtml(item.qr)}</strong> • Sana: ${escapeHtml(item.date)}</div>
+            ${item.photos && item.photos.length ? `
+              <div class="item-photos">
+                ${item.photos.map((src, i) => `<img src="${src}" alt="Zapchast" onclick="openFullPhoto('${src}', '${escapeHtml(item.part)} (${escapeHtml(item.code)}) - ${i + 1}')" />`).join('')}
+              </div>
+            ` : ''}
+            <div class="item-detail-panel ${isOpen ? 'open' : ''}">
+              <div class="item-meta">
+                <strong>To‘liq ma’lumot:</strong><br/>
+                • Zapchast kodi: <b>${escapeHtml(item.code)}</b><br/>
+                • Zapchast: <b>${escapeHtml(item.part)}</b><br/>
+                • Brend: <b>${escapeHtml(item.brand)}</b><br/>
+                • QR qiymati: <b>${escapeHtml(item.qr)}</b><br/>
+                • Qo‘shilgan sana: <b>${escapeHtml(item.date)}</b>
+              </div>
+              <button type="button" class="btn-used w-full" onclick="markItemAsUsed('${item.id}')">✓ Ishlatildi (Skladdan chiqarish)</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleMasterSkladDetail(id) {
+      expandedMasterSkladId = expandedMasterSkladId === id ? null : id;
+      renderMasterSkladList();
+    }
+
+    function renderSkladList() {
+      const q = activeSearchQuery.trim().toLowerCase();
+      skladSearchClearBtn.classList.toggle('visible', q.length > 0);
+
+      const filtered = q
+        ? skladItems.filter(item =>
+            (item.part || '').toLowerCase().includes(q) ||
+            (item.brand || '').toLowerCase().includes(q) ||
+            (item.code || '').toLowerCase().includes(q) ||
+            (item.qr || '').toLowerCase().includes(q)
+          )
+        : skladItems;
+
+      itemsCountBadge.textContent = q
+        ? `${filtered.length} / ${skladItems.length} ta`
+        : `${skladItems.length} ta`;
+
+      if (!filtered.length) {
+        skladList.innerHTML = `<div class="empty-state">${q ? 'Qidiruv bo‘yicha zapchast topilmadi' : 'Skladda hozircha zapchast yo‘q'}</div>`;
+        renderMasterSkladList();
+        return;
+      }
+
+      skladList.innerHTML = filtered.map(item => {
+        const isOpen = expandedItemId === item.id;
+        return `
+          <div class="sklad-item">
+            <div class="item-top">
+              <button type="button" class="item-code-btn" data-toggle-id="${item.id}">
+                <span>ID: ${escapeHtml(item.code)}</span>
+                <span>${isOpen ? '▲' : '▼'}</span>
+              </button>
+            </div>
+            <div>
+              <div class="item-part">${escapeHtml(item.part)}</div>
+              <div class="item-meta">Brend: <strong>${escapeHtml(item.brand)}</strong> • QR: <strong>${escapeHtml(item.qr)}</strong></div>
+            </div>
+            ${item.photos && item.photos.length ? `<div class="item-photos">${item.photos.map((src, i) => `<img src="${src}" alt="Zapchast" onclick="openFullPhoto('${src}', '${escapeHtml(item.part)} (${escapeHtml(item.code)}) - ${i + 1}')" />`).join('')}</div>` : ''}
+
+            <div class="item-detail-panel ${isOpen ? 'open' : ''}">
+              <div class="item-meta">
+                <strong>To‘liq ma’lumot:</strong><br/>
+                • Zapchast kodi: <b>${escapeHtml(item.code)}</b><br/>
+                • Zapchast: <b>${escapeHtml(item.part)}</b><br/>
+                • Brend: <b>${escapeHtml(item.brand)}</b><br/>
+                • QR qiymati: <b>${escapeHtml(item.qr)}</b><br/>
+                • Qo‘shilgan sana: <b>${escapeHtml(item.date)}</b><br/>
+                • Rasmlar soni: <b>${item.photos ? item.photos.length : 0} ta</b>
+              </div>
+              <div class="detail-actions">
+                <button type="button" class="btn-used" data-used-id="${item.id}">✓ Ishlatildi</button>
+                <button type="button" class="btn-detail-print" data-print-id="${item.id}">🖨️ Printer</button>
+                <button type="button" class="btn-delete-inside" data-del-id="${item.id}">🗑️ O‘chirish</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      skladList.querySelectorAll('[data-toggle-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.toggleId;
+          expandedItemId = expandedItemId === id ? null : id;
+          renderSkladList();
+        });
+      });
+
+      skladList.querySelectorAll('[data-used-id]').forEach(btn => {
+        btn.addEventListener('click', () => markItemAsUsed(btn.dataset.usedId));
+      });
+
+      skladList.querySelectorAll('[data-print-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = skladItems.find(x => x.id === btn.dataset.printId);
+          if (found) {
+            updatePrintPreview(found);
+            triggerSkladPrint();
+          }
+        });
+      });
+
+      skladList.querySelectorAll('[data-del-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          skladItems = skladItems.filter(x => x.id !== btn.dataset.delId);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(skladItems));
+          expandedItemId = null;
+          syncPartCode();
+          renderSkladList();
+        });
+      });
+
+      renderMasterSkladList();
+    }
+
+    function markItemAsUsed(id) {
+      const idx = skladItems.findIndex(x => x.id === id);
+      if (idx === -1) return;
+      const [item] = skladItems.splice(idx, 1);
+      item.usedAt = getTodayDateString();
+      usedItems.unshift(item);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(skladItems));
+      localStorage.setItem(USED_STORAGE_KEY, JSON.stringify(usedItems));
+      expandedItemId = null;
+      expandedMasterSkladId = null;
+      syncPartCode();
+      renderSkladList();
+      renderUsedList();
+    }
+
+    function renderUsedList() {
+      usedCountBadge.textContent = `${usedItems.length} ta`;
+      if (!usedItems.length) {
+        usedList.innerHTML = `<div class="empty-state">Hali ishlatilgan zapchast yo‘q</div>`;
+        return;
+      }
+
+      usedList.innerHTML = usedItems.map(item => `
+        <div class="used-item-card">
+          <div class="used-top-row">
+            <span class="used-badge">Ishlatildi • ID: ${escapeHtml(item.code)}</span>
+            <button type="button" class="btn-return-side" data-return-id="${item.id}">↩️ Skladga qaytarish</button>
+          </div>
+          <div>
+            <div class="item-part">${escapeHtml(item.part)}</div>
+            <div class="item-meta">Brend: <strong>${escapeHtml(item.brand)}</strong> • QR: <strong>${escapeHtml(item.qr)}</strong> • Sana: ${escapeHtml(item.usedAt || item.date)}</div>
+          </div>
+          ${item.photos && item.photos.length ? `<div class="item-photos">${item.photos.map((src, i) => `<img src="${src}" alt="Ishlatilgan" onclick="openFullPhoto('${src}', '${escapeHtml(item.part)} (${escapeHtml(item.code)}) - ${i + 1}')" />`).join('')}</div>` : ''}
+        </div>
+      `).join('');
+
+      usedList.querySelectorAll('[data-return-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = usedItems.findIndex(x => x.id === btn.dataset.returnId);
+          if (idx === -1) return;
+          const [item] = usedItems.splice(idx, 1);
+          delete item.usedAt;
+          skladItems.unshift(item);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(skladItems));
+          localStorage.setItem(USED_STORAGE_KEY, JSON.stringify(usedItems));
+          syncPartCode();
+          renderSkladList();
+          renderUsedList();
+        });
+      });
+    }
+
+    skladSearchInput.addEventListener('input', () => {
+      activeSearchQuery = skladSearchInput.value;
+      renderSkladList();
+    });
+
+    skladSearchClearBtn.addEventListener('click', () => {
+      activeSearchQuery = '';
+      skladSearchInput.value = '';
+      renderSkladList();
+      skladSearchInput.focus();
+    });
+
+    document.getElementById('qrBtn').addEventListener('click', () => {
+      const code = generateAutoCode();
+      qrCodeInput.value = code;
+      delete qrCodeInput.dataset.manual;
+      qrStatusText.textContent = `QR: ${code}`;
+      updatePrintPreview();
+      qrCodeInput.focus();
+    });
+
+    qrCodeInput.addEventListener('input', () => {
+      qrCodeInput.dataset.manual = '1';
+      qrStatusText.textContent = qrCodeInput.value.trim() ? `QR: ${qrCodeInput.value.trim()}` : 'Avto yaratish / kiritish';
+      updatePrintPreview();
+    });
+
+    partInput.addEventListener('input', () => updatePrintPreview());
+    brandInput.addEventListener('input', () => updatePrintPreview());
+
+    document.getElementById('photoPlusBtn').addEventListener('click', () => photoFileInput.click());
+
+    photoFileInput.addEventListener('change', (e) => {
+      Array.from(e.target.files || []).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          draftPhotos.push(reader.result);
+          renderDraftPhotos();
+        };
+        reader.readAsDataURL(file);
+      });
+      photoFileInput.value = '';
+    });
+
+    document.getElementById('saveItemBtn').addEventListener('click', () => {
+      const code = generateAutoCode();
+      const brand = brandInput.value.trim() || 'Brendsiz';
+      const part = partInput.value.trim();
+      const qr = qrCodeInput.value.trim() || code;
+
+      if (!part) {
+        partInput.focus();
+        notify('Zapchast nomini kiriting!');
+        return;
+      }
+
+      const newItem = {
+        id: Date.now().toString(36),
+        code,
+        brand,
+        part,
+        qr,
+        date: getTodayDateString(),
+        photos: [...draftPhotos]
+      };
+
+      skladItems.unshift(newItem);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(skladItems));
+
+      brandInput.value = '';
+      partInput.value = '';
+      draftPhotos = [];
+      delete qrCodeInput.dataset.manual;
+      renderDraftPhotos();
+      syncPartCode();
+      renderSkladList();
+      updatePrintPreview(newItem);
+      notify(`Skladga qo'shildi (ID: ${code})!`);
+    });
+
+    document.getElementById('printBtn').addEventListener('click', () => {
+      updatePrintPreview();
+      triggerSkladPrint();
+    });
 
     function renderAll() {
       syncSelectedMasterUI();
       renderAdminMastersDirectory();
       renderAdminOrders();
       renderAdminPrintOrderResults();
-      syncBeruniyPreview();
       renderMasterOrders();
-      renderMasterSkladList();
       renderHistory();
       renderProfileAndSettings();
+      renderSkladList();
+      renderUsedList();
+      syncBeruniyPreview();
       if (modalOrderId !== null) openOrderPhotosModal(modalOrderId);
     }
 
@@ -5085,588 +5668,20 @@
       }
     });
 
-    // ==================== SKLAD BO'LIMI FUNKSIYALARI ====================
-    const SKLAD_KEY = 'beruniy_sklad_items_v1';
-    const USED_KEY = 'beruniy_sklad_used_v1';
-    const SEQ_KEY = 'beruniy_sklad_seq_v1';
-
-    let pendingPhotos = [];
-    let selectedPaper = '80';
-    let expandedItemId = null;
-
-    function loadArray(key) {
-      try {
-        const raw = localStorage.getItem(key);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
-      }
-    }
-
-    function saveArray(key, arr) {
-      try {
-        localStorage.setItem(key, JSON.stringify(arr));
-      } catch (_) {
-        alert("Xotira to'lgan! Rasmlarni kamroq yuklang.");
-      }
-    }
-
-    let skladItems = loadArray(SKLAD_KEY);
-    let usedItems = loadArray(USED_KEY);
-
-    function getTodayDateString() {
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yyyy = String(now.getFullYear());
-      return `${dd}.${mm}.${yyyy}`;
-    }
-
-    function getTodayShortPrefix() {
-      const now = new Date();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yy = String(now.getFullYear()).slice(-2);
-      return `${dd}${mm}${yy}`;
-    }
-
-    function buildAutoCode() {
-      const prefix = getTodayShortPrefix();
-      let seqState = { date: prefix, seq: 1 };
-      try {
-        const raw = localStorage.getItem(SEQ_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.date === prefix) {
-            seqState = parsed;
-          }
-        }
-      } catch (_) {}
-
-      const usedCodes = new Set([
-        ...skladItems.map(i => i.code),
-        ...usedItems.map(i => i.code)
-      ]);
-
-      let nextNum = Math.max(1, Number(seqState.seq) || 1);
-      let candidate = `${prefix}-${String(nextNum).padStart(2, '0')}`;
-      while (usedCodes.has(candidate)) {
-        nextNum += 1;
-        candidate = `${prefix}-${String(nextNum).padStart(2, '0')}`;
-      }
-      return candidate;
-    }
-
-    function bumpSequenceAfterSave(savedCode) {
-      const prefix = getTodayShortPrefix();
-      const match = String(savedCode || '').match(new RegExp(`^${prefix}-(\\d+)$`));
-      const num = match ? parseInt(match[1], 10) : 1;
-      localStorage.setItem(SEQ_KEY, JSON.stringify({
-        date: prefix,
-        seq: num + 1
-      }));
-    }
-
-    function syncPartCode() {
-      const code = buildAutoCode();
-      const docEl = document.getElementById('docNumber');
-      const badgeEl = document.getElementById('autoNumberBadge');
-      if (docEl) docEl.value = code;
-      if (badgeEl) badgeEl.textContent = code;
-      updatePrintPreview();
-    }
-
-    function updatePhotoCounter() {
-      const el = document.getElementById('photoCountText');
-      if (el) el.textContent = `${pendingPhotos.length} ta rasm tanlandi`;
-    }
-
-    function renderPendingPhotos() {
-      const strip = document.getElementById('photosStrip');
-      if (!strip) return;
-      strip.innerHTML = '';
-      pendingPhotos.forEach((src, index) => {
-        const chip = document.createElement('div');
-        chip.className = 'photo-chip';
-        chip.innerHTML = `
-          <img src="${src}" alt="Rasm ${index + 1}" />
-          <button type="button" class="photo-remove" data-index="${index}">×</button>
-        `;
-        strip.appendChild(chip);
-      });
-      updatePhotoCounter();
-    }
-
-    document.getElementById('photosStrip')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('.photo-remove');
-      if (!btn) return;
-      const idx = Number(btn.dataset.index);
-      pendingPhotos.splice(idx, 1);
-      renderPendingPhotos();
-    });
-
-    function compressImage(file) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            const maxW = 900;
-            const scale = img.width > maxW ? maxW / img.width : 1;
-            const canvas = document.createElement('canvas');
-            canvas.width = Math.round(img.width * scale);
-            canvas.height = Math.round(img.height * scale);
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            resolve(canvas.toDataURL('image/jpeg', 0.78));
-          };
-          img.src = ev.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    document.getElementById('photoPlusBtn')?.addEventListener('click', () => {
-      document.getElementById('photoFileInput')?.click();
-    });
-
-    document.getElementById('photoFileInput')?.addEventListener('change', async (e) => {
-      const files = Array.from(e.target.files || []);
-      for (const file of files) {
-        const compressed = await compressImage(file);
-        pendingPhotos.push(compressed);
-      }
-      e.target.value = '';
-      renderPendingPhotos();
-    });
-
-    document.getElementById('qrBtn')?.addEventListener('click', () => {
-      const code = document.getElementById('docNumber').value.trim();
-      const brand = document.getElementById('brandInput').value.trim() || 'BREND';
-      const part = document.getElementById('partInput').value.trim() || 'ZAPCHAST';
-      const autoQr = `QR-${code}-${brand.toUpperCase()}-${part.toUpperCase()}`;
-      document.getElementById('qrCodeInput').value = autoQr;
-      document.getElementById('qrStatusText').textContent = autoQr;
-      updatePrintPreview();
-    });
-
-    // Deterministic, scannable-style vector QR generator (offline, no external CDN)
-    function buildSkladQrSvg(textValue) {
-      const str = String(textValue || "161226-01");
-      let seed = 2166136261;
-      for (let i = 0; i < str.length; i++) {
-        seed ^= str.charCodeAt(i);
-        seed = Math.imul(seed, 16777619);
-      }
-      const nextBit = () => {
-        seed ^= seed << 13;
-        seed ^= seed >>> 17;
-        seed ^= seed << 5;
-        return (seed >>> 0) & 1;
-      };
-
-      const size = 21;
-      const grid = Array.from({ length: size }, () => Array(size).fill(0));
-      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
-
-      const placeFinder = (r0, c0) => {
-        for (let r = -1; r <= 7; r++) {
-          for (let c = -1; c <= 7; c++) {
-            const rr = r0 + r;
-            const cc = c0 + c;
-            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
-            reserved[rr][cc] = true;
-            if (r >= 0 && r <= 6 && c >= 0 && c <= 6) {
-              const isDark = r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4);
-              grid[rr][cc] = isDark ? 1 : 0;
-            } else {
-              grid[rr][cc] = 0;
-            }
-          }
-        }
-      };
-
-      placeFinder(0, 0);
-      placeFinder(0, size - 7);
-      placeFinder(size - 7, 0);
-
-      for (let i = 8; i < size - 8; i++) {
-        reserved[6][i] = true;
-        reserved[i][6] = true;
-        grid[6][i] = i % 2 === 0 ? 1 : 0;
-        grid[i][6] = i % 2 === 0 ? 1 : 0;
-      }
-
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          if (!reserved[r][c]) {
-            grid[r][c] = nextBit();
-          }
-        }
-      }
-
-      let rects = "";
-      for (let r = 0; r < size; r++) {
-        for (let c = 0; c < size; c++) {
-          if (grid[r][c]) {
-            rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#000000"/>`;
-          }
-        }
-      }
-
-      return `<svg viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges">${rects}</svg>`;
-    }
-
-    function fillSheetData({ code, brand, part, qr, dateStr }) {
-      const safeCode = code || buildAutoCode();
-      const safePart = part || 'Kompressor';
-      const safeBrand = brand || 'Samsung';
-      const safeDate = dateStr || getTodayDateString();
-      const qrPayload = qr || `${safeCode}|${safePart}|${safeBrand}|${safeDate}`;
-
-      const pCodeEl = document.getElementById('pCode');
-      const pPartEl = document.getElementById('pPart');
-      const pBrandEl = document.getElementById('pBrand');
-      const pDateEl = document.getElementById('pDate');
-      const pQrBox = document.getElementById('pQrSvgBox');
-
-      if (pCodeEl) pCodeEl.textContent = safeCode;
-      if (pPartEl) pPartEl.textContent = safePart;
-      if (pBrandEl) pBrandEl.textContent = safeBrand;
-      if (pDateEl) pDateEl.textContent = safeDate;
-      if (pQrBox) pQrBox.innerHTML = buildSkladQrSvg(qrPayload);
-    }
-
-    function updatePrintPreview() {
-      const code = document.getElementById('docNumber')?.value.trim() || buildAutoCode();
-      const brand = document.getElementById('brandInput')?.value.trim();
-      const part = document.getElementById('partInput')?.value.trim();
-      const qr = document.getElementById('qrCodeInput')?.value.trim();
-
-      fillSheetData({
-        code,
-        brand,
-        part,
-        qr,
-        dateStr: getTodayDateString()
-      });
-
-      const sheet = document.getElementById('skladPrintSheet');
-      if (sheet) {
-        sheet.className = `sklad-print-sheet preview-mode sheet-${selectedPaper}`;
-      }
-      const badge = document.getElementById('activePaperBadge');
-      if (badge) {
-        badge.textContent = selectedPaper === 'a4' ? 'A4' : `${selectedPaper} mm`;
-      }
-    }
-
-    document.querySelectorAll('.paper-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.paper-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        selectedPaper = btn.dataset.paper;
-        updatePrintPreview();
-      });
-    });
-
-    ['brandInput', 'partInput', 'qrCodeInput'].forEach(id => {
-      document.getElementById(id)?.addEventListener('input', updatePrintPreview);
-    });
-
-    function printCustomItem(item) {
-      fillSheetData({
-        code: item.code,
-        brand: item.brand,
-        part: item.part,
-        qr: item.qr,
-        dateStr: item.dateStr
-      });
-      const sheet = document.getElementById('skladPrintSheet');
-      if (sheet) {
-        sheet.className = `sklad-print-sheet preview-mode sheet-${selectedPaper}`;
-      }
-      triggerSkladPrint();
-      setTimeout(updatePrintPreview, 250);
-    }
-
-    document.getElementById('printBtn')?.addEventListener('click', () => {
-      updatePrintPreview();
-      triggerSkladPrint();
-    });
-
-    function escHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function renderSkladList() {
-      const listEl = document.getElementById('skladList');
-      const countBadge = document.getElementById('itemsCountBadge');
-      const searchInput = document.getElementById('skladSearchInput');
-      const clearBtn = document.getElementById('skladSearchClearBtn');
-      if (!listEl) return;
-
-      const query = (searchInput?.value || '').trim().toLowerCase();
-      if (clearBtn) clearBtn.classList.toggle('visible', query.length > 0);
-      if (countBadge) countBadge.textContent = `${skladItems.length} ta`;
-
-      const filtered = skladItems.filter(item => {
-        if (!query) return true;
-        return (
-          item.code.toLowerCase().includes(query) ||
-          item.part.toLowerCase().includes(query) ||
-          item.brand.toLowerCase().includes(query) ||
-          (item.qr || '').toLowerCase().includes(query)
-        );
-      });
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">${
-          skladItems.length === 0
-            ? 'Skladda hozircha zapchast yo‘q.'
-            : 'Qidiruv bo‘yicha mos zapchast topilmadi.'
-        }</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(item => {
-        const isOpen = expandedItemId === item.id;
-        return `
-          <div class="sklad-item">
-            <div class="item-top">
-              <div>
-                <div class="item-part">${escHtml(item.part)} — ${escHtml(item.brand)}</div>
-                <div class="item-meta">Sana: ${escHtml(item.dateStr)} • Rasm: ${(item.photos || []).length} ta</div>
-              </div>
-              <button type="button" class="item-code-btn" data-action="toggle-id" data-id="${item.id}" title="Batafsil ochish">
-                ${escHtml(item.code)} ${isOpen ? '▲' : '▼'}
-              </button>
-            </div>
-
-            <div class="item-detail-panel ${isOpen ? 'open' : ''}">
-              <div class="item-meta">
-                ${item.qr ? `QR: <strong>${escHtml(item.qr)}</strong>` : 'QR kiritilmagan'}
-              </div>
-
-              ${(item.photos && item.photos.length)
-                ? `<div class="item-photos">${item.photos.map((src, idx) => `<img src="${src}" onclick="openFullPhoto('${src}', '${escHtml(item.code)} — ${escHtml(item.part)} (${idx + 1})', event)" alt="Zapchast" />`).join('')}</div>`
-                : `<div class="item-meta">Rasm biriktirilmagan</div>`
-              }
-
-              <div class="detail-actions">
-                <button type="button" class="btn-used" data-action="mark-used" data-id="${item.id}">✓ Ishlatildi</button>
-                <button type="button" class="btn-detail-print" data-action="print-item" data-id="${item.id}">🖨️ Printer</button>
-                <button type="button" class="btn-delete-inside" data-action="delete-item" data-id="${item.id}">🗑 O‘chirish</button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function renderMasterSkladList() {
-      const listEl = document.getElementById('masterSkladList');
-      const countBadge = document.getElementById('masterSkladCountBadge');
-      const searchInput = document.getElementById('masterSkladSearchInput');
-      const clearBtn = document.getElementById('masterSkladSearchClearBtn');
-      if (!listEl) return;
-
-      const query = (searchInput?.value || '').trim().toLowerCase();
-      if (clearBtn) clearBtn.classList.toggle('visible', query.length > 0);
-      if (countBadge) countBadge.textContent = `${skladItems.length} ta`;
-
-      const filtered = skladItems.filter(item => {
-        if (!query) return true;
-        return (
-          item.code.toLowerCase().includes(query) ||
-          item.part.toLowerCase().includes(query) ||
-          item.brand.toLowerCase().includes(query) ||
-          (item.qr || '').toLowerCase().includes(query)
-        );
-      });
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `<div class="empty-state">${
-          skladItems.length === 0
-            ? 'Skladda hozircha zapchast yo‘q.'
-            : 'Qidiruv bo‘yicha mos zapchast topilmadi.'
-        }</div>`;
-        return;
-      }
-
-      listEl.innerHTML = filtered.map(item => `
-        <div class="sklad-item">
-          <div class="item-top">
-            <div>
-              <div class="item-part">${escHtml(item.part)} — ${escHtml(item.brand)}</div>
-              <div class="item-meta">ID: <strong>${escHtml(item.code)}</strong> • Sana: ${escHtml(item.dateStr)}</div>
-              ${item.qr ? `<div class="item-meta">QR: ${escHtml(item.qr)}</div>` : ''}
-            </div>
-            <span class="sklad-count-badge">${escHtml(item.code)}</span>
-          </div>
-          ${(item.photos && item.photos.length)
-            ? `<div class="item-photos">${item.photos.map((src, idx) => `<img src="${src}" onclick="openFullPhoto('${src}', '${escHtml(item.code)} — ${escHtml(item.part)} (${idx + 1})', event)" alt="Zapchast" />`).join('')}</div>`
-            : ''
-          }
-        </div>
-      `).join('');
-    }
-
-    function clearMasterSkladSearch() {
-      const inp = document.getElementById('masterSkladSearchInput');
-      if (inp) {
-        inp.value = '';
-        renderMasterSkladList();
-        inp.focus();
-      }
-    }
-
-    function renderUsedList() {
-      const usedEl = document.getElementById('usedList');
-      const usedBadge = document.getElementById('usedCountBadge');
-      if (!usedEl) return;
-      if (usedBadge) usedBadge.textContent = `${usedItems.length} ta`;
-
-      if (usedItems.length === 0) {
-        usedEl.innerHTML = `<div class="empty-state">Hali ishlatilgan zapchast yo‘q.</div>`;
-        return;
-      }
-
-      usedEl.innerHTML = usedItems.map(item => `
-        <div class="used-item-card">
-          <div class="used-top-row">
-            <span class="used-badge">${escHtml(item.code)} • ISHLATILDI</span>
-            <button type="button" class="btn-return-side" data-action="return-sklad" data-id="${item.id}">↩ Skladga qaytarish</button>
-          </div>
-          <div>
-            <div class="item-part">${escHtml(item.part)} — ${escHtml(item.brand)}</div>
-            <div class="item-meta">Skladga kirgan: ${escHtml(item.dateStr)} • Ishlatilgan: ${escHtml(item.usedAt)}</div>
-          </div>
-          ${(item.photos && item.photos.length)
-            ? `<div class="item-photos">${item.photos.map((src, idx) => `<img src="${src}" onclick="openFullPhoto('${src}', '${escHtml(item.code)} — ${escHtml(item.part)} (${idx + 1})', event)" alt="Ishlatilgan" />`).join('')}</div>`
-            : ''
-          }
-        </div>
-      `).join('');
-    }
-
-    document.getElementById('skladSearchInput')?.addEventListener('input', renderSkladList);
-    document.getElementById('skladSearchClearBtn')?.addEventListener('click', () => {
-      const inp = document.getElementById('skladSearchInput');
-      if (inp) {
-        inp.value = '';
-        renderSkladList();
-        inp.focus();
-      }
-    });
-
-    document.getElementById('skladList')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-action]');
-      if (!btn) return;
-      const id = Number(btn.dataset.id);
-      const action = btn.dataset.action;
-      const item = skladItems.find(x => x.id === id);
-      if (!item) return;
-
-      if (action === 'toggle-id') {
-        expandedItemId = expandedItemId === id ? null : id;
-        renderSkladList();
-      } else if (action === 'mark-used') {
-        skladItems = skladItems.filter(x => x.id !== id);
-        if (expandedItemId === id) expandedItemId = null;
-        usedItems.unshift({
-          ...item,
-          usedAt: getTodayDateString()
-        });
-        saveArray(SKLAD_KEY, skladItems);
-        saveArray(USED_KEY, usedItems);
-        renderSkladList();
-        renderMasterSkladList();
-        renderUsedList();
-      } else if (action === 'print-item') {
-        printCustomItem(item);
-      } else if (action === 'delete-item') {
-        skladItems = skladItems.filter(x => x.id !== id);
-        if (expandedItemId === id) expandedItemId = null;
-        saveArray(SKLAD_KEY, skladItems);
-        syncPartCode();
-        renderSkladList();
-        renderMasterSkladList();
-      }
-    });
-
-    document.getElementById('usedList')?.addEventListener('click', (e) => {
-      const btn = e.target.closest('button[data-action="return-sklad"]');
-      if (!btn) return;
-      const id = Number(btn.dataset.id);
-      const item = usedItems.find(x => x.id === id);
-      if (!item) return;
-
-      usedItems = usedItems.filter(x => x.id !== id);
-      const { usedAt, ...restored } = item;
-      skladItems.unshift(restored);
-      expandedItemId = restored.id;
-
-      saveArray(USED_KEY, usedItems);
-      saveArray(SKLAD_KEY, skladItems);
-      renderUsedList();
-      renderSkladList();
-      renderMasterSkladList();
-    });
-
-    document.getElementById('saveItemBtn')?.addEventListener('click', () => {
-      const code = document.getElementById('docNumber').value.trim();
-      const brand = document.getElementById('brandInput').value.trim();
-      const part = document.getElementById('partInput').value.trim();
-      const qr = document.getElementById('qrCodeInput').value.trim();
-
-      if (!brand || !part) {
-        alert('Iltimos, Brend va Zapchast nomini kiriting.');
-        return;
-      }
-
-      const newItem = {
-        id: Date.now(),
-        code,
-        brand,
-        part,
-        qr,
-        dateStr: getTodayDateString(),
-        photos: [...pendingPhotos]
-      };
-
-      skladItems.unshift(newItem);
-      expandedItemId = newItem.id;
-      saveArray(SKLAD_KEY, skladItems);
-      bumpSequenceAfterSave(code);
-
-      document.getElementById('brandInput').value = '';
-      document.getElementById('partInput').value = '';
-      document.getElementById('qrCodeInput').value = '';
-      document.getElementById('qrStatusText').textContent = 'Avto yaratish / kiritish';
-      pendingPhotos = [];
-      renderPendingPhotos();
-
-      syncPartCode();
-      renderSkladList();
-      renderMasterSkladList();
-    });
-
-    if (orders.length > 0) {
+    // Boshlang'ich holat
+    if (orders.length) {
+      selectedPrintOrderId = orders[0].id;
       populateBeruniyFromOrder(orders[0]);
     }
     syncPartCode();
+    setPaperSize('80');
+    renderDraftPhotos();
     renderSkladList();
-    renderMasterSkladList();
     renderUsedList();
+    syncBeruniyPreview();
+    renderAll();
     syncRoleUI();
     syncFromServer();
   </script>
 </body>
 </html>
-
