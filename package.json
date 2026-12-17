@@ -1,15 +1,12 @@
 {
-  "name": "kolya-servis",
+  "name": "kolya-servis-backend",
   "version": "1.0.0",
-  "description": "Kolya servis backend va web ilova",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "dependencies": {
+    "cors": "^2.8.5",
     "express": "^4.21.2"
-  },
-  "engines": {
-    "node": ">=18.0.0"
   }
 }
